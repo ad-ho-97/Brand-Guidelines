@@ -459,9 +459,19 @@
   var box = document.getElementById('st-media');
   var MEDIA = [
     { type: 'video', src: '../assets/iconography/style-stroke.mp4', label: 'Stroke icons in use', ratio: '2454 / 1680' },
-    { type: 'video', src: '../assets/iconography/style-filled.mp4', label: 'Filled icons in use: the active tab in the navbar', ratio: '2454 / 1410' },
+    { type: 'video', src: '../assets/iconography/style-filled.mp4?v=2', label: 'Filled icons in use: the active tab in the navbar', ratio: '2454 / 1680' },
     { type: 'video', src: '../assets/iconography/style-mixed.mp4', label: 'Mixed icons in use: value props', ratio: '1636 / 1120' }
   ];
+  // Reserve the tallest rule + "used in" text so the tabs don't shift when copy length changes
+  function reserve() {
+    panel.style.minHeight = '';
+    var r0 = rule.textContent, u0 = used.textContent, max = 0;
+    DATA.forEach(function (d) { rule.textContent = d[0]; used.textContent = d[1]; max = Math.max(max, panel.offsetHeight); });
+    rule.textContent = r0; used.textContent = u0; panel.style.minHeight = max + 'px';
+  }
+  reserve();
+  window.addEventListener('resize', reserve);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(reserve);
   var current = 0, onScreen = true;
   var still = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
   function pick(i, focus) {
@@ -472,7 +482,8 @@
     var m = MEDIA[i];
     if (box) {
       box.classList.toggle('placeholder', !m);
-      box.style.aspectRatio = m && m.ratio ? m.ratio : '';   // each asset keeps its own shape, so nothing is cropped
+      // Box keeps one fixed shape (CSS) so the section never changes height between tabs;
+      // every clip is exported at the tile's 2454×1680 shape, so it fills the tile without cropping.
       if (!m) box.innerHTML = '<span class="placeholder-tag"></span>', box.firstChild.textContent = DATA[i][2];
       else if (m.type === 'video') {
         // No loop: when the clip finishes, move on to the next style (carousel). Reduced motion keeps it looping in place.

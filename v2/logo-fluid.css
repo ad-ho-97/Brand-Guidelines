@@ -241,6 +241,10 @@
   }
   .sidebar { --u: clamp(0.9px, calc(100vw / 1440), 1.6px); }
   .page-title { font-size: clamp(48px, calc(48 * var(--u)), 56px); line-height: 1.12; }
+  /* Section headings follow the layout like the title (24 → 28px), so they stay clearly
+     above h3 (21px on --t) once the column and spacing have grown */
+  .h2 { font-size: clamp(24px, calc(24 * var(--u)), 28px); line-height: 1.25; }
+  .h3 { font-size: 21px; line-height: 28px; }   /* held at design size so the h2/h3 gap never closes past 1600 */
 }
 
 /* ─── Grid & margin audit ───────────────────────────────────────

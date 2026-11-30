@@ -9,10 +9,11 @@
   <meta name="description" content="Headout layouts: the grid system, portals, the portal system, portal adaptation and portal application." />
   <link rel="preload" href="../assets/shared/fonts/HalyardDisplay-Medium.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="../assets/shared/fonts/HalyardText-Light.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="../assets/shared/fonts/HalyardText-Book.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="foundation.css?v=20261123q" />
-  <link rel="stylesheet" href="logo-fluid-base.css?v=20261123q" />
-  <link rel="stylesheet" href="logo-fluid.css?v=20261123q" />
-  <link rel="stylesheet" href="pages.css?v=20261123q" />
+  <link rel="stylesheet" href="logo-fluid-base.css?v=20261130b" />
+  <link rel="stylesheet" href="logo-fluid.css?v=20261130a" />
+  <link rel="stylesheet" href="pages.css?v=20261130b" />
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -72,7 +73,7 @@
 <section class="m-sheet" id="m-sheet" role="dialog" aria-modal="true" aria-label="Sections on this page" inert>
   <div class="m-sheet-grab" aria-hidden="true"><span></span></div>
   <div class="m-sheet-title"><span>Foundations / Layouts</span><button class="m-close" type="button" aria-label="Close sections"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div>
-  <ul class="m-list m-sheet-list"><li><a class="m-row" href="#main" aria-current="true">Overview</a></li><li><a class="m-row" href="#grid-system">Grid system</a></li><li><a class="m-row" href="#portals">Portals</a></li><li><a class="m-row" href="#portal-system">Portal system</a></li><li><a class="m-row" href="#portal-adaptation">Portal adaptation</a></li><li><a class="m-row" href="#portal-application">Portal application</a></li></ul>
+  <ul class="m-list m-sheet-list"><li><a class="m-row" href="#main" aria-current="true">Overview</a></li><li><a class="m-row" href="#grid-system">Grid system</a></li><li><a class="m-row" href="#portals">Portals</a></li><li><a class="m-row" href="#portal-system">Portal system</a></li><li><a class="m-row" href="#portal-adaptation">Portal adaptation</a></li><li><a class="m-row" href="#portal-application">Portal application</a></li><li><a class="m-row" href="#layout-incorrect-usage">Incorrect usage</a></li></ul>
 </section>
 
 <main class="main" id="main">
@@ -85,7 +86,7 @@
         <p class="intro">Layout is where the logo, colour, type and imagery come together. Ours rests on two ideas: a column grid that keeps every format in order, and portals, a small family of shapes that frame the experience. Together they let one system stretch from an app banner to a billboard and still look like Headout.</p>
       </div>
     </header>
-    <div class="media hero-media" style="aspect-ratio:2560/836"><video autoplay loop muted playsinline preload="metadata" aria-label="Headout portals in motion across layouts"><source src="../assets/layout/layout-hero.mp4" type="video/mp4" /></video></div>
+    <div class="media hero-media" style="aspect-ratio:1080/437"><video autoplay loop muted playsinline preload="metadata" aria-label="Headout portals in motion across layouts"><source src="../assets/layout/layout-hero.mp4" type="video/mp4" /></video></div>
 
     <!-- Grid system · Stacked (interactive) -->
     <section class="section" id="grid-system" data-index="Grid system" data-layout="stacked">
@@ -93,7 +94,7 @@
         <h2 class="h2">Grid system</h2>
         <p class="body">Almost everything we design sits on a column grid. We use six of them, from two columns up to ten, plus a modular grid, and between them they cover most of what we make. Choose the grid by the format and how much it has to hold, then align the logo, type and images to its columns and keep the margins and gutters consistent. Switch on “See how it works” to see each grid's margins, gutters and columns.</p>
       </div></div>
-      <div class="grid-demo" data-cols="2">
+      <div class="grid-demo show-anatomy" data-cols="2">
         <div class="gd-controls">
           <div class="gd-picker" role="radiogroup" aria-label="Columns">
             <span class="gd-label" aria-hidden="true">Columns</span>
@@ -104,7 +105,7 @@
             <button type="button" role="radio" aria-checked="false" data-cols="10">Ten</button>
             <button type="button" role="radio" aria-checked="false" data-cols="modular">Modular</button>
           </div>
-          <button class="switch" type="button" role="switch" aria-checked="false" data-anatomy><span class="switch-track" aria-hidden="true"></span>See how it works</button>
+          <button class="switch" type="button" role="switch" aria-checked="true" data-anatomy><span class="switch-track" aria-hidden="true"></span>See how it works</button>
         </div>
         <div class="media gd-canvas gd-art" role="img" aria-label="Two-column grid: Headout Hub sign-in page">
           <img class="gd-img" id="gd-img" src="../assets/layout/grid-2.png?v=2" alt="" />
@@ -175,17 +176,33 @@
       </div>
     </section>
 
+    <!-- Incorrect usage · Grid -->
+    <section class="section" id="layout-incorrect-usage" data-index="Incorrect usage" data-layout="grid">
+      <div class="section-head"><div class="copy">
+        <h2 class="h2">Incorrect usage</h2>
+        <p class="body">Good layouts feel effortless because they follow a clear structure. When the grid slips or the portal is forced, the design loses its clarity. Avoid these.</p>
+      </div></div>
+      <div class="grid grid-tight">
+        <figure class="dont"><div class="media ar-layout-dont"><img src="../assets/layout/incorrect/random-grids.jpg" alt="A hiring ad with an irregular column grid overlaid" loading="lazy" decoding="async"></div><figcaption><span class="dont-x" aria-hidden="true"></span><span><strong>Don’t use random grids.</strong> Stick to our 2, 4, 6, 8, 10 column and A4 modular grids.</span></figcaption></figure>
+        <figure class="dont"><div class="media ar-layout-dont"><img src="../assets/layout/incorrect/force-fit-portal.jpg" alt="Category chips squeezed into small portal shapes" loading="lazy" decoding="async"></div><figcaption><span class="dont-x" aria-hidden="true"></span><span><strong>Don’t force-fit the portal.</strong> If the layout has no room for it, leave it out.</span></figcaption></figure>
+        <figure class="dont"><div class="media ar-layout-dont"><img src="../assets/layout/incorrect/portal-decoration.jpg" alt="A partner banner with a decorative portal floating over a Paris street" loading="lazy" decoding="async"></div><figcaption><span class="dont-x" aria-hidden="true"></span><span><strong>Don’t use the portal as decoration.</strong> It should frame or highlight the visual, not fill space.</span></figcaption></figure>
+        <figure class="dont"><div class="media ar-layout-dont"><img style="object-position: 50% 30%" src="../assets/layout/incorrect/crowded-layout.jpg" alt="A dense card layout with a small portal-framed image crowded by copy" loading="lazy" decoding="async"></div><figcaption><span class="dont-x" aria-hidden="true"></span><span><strong>Don’t crowd type, image and portal together.</strong> Misaligned cards and dense copy make layouts feel cluttered.</span></figcaption></figure>
+        <figure class="dont"><div class="media ar-layout-dont"><img src="../assets/layout/incorrect/low-contrast-type.jpg" alt="White headline set over a washed-out pink photo" loading="lazy" decoding="async"></div><figcaption><span class="dont-x" aria-hidden="true"></span><span><strong>Avoid placing type on low-contrast imagery.</strong> Text gets lost on busy or washed-out photos.</span></figcaption></figure>
+        <figure class="dont"><div class="media ar-layout-dont"><img src="../assets/layout/incorrect/portal-masking.jpg" alt="An event card masking the image in a portal over a blurred background" loading="lazy" decoding="async"></div><figcaption><span class="dont-x" aria-hidden="true"></span><span><strong>Choose where to use the portal for masking.</strong> In image-led layouts, the visual leads and the copy supports.</span></figcaption></figure>
+      </div>
+    </section>
+
   </div>
 </main>
 
 <!-- ─── Section index (desktop) ─── -->
 <nav class="index" aria-label="On this page">
-  <div class="index-rail" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
-  <div class="index-pop"><a href="#grid-system">Grid system</a><a href="#portals">Portals</a><a href="#portal-system">Portal system</a><a href="#portal-adaptation">Portal adaptation</a><a href="#portal-application">Portal application</a></div>
+  <div class="index-rail" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="index-pop"><a href="#grid-system">Grid system</a><a href="#portals">Portals</a><a href="#portal-system">Portal system</a><a href="#portal-adaptation">Portal adaptation</a><a href="#portal-application">Portal application</a><a href="#layout-incorrect-usage">Incorrect usage</a></div>
 </nav>
 
-<script src="logo.js?v=20261123q" defer></script>
-<script src="pages.js?v=20261123q" defer></script>
+<script src="logo.js?v=20261130a" defer></script>
+<script src="pages.js?v=20261130a" defer></script>
 <script type="module" src="agentation.js"></script>
 <!-- Visual Edit (dev only): loads on localhost/file only -->
 <!-- visual-edit disabled: <script>if (['localhost','127.0.0.1','0.0.0.0'].includes(location.hostname) || location.protocol === 'file:') { var ve = document.createElement('script'); ve.src = 'visual-edit.js'; document.body.appendChild(ve); }</script> -->

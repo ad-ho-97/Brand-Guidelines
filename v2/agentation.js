@@ -1,7 +1,9 @@
 // Agentation annotation toolbar — development only.
 // This site is static HTML (no React app), so the component is mounted standalone
 // from esm.sh with pinned React 18. It never loads on the deployed site.
-const isLocal = ['localhost', '127.0.0.1', '0.0.0.0'].includes(location.hostname) || location.protocol === 'file:';
+const host0 = location.hostname;
+const isLocal = ['localhost', '127.0.0.1', '0.0.0.0'].includes(host0) || location.protocol === 'file:'
+  || /^(10|192\.168|172\.(1[6-9]|2\d|3[01]))\./.test(host0) || host0.endsWith('.local');
 
 if (isLocal) {
   const [{ default: React }, { createRoot }, { Agentation }] = await Promise.all([

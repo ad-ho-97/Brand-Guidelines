@@ -116,7 +116,7 @@
         s.dataset.pos = pos;
         s.tabIndex = pos === 'left' || pos === 'right' ? 0 : -1;
         s.setAttribute('aria-hidden', pos === 'hidden' ? 'true' : 'false');
-        var m = s.querySelector('img, video'), label = m.alt || m.getAttribute('aria-label') || '';
+        var m = s.querySelector('img, video, [role="img"]'), label = m.alt || m.getAttribute('aria-label') || '';
         s.setAttribute('aria-label', pos === 'center' ? label : (pos === 'right' ? 'Next: ' : 'Previous: ') + label);
       });
       dots.forEach(function (d, i) { d.setAttribute('aria-current', String(i === active)); });
@@ -183,6 +183,20 @@
       if (e.key === 'ArrowLeft')  { e.preventDefault(); go(-1); }
     });
 
+    /* Deck: the front card covers the stage, so give pointer users previous/next chevrons on hover.
+       Out of the tab order — the stage already takes arrow keys — and hidden from screen readers. */
+    if (stack && n > 1) {
+      var CHEV = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>';
+      [-1, 1].forEach(function (d) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.tabIndex = -1; b.setAttribute('aria-hidden', 'true');
+        b.className = 'cf-arrow ' + (d < 0 ? 'cf-arrow-prev' : 'cf-arrow-next');
+        b.innerHTML = CHEV;
+        b.addEventListener('click', function (e) { e.stopPropagation(); go(d); });
+        cf.appendChild(b);
+      });
+    }
+
     /* Drag / swipe on the stage */
     var startX = 0, startT = 0, dx = 0, dragging = false, pointerId = null;
     var step = 1, sideS = .68, sideDim = .55, sideRy = 0;
@@ -232,7 +246,7 @@
       return a <= limit ? d : Math.sign(d) * (limit + (a - limit) * 0.3);
     }
     cf.addEventListener('pointerdown', function (e) {
-      if (dragging || (e.pointerType === 'mouse' && e.button !== 0)) return;
+      if (dragging || (e.pointerType === 'mouse' && e.button !== 0) || e.target.closest('.cf-arrow')) return;
       dragging = true; pointerId = e.pointerId; startX = e.clientX; startT = performance.now(); dx = 0;
       cf.dataset.dragged = '0';
     });

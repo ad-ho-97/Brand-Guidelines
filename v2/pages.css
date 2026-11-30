@@ -218,6 +218,7 @@
 /* Placeholder media (sections waiting on assets) */
 .ar-colour-dont { aspect-ratio: 413 / 232; }
 #colour-incorrect-usage .dont figcaption strong { display: block; font-weight: 500; }  /* rule on its own line, reason below (Figma 10500:26239) */
+.ar-layout-dont { aspect-ratio: 413 / 232; }  /* same tile as colour's incorrect usage */
 .placeholder { display: grid; place-items: center; background: var(--grey-50); box-shadow: inset 0 0 0 1px var(--grey-200); }
 .placeholder-tag { font-size: calc(13 * var(--t)); color: var(--grey-700); }
 
@@ -285,14 +286,14 @@
 .usage { display: grid; grid-template-columns: var(--lead-media, var(--lead, 1fr)) minmax(0, 1fr); gap: var(--space-24) var(--gap-media, var(--space-24)); align-items: start; }
 .usage-copy .h3 { margin-top: var(--space-4); }
 .usage-copy .body { margin-top: var(--space-12); }
-.eyebrow { font-size: calc(12 * var(--t)); line-height: calc(16 * var(--t)); letter-spacing: 0.2em; text-transform: uppercase; color: var(--grey-700); }
+.eyebrow { font-size: calc(12 * var(--t)); line-height: calc(16 * var(--t)); font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--grey-700); }
 .ar-usage { aspect-ratio: 579 / 333; }
 @media (max-width: 860px) { .usage { grid-template-columns: 1fr; gap: var(--space-16); } .usage-list { gap: var(--space-48); } }
 
 /* ─── Iconography: icon styles tabs ─── */
-.styles { display: flex; gap: var(--space-40, calc(40 * var(--u))); margin-top: var(--space-32); align-items: flex-start; }
+.styles { display: flex; gap: var(--space-40, calc(40 * var(--u))); margin-top: var(--space-32); align-items: flex-end; }
 .styles-controls { flex: 0 0 calc(276 * var(--u)); display: grid; gap: var(--space-24); }
-.styles-tabs { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-8); }
+.styles-tabs { display: flex; flex-direction: column; align-items: stretch; width: max-content; gap: var(--space-8); }
 .styles-tabs button {
   min-height: var(--control-min-target); padding: 0 var(--space-16); border-radius: var(--radius-8);
   font-size: calc(14 * var(--t)); color: var(--grey-700); border: 1px solid var(--grey-200); background: var(--surface-white);
@@ -304,10 +305,10 @@
 .st-used { margin-top: var(--space-8); font-size: calc(12 * var(--t)); line-height: calc(16 * var(--t)); color: var(--grey-700); }
 .styles-preview { flex: 1; min-width: 0; aspect-ratio: 563 / 386; }
 @media (max-width: 860px) {
-  .styles { flex-direction: column; gap: var(--space-16); }
+  .styles { flex-direction: column; gap: var(--space-16); align-items: stretch; }
   .styles-controls { flex: none; width: 100%; }
-  .styles-tabs { flex-direction: row; flex-wrap: wrap; }
-  .styles-tabs button { min-height: 44px; font-size: 15px; }
+  .styles-tabs { flex-direction: row; flex-wrap: wrap; width: auto; }
+  .styles-tabs button { min-height: 44px; font-size: 15px; flex: 1 1 0; }
   .styles-preview { width: 100%; }
 }
 
@@ -404,6 +405,26 @@
 @media (prefers-reduced-motion: reduce) {
   .coverflow.is-stack .cf-slide { transition: opacity 150ms ease; }
 }
+/* Hover chevrons (added by logo.js): fine pointers only — touch swipes, keyboard uses arrow keys */
+.cf-arrow { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .coverflow.is-stack .cf-arrow {
+    position: absolute; top: 50%; z-index: 200; display: grid; place-items: center;
+    width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
+    color: #fff; background: rgb(0 0 0 / .28); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    opacity: 0; transform: translateY(-50%) scale(.9);
+    transition: opacity 200ms ease, transform 200ms var(--ease-out), background-color 150ms ease;
+  }
+  .coverflow.is-stack .cf-arrow-prev { left: var(--space-16); }
+  .coverflow.is-stack .cf-arrow-next { right: var(--space-16); }
+  .coverflow.is-stack .cf-arrow-next svg { transform: scaleX(-1); }
+  .coverflow.is-stack:hover .cf-arrow { opacity: 1; transform: translateY(-50%) scale(1); }
+  .coverflow.is-stack .cf-arrow:hover { background: rgb(0 0 0 / .45); }
+  .coverflow.is-stack .cf-arrow:active { transform: translateY(-50%) scale(.94); transition-duration: 100ms; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .coverflow.is-stack .cf-arrow { transition: opacity 150ms ease; transform: translateY(-50%); }
+}
 
 /* ─── Brand story page ─── */
 .story-frame { margin-top: var(--space-32); }
@@ -437,15 +458,58 @@
 /* ─── Motion page ─── */
 .grid.grid-3 { grid-template-columns: repeat(3, 1fr); }
 @media (max-width: 1100px) and (min-width: 861px) { .grid.grid-3 { grid-template-columns: 1fr 1fr; } }
-.mo-card .h3 { margin-top: var(--space-16); }
-.mo-card .body { margin-top: var(--space-4); }
-.mo-sub { margin-top: var(--space-32); }
-.mo-sub + .mo-grid4 { margin-top: var(--space-16); }
-.mo-row2 { margin-top: var(--space-32); }
-.ar-mo-lg { aspect-ratio: 384 / 288; }
-.mo-chip { display: inline-block; margin-top: var(--space-12); padding: 4px 8px; border-radius: var(--radius-6); background: var(--grey-100); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: calc(12 * var(--t)); color: var(--grey-700); }
-.do-tick { flex: none; width: calc(16 * var(--u)); height: calc(16 * var(--u)); margin-top: calc(2 * var(--u)); border-radius: 50%; background: #15a34a; position: relative; }
-.do-tick::before { content: ''; position: absolute; left: 50%; top: 46%; width: calc(4 * var(--u)); height: calc(7 * var(--u)); border: solid #fff; border-width: 0 calc(1.6 * var(--u)) calc(1.6 * var(--u)) 0; transform: translate(-50%, -50%) rotate(45deg); }
+@media (max-width: 860px) { .grid.grid-3.grid-stack-m { grid-template-columns: 1fr; } }
+/* Motion application: the intro runs the full row. .mo-spec is the spec list the easing values use */
+#motion-application > .section-head .copy, #motion-application > .section-head .body { max-width: none; }
+.mo-spec { display: grid; gap: var(--space-16); margin: var(--space-24) 0 0; padding-top: var(--space-16); border-top: 1px solid var(--grey-200); }
+.mo-spec dd { margin: var(--space-4) 0 0; font-size: calc(14 * var(--t)); line-height: calc(20 * var(--t)); color: var(--grey-900); }
+.cf-slide > .cf-ph { position: absolute; inset: 0; border-radius: inherit; }
+.ar-mo-dont { aspect-ratio: 327 / 245; }
+
+/* Easing and duration: each easing is a Usage row. Copy on the left; on the right a media card with one example and a
+   Functional / Expressive toggle, beside the curve with its values underneath. Driven by motion-easing.js. */
+.ezc-surface { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); aspect-ratio: 1636 / 940; }
+/* one example, with a Functional / Expressive toggle under it */
+.ezc-stage { display: grid; grid-template-rows: 1fr auto; justify-items: center; gap: var(--space-16); padding: var(--space-32) var(--space-24); min-height: 0; }
+.ezc-slot { position: relative; width: 100%; height: 100%; min-height: 72px; display: grid; place-items: center; overflow: hidden; }
+.ezc-toggle { --count: 2; width: min(260px, 100%); }
+.ezc-toggle .segment[aria-checked="true"] { color: var(--grey-900); font-weight: 500; }
+.ezc-toggle .segment:focus-visible { outline: 2px solid var(--grey-900); outline-offset: 2px; }
+.ezc-key { display: inline-block; flex: none; width: 16px; height: 0; border-top: 2px solid var(--grey-900); }
+.ezc-key.ex { border-top-style: dashed; border-top-color: var(--f-core-neutrals-grey-500); }
+/* the curve, with its values underneath; the style not playing stays visible but recedes */
+.ezc-curve { display: grid; align-content: center; gap: var(--space-16); padding: var(--space-32) var(--space-32) var(--space-32) var(--space-8); }
+.ezc-graph { display: block; width: 100%; height: auto; }
+.ezc-graph .box { fill: none; stroke: var(--f-core-neutrals-grey-300); stroke-dasharray: 2 4; }
+.ezc-graph .fn { fill: none; stroke: var(--grey-900); stroke-width: 2.2; stroke-linecap: round; }
+.ezc-graph .ex { fill: none; stroke: var(--f-core-neutrals-grey-500); stroke-width: 1.8; stroke-dasharray: 5 4; stroke-linecap: round; }
+.ezc-graph .fn, .ezc-graph .ex, .ezc-spec > div { transition: opacity 200ms var(--ease-out); }
+.ezc[data-st="fn"] .ezc-graph .ex, .ezc[data-st="ex"] .ezc-graph .fn { opacity: .3; }
+.ezc[data-st="fn"] .ezc-spec > [data-st="ex"], .ezc[data-st="ex"] .ezc-spec > [data-st="fn"] { opacity: .5; }
+.ezc-graph .dot { fill: var(--grey-900); }
+.ezc[data-st="ex"] .ezc-graph .dot { fill: var(--f-core-neutrals-grey-500); }
+.ezc-spec { margin: 0; padding-top: 0; border-top: 0; gap: var(--space-12); }
+.ezc-tabs { position: relative; display: grid; grid-template-columns: repeat(3, 80px); padding: 4px; border-radius: 12px; background: var(--grey-100); }
+.ezc-tabs span:not(.ezc-hl) { position: relative; height: 36px; display: grid; place-items: center; font-size: calc(14 * var(--t)); color: #fff; mix-blend-mode: difference; }
+.ezc-hl { position: absolute; left: 4px; top: 4px; width: 80px; height: 36px; border-radius: 8px; background: var(--grey-900); will-change: transform; }
+.ezc-toast { position: absolute; left: 50%; top: 50%; width: min(280px, calc(100% - 32px)); translate: -50% -50%; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / .06), 0 6px 18px rgb(0 0 0 / .08), 0 1px 3px rgb(0 0 0 / .04); will-change: transform, opacity; }
+.ezc[data-k="enter"] .ezc-toast { opacity: 0; }
+.ezc-ok { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #e8f7ee; color: #15803d; }
+.ezc-tt { display: grid; gap: 1px; min-width: 0; }
+.ezc-tt b { font-weight: 500; font-size: calc(14 * var(--t)); color: var(--grey-900); }
+.ezc-tt small { font-size: calc(13 * var(--t)); color: var(--grey-700); }
+/* values, in the same spec list as the Usage rows */
+.ezc-spec dd { display: flex; align-items: center; gap: var(--space-8); }
+.ezc-spec code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: calc(13 * var(--t)); color: var(--grey-900); }
+.ezc-spec code, .ezc-spec .ezc-ms { white-space: nowrap; }
+.ezc-spec .ezc-ms { margin-left: auto; color: var(--grey-700); font-variant-numeric: tabular-nums; }
+.ezc-spec .ezc-who { margin-top: 2px; color: var(--grey-700); }
+@media (max-width: 720px) {
+  .ezc-surface { grid-template-columns: 1fr; aspect-ratio: auto; }
+  .ezc-stage { padding: var(--space-24) var(--space-16) var(--space-8); }
+  .ezc-slot { height: 96px; }
+  .ezc-curve { padding: var(--space-8) var(--space-24) var(--space-24); }
+}
 
 /* ─── Layout page: grid demo with real artwork (clean / with grid) ─── */
 .gd-canvas.gd-art { background: #fff; aspect-ratio: 1258 / 722; display: block; }
@@ -495,3 +559,14 @@
   .ts-title .ts-sample { font-size: 44px; line-height: 52px; letter-spacing: 0.5px; }
   .ts-subtitle .ts-sample { font-size: 30px; line-height: 35px; letter-spacing: 0.4px; }
 }
+
+/* ─── Motion principles: four tiles drawn and animated by motion-principles.js ───
+   Hover, keyboard focus or tap plays a tile; leaving reverses it; each plays once when scrolled into view. */
+.mo-principle .body { margin-top: var(--space-4); }
+.mo-tile { margin-top: var(--space-16); aspect-ratio: 511 / 340; background: #fff; container-type: inline-size; }
+.mo-tile .s { position: absolute; }
+.mo-tile:focus-visible { outline: 2px solid var(--grey-900); outline-offset: 3px; }
+
+/* Motion · easing playground (iframe sizes itself and posts its height) */
+.ezc-play { margin-top: var(--space-48); display: grid; gap: var(--space-24); }
+.ezc-play-frame > iframe { display: block; width: 100%; border: 0; aspect-ratio: 1038 / 580; background: transparent; }
