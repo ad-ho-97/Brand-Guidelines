@@ -64,6 +64,8 @@
 
   /* First paint is the complete Default state, never a card waiting on fonts. */
   html:not(.is-ready) .card { visibility: hidden; }
+  /* Inside the guidelines page the .media frame does the rounding, so the card runs edge to edge. */
+  html.is-framed .card { border-radius: 0; }
 
   .word {
     position: absolute;
@@ -162,7 +164,21 @@
     left: 211px;
     width: 300px;
     height: 20px;
+    cursor: grab;
+    touch-action: none;
+    outline: none;
   }
+  /* A generous hit area around the 20px-tall control. */
+  /* Hit area: at least ~44px tall on screen, however small the card is scaled. */
+  .slider::before { content: ""; position: absolute; inset: min(-16px, calc(-24px / var(--fit))) -14px; }
+  .slider.is-dragging { cursor: grabbing; }
+  /* Grab affordance: the thumb swells a touch. scale is its own property, so it never fights
+     the translate the loop writes into transform. */
+  .slider__thumb { transition: scale 150ms cubic-bezier(0.23, 1, 0.32, 1); }
+  .slider.is-dragging .slider__thumb { scale: 1.15; }
+  @media (hover: hover) and (pointer: fine) { .slider:hover .slider__thumb { scale: 1.15; } }
+  @media (prefers-reduced-motion: reduce) { .slider__thumb { transition: none; } }
+  .slider:focus-visible .slider__thumb { outline: 2px solid #fff; outline-offset: 3px; }
   .slider__track {
     position: absolute;
     top: 8px;
@@ -210,13 +226,13 @@
 </head>
 <body>
   <div class="fit">
-    <div class="card" role="img" aria-label="Osaka">
+    <div class="card" role="group" aria-label="Osaka — Halyard Display slant">
       <div class="base"></div>
       <img class="plate plate--bg" src="background-masked.png" alt="" draggable="false">
       <span class="word">Osaka</span>
       <img class="plate plate--fg" src="foreground.png" alt="" draggable="false">
       <div class="overlay"></div>
-      <div class="slider">
+      <div class="slider" role="slider" tabindex="0" aria-label="Slant" aria-valuemin="0" aria-valuemax="16" aria-valuenow="0" aria-valuetext="Upright">
         <div class="slider__track"></div>
         <div class="slider__fill"><div class="slider__bar"></div></div>
         <div class="slider__thumb"></div>
@@ -235,7 +251,9 @@
     fg:    $(".plate--fg"),
     bar:   $(".slider__bar"),
     thumb: $(".slider__thumb"),
+    slider: $(".slider"),
   };
+  if (window.self !== window.top) document.documentElement.classList.add("is-framed");
 
   /* One loop, in ms. A single progress value (0 = Default, 1 = Final) drives the slant, every
      image layer and the slider, all written in the same frame, so they land together. */
@@ -292,6 +310,8 @@
     el.fg.style.opacity = p;
     el.bar.style.transform = `translateX(${-270 * (1 - p)}px)`;
     el.thumb.style.transform = `translateX(${280 * p}px)`;
+    el.slider.setAttribute("aria-valuenow", String(Math.round(-ITALIC * p)));
+    el.slider.setAttribute("aria-valuetext", p === 0 ? "Upright" : p === 1 ? "Italic" : `${Math.round(p * 100)}% slant`);
   };
 
   /* Reduced motion shows the Figma Final node as a still; off-screen pauses the loop. */
@@ -299,7 +319,7 @@
   let onScreen = true;
   let raf = 0;
   let wake = 0;
-  let elapsed = 0;   // loop clock, frozen while paused
+  let elapsed = PHASE.rest - 350;   // loop clock, frozen while paused; opens just before the first move
   let prev = null;
 
   const frame = (now) => {
@@ -316,14 +336,112 @@
     cancelAnimationFrame(raf);
     clearTimeout(wake);
     prev = null;
+    if (user) return;   // the visitor has the slider
     if (reduce.matches) render(1);
     else if (onScreen) raf = requestAnimationFrame(frame);
   };
   reduce.addEventListener("change", sync);
+
+  /* Slider. Hovering it freezes the loop clock so the thumb holds still to be grabbed; leaving
+     without touching resumes the loop exactly where it was. Drag is 1:1, a click on the track
+     glides there, keys step instantly. After a real change and once the pointer has left, the
+     value eases back to Default and the loop restarts from its rest. Reduced motion: no
+     autoplay, no glides, no return. */
+  let user = false;      // the loop is held (hover, drag or keys)
+  let changed = false;   // the visitor moved the value, so the loop can't just resume
+  let hovering = false;
+  let resume = 0;
+  let tween = 0;
+  const still = () => reduce.matches;
+  const take = () => {
+    user = true;
+    clearTimeout(resume);
+    cancelAnimationFrame(tween);
+    cancelAnimationFrame(raf);
+    clearTimeout(wake);
+  };
+  const glide = (to, dur, curve, done) => {
+    cancelAnimationFrame(tween);
+    const from = last < 0 ? 0 : last;
+    if (still() || dur <= 0 || from === to) { render(to); done && done(); return; }
+    let t0 = null;
+    const step = (now) => {
+      if (t0 === null) t0 = now;
+      const k = Math.min(1, (now - t0) / dur);
+      render(from + (to - from) * curve(k));
+      if (k < 1) tween = requestAnimationFrame(step);
+      else done && done();
+    };
+    tween = requestAnimationFrame(step);
+  };
+  const easeOut = (k) => 1 - (1 - k) ** 3;
+  const letGo = (delay) => {
+    clearTimeout(resume);
+    if (hovering || el.slider.classList.contains("is-dragging")) return;
+    if (!changed) { user = false; sync(); return; }   // only paused: carry on mid-loop
+    if (still()) return;                               // reduced motion keeps the visitor's value
+    resume = setTimeout(() => {
+      const from = last < 0 ? 0 : last;
+      glide(0, PHASE.toDefault * Math.max(from, 0.4), ease, () => {
+        user = false; changed = false; elapsed = 0; sync();
+      });
+    }, delay);
+  };
+  const fromPointer = (e) => {
+    const r = el.slider.getBoundingClientRect();
+    const x = ((e.clientX - r.left) / r.width) * 300;   // card px along the 300px track
+    return Math.min(1, Math.max(0, (x - 10) / 280));
+  };
+  const finePointer = matchMedia("(hover: hover) and (pointer: fine)");
+  el.slider.addEventListener("pointerenter", (e) => {
+    if (e.pointerType !== "mouse" || !finePointer.matches) return;
+    hovering = true;
+    take();
+  });
+  el.slider.addEventListener("pointerleave", (e) => {
+    if (e.pointerType !== "mouse") return;
+    hovering = false;
+    letGo(1800);
+  });
+  el.slider.addEventListener("pointerdown", (e) => {
+    if (e.button !== 0) return;
+    take();
+    changed = true;
+    el.slider.setPointerCapture(e.pointerId);
+    el.slider.classList.add("is-dragging");
+    const to = fromPointer(e);
+    // Grabbing the thumb is direct; a click further along the track glides there.
+    glide(to, Math.abs(to - (last < 0 ? 0 : last)) > 0.08 ? 140 : 0, easeOut);
+  });
+  el.slider.addEventListener("pointermove", (e) => {
+    if (!el.slider.hasPointerCapture(e.pointerId)) return;
+    cancelAnimationFrame(tween);
+    render(fromPointer(e));
+  });
+  const end = (e) => {
+    if (!el.slider.hasPointerCapture(e.pointerId)) return;
+    el.slider.releasePointerCapture(e.pointerId);
+    el.slider.classList.remove("is-dragging");
+    if (e.pointerType !== "mouse") hovering = false;
+    letGo(2400);
+  };
+  el.slider.addEventListener("pointerup", end);
+  el.slider.addEventListener("pointercancel", end);
+  el.slider.addEventListener("keydown", (e) => {
+    const steps = { ArrowRight: 0.1, ArrowUp: 0.1, ArrowLeft: -0.1, ArrowDown: -0.1, PageUp: 0.25, PageDown: -0.25, Home: -1, End: 1 };
+    if (!(e.key in steps)) return;
+    e.preventDefault();
+    const base = last < 0 ? 0 : last;
+    take();
+    changed = true;
+    render(Math.min(1, Math.max(0, Math.round((base + steps[e.key]) * 20) / 20)));   // keys never animate
+    letGo(3200);
+  });
+  el.slider.addEventListener("blur", () => letGo(2400));
   new IntersectionObserver(([entry]) => { onScreen = entry.isIntersecting; sync(); }).observe(card);
 
   const fit = () => {
-    const s = Math.min(1, innerWidth / 722, innerHeight / 437);
+    const s = Math.min(innerWidth / 722, innerHeight / 437);
     document.documentElement.style.setProperty("--fit", String(Math.max(s, 0.1)));
   };
   fit();

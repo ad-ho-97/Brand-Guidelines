@@ -66,6 +66,8 @@
     -webkit-user-select: none;
   }
   html:not(.is-ready) .card .fg { visibility: hidden; }
+  /* Inside the guidelines page the .media frame does the rounding, so the card runs edge to edge. */
+  html.is-framed .card { border-radius: 0; }
 
   /* One photo per state, stacked in state order; later states fade in on top. */
   .photo {
@@ -125,7 +127,17 @@
   .coords { font-weight: 400; }
 
   /* ---------- Slider: x 430, y 68 ---------- */
-  .slider { position: absolute; left: 430px; top: 68px; width: 20px; }
+  .slider { position: absolute; left: 430px; top: 68px; width: 20px; height: 300px; cursor: grab; touch-action: none; outline: none; }
+  /* A generous hit area around the 20px-wide rail. */
+  /* Hit area: at least ~44px wide on screen, however small the card is scaled. */
+  .slider::before { content: ""; position: absolute; inset: -14px min(-18px, calc(-24px / var(--fit))); }
+  .slider.is-dragging { cursor: grabbing; }
+  /* Grab affordance: the knob swells a touch (scale on .knob; the timeline moves .knob-pos). */
+  .knob { transition: scale 150ms cubic-bezier(0.23, 1, 0.32, 1); }
+  .slider.is-dragging .knob { scale: 1.15; }
+  @media (hover: hover) and (pointer: fine) { .slider:hover .knob { scale: 1.15; } }
+  @media (prefers-reduced-motion: reduce) { .knob { transition: none; } }
+  .slider:focus-visible .knob { outline: 2px solid #fff; outline-offset: 3px; }
   .rail { position: absolute; top: 0; left: 0; width: 20px; height: 300px; }
   .track {
     position: absolute;
@@ -169,7 +181,7 @@
           <p class="city"></p>
           <p class="coords"></p>
         </div>
-        <div class="slider" aria-hidden="true">
+        <div class="slider" role="slider" tabindex="0" aria-label="Emphasis" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" aria-valuetext="Flyer">
           <div class="rail">
             <div class="track"></div>
           </div>
@@ -273,9 +285,10 @@
   card.setAttribute("aria-label", CARD.states.map((_, i) =>
     [valueAt("eyebrow", i), valueAt("city", i), linesAt("coords", i).join(" ").trim()].join(", ")).join("; "));
 
+  if (window.self !== window.top) document.documentElement.classList.add("is-framed");
   const fit = () => {
-    const avail = document.documentElement.clientWidth;
-    document.documentElement.style.setProperty("--fit", Math.min(1, avail / 492));
+    const root = document.documentElement;
+    root.style.setProperty("--fit", Math.min(root.clientWidth / 492, innerHeight / 437));
   };
   fit();
   addEventListener("resize", fit);
@@ -340,17 +353,134 @@
     }
 
     // Pause while the card is off-screen; every animation shares one clock, so they stay in sync.
-    new IntersectionObserver(([entry]) => {
-      card.getAnimations({ subtree: true }).forEach((a) => (entry.isIntersecting ? a.play() : a.pause()));
-    }).observe(card);
+    // Reduced motion never plays the loop: the card rests on State 1 and the slider still works.
+    const all = card.getAnimations({ subtree: true });
+    let onScreen = true;
+    let user = false;      // the loop is held (hover, drag or keys)
+    let changed = false;   // the visitor moved it; resume from the state they chose
+    let hovering = false;
+    const run = () => all.forEach((a) => (onScreen && !user && !reduceMotion ? a.play() : a.pause()));
+    new IntersectionObserver(([entry]) => { onScreen = entry.isIntersecting; run(); }).observe(card);
+    if (reduceMotion) all.forEach((a) => { a.pause(); a.currentTime = 1; });
+
+    /* Slider. Hover freezes the shared clock so the knob holds still to be grabbed. Drag scrubs
+       1:1 (the knob tracks the pointer; weight, photo and text follow through the timeline), a
+       release snaps to the nearest state with a short ease-out, keys jump instantly. Once the
+       pointer has gone the loop carries on from the chosen state. */
+    const slider = card.querySelector(".slider");
+    const knobPos = card.querySelector(".knob-pos");
+    const clock = () => (all[0].currentTime ?? 0) % LOOP;
+    const seek = (ms) => all.forEach((a) => (a.currentTime = ms));
+    const holdAt = (i) => (i === 0 ? 0 : MOVES[i - 1].start + MOVES[i - 1].dur) + 1;
+    // ease^-1, so a knob position maps back to the moment it's reached inside a move
+    const bez = (x1, y1, x2, y2) => {
+      const B = (a, b, t) => 3 * a * t * (1 - t) ** 2 + 3 * b * t * t * (1 - t) + t ** 3;
+      return (y) => { let lo = 0, hi = 1; for (let i = 0; i < 24; i++) { const m = (lo + hi) / 2; (B(y1, y2, m) < y ? (lo = m) : (hi = m)); } return B(x1, x2, (lo + hi) / 2); };
+    };
+    const unease = bez(0.4, 0, 0.2, 1);
+    const STEP = DESIGN[1].knob - DESIGN[0].knob;
+    const timeForKnob = (k) => {                        // k: knob px, 0..280
+      const seg = Math.min(N - 2, Math.floor(k / STEP));
+      const f = Math.min(1, Math.max(0, (k - DESIGN[seg].knob) / STEP));
+      return f <= 0 ? holdAt(seg) : MOVES[seg].start + MOVES[seg].dur * unease(f);
+    };
+    const knobNow = () => new DOMMatrix(getComputedStyle(knobPos).transform).m42;
+    const nearest = (k) => Math.min(N - 1, Math.max(0, Math.round(k / STEP)));
+    let resume = 0, tween = 0;
+    const setState = (i) => {
+      slider.setAttribute("aria-valuenow", String(i + 1));
+      slider.setAttribute("aria-valuetext", ["Flyer", "New York", "Coordinates"][i]);
+    };
+    const take = () => { user = true; clearTimeout(resume); cancelAnimationFrame(tween); run(); };
+    const glideKnob = (to, dur) => {                    // eases the knob; the timeline follows it
+      cancelAnimationFrame(tween);
+      const from = knobNow();
+      if (reduceMotion || dur <= 0 || Math.abs(to - from) < 0.5) { seek(timeForKnob(to)); return; }
+      let t0 = null;
+      const step = (now) => {
+        if (t0 === null) t0 = now;
+        const k = Math.min(1, (now - t0) / dur);
+        seek(timeForKnob(from + (to - from) * (1 - (1 - k) ** 3)));
+        if (k < 1) tween = requestAnimationFrame(step);
+      };
+      tween = requestAnimationFrame(step);
+    };
+    const letGo = (delay) => {
+      clearTimeout(resume);
+      if (hovering || slider.classList.contains("is-dragging")) return;
+      resume = setTimeout(() => { user = false; changed = false; run(); }, changed ? delay : 0);
+    };
+    const fromPointer = (e) => {
+      const r = slider.getBoundingClientRect();
+      const y = ((e.clientY - r.top) / r.height) * 300;  // card px down the 300px rail
+      return Math.min(280, Math.max(0, y - 10));
+    };
+    const finePointer = matchMedia("(hover: hover) and (pointer: fine)");
+    slider.addEventListener("pointerenter", (e) => {
+      if (e.pointerType !== "mouse" || !finePointer.matches) return;
+      hovering = true;
+      take();
+    });
+    slider.addEventListener("pointerleave", (e) => {
+      if (e.pointerType !== "mouse") return;
+      hovering = false;
+      letGo(1800);
+    });
+    slider.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0) return;
+      take();
+      changed = true;
+      slider.setPointerCapture(e.pointerId);
+      slider.classList.add("is-dragging");
+      const to = fromPointer(e);
+      glideKnob(to, Math.abs(to - knobNow()) > 24 ? 140 : 0);   // a click down the rail glides there
+    });
+    slider.addEventListener("pointermove", (e) => {
+      if (!slider.hasPointerCapture(e.pointerId)) return;
+      cancelAnimationFrame(tween);
+      seek(timeForKnob(fromPointer(e)));
+    });
+    const end = (e) => {
+      if (!slider.hasPointerCapture(e.pointerId)) return;
+      slider.releasePointerCapture(e.pointerId);
+      slider.classList.remove("is-dragging");
+      if (e.pointerType !== "mouse") hovering = false;
+      const target = nearest(knobNow());
+      setState(target);
+      glideKnob(DESIGN[target].knob, 200);
+      letGo(2200);
+    };
+    slider.addEventListener("pointerup", end);
+    slider.addEventListener("pointercancel", end);
+    slider.addEventListener("keydown", (e) => {
+      const d = { ArrowDown: 1, ArrowRight: 1, PageDown: 1, ArrowUp: -1, ArrowLeft: -1, PageUp: -1, Home: -9, End: 9 }[e.key];
+      if (d === undefined) return;
+      e.preventDefault();
+      const target = Math.min(N - 1, Math.max(0, nearest(knobNow()) + d));
+      take();
+      changed = true;
+      setState(target);
+      cancelAnimationFrame(tween);
+      seek(holdAt(target));   // keys never animate
+      letGo(3200);
+    });
+    slider.addEventListener("blur", () => letGo(2200));
+
+    // Keep the slider's announced value in step with the loop.
+    let lastState = -1;
+    const announce = () => {
+      const s = nearest(knobNow());
+      if (s !== lastState) { lastState = s; setState(s); }
+    };
+    setInterval(() => { if (!user && onScreen) announce(); }, 400);
   };
 
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const images = [...card.querySelectorAll(".photo")].map((img) => img.decode().catch(() => {}));
   Promise.all([document.fonts.ready, ...images]).then(() => {
     document.documentElement.classList.add("is-ready");
-    // Without motion the card simply shows State 1.
-    if (!reduceMotion) animate();
+    // Without motion the card rests on State 1 (animate() keeps the loop paused) but stays scrubbable.
+    animate();
   });
 </script>
 </body>
