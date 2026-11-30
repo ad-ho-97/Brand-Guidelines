@@ -1,0 +1,15 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="200" height="212.686" viewBox="0 0 200 212.686" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Rectangle 29267" style="mix-blend-mode:multiply">
+<mask id="stroke0_0_4" fill="white">
+<path d="M0 39.7698C0 35.4865 2.72795 31.6788 6.78369 30.3012L94.4244 0.531349C96.463 -0.161096 98.6705 -0.177161 100.719 0.485542L193.078 30.3661C197.204 31.701 200 35.5436 200 39.8805V172.852C200 177.162 197.238 180.988 193.147 182.344L103.147 212.178C101.104 212.856 98.8965 212.856 96.8534 212.178L6.85344 182.344C2.76198 180.988 0 177.162 0 172.852L0 39.7698Z"/>
+</mask>
+<path d="M94.4244 0.531349L6.78369 30.3012C2.72795 31.6788 0 35.4865 0 39.7698L0 172.852C0 177.162 2.76198 180.988 6.85344 182.344L96.8534 212.178C98.8965 212.856 101.104 212.856 103.147 212.178L193.147 182.344C197.238 180.988 200 177.162 200 172.852V39.8805C200 35.5436 197.204 31.701 193.078 30.3661L100.719 0.485542C98.6705 -0.177161 96.463 -0.161096 94.4244 0.531349Z" stroke-width="10" stroke="url(#paint0_linear_0_4)" stroke-opacity="0.5" mask="url(#stroke0_0_4)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_4" x1="-78.0729" y1="-11.0915" x2="170.808" y2="291.489" gradientUnits="userSpaceOnUse">
+<stop offset="0.276912" stop-opacity="0.26"/>
+<stop offset="0.500181" stop-opacity="0.5"/>
+<stop offset="1" stop-opacity="0"/>
+</linearGradient>
+</defs>
+</svg>

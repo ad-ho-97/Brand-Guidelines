@@ -1,0 +1,12 @@
+/* Headout motion: easing tokens (the "ideal" values the playground resets to) */
+:root {
+  /* Standard: elements moving or changing on screen */
+  --ease-standard-functional:  cubic-bezier(.7, 0, .3, 1);      --duration-standard-functional:  500ms;
+  --ease-standard-expressive:  cubic-bezier(.7, -.3, .3, 1.3);  --duration-standard-expressive:  550ms;
+  /* Enter: elements arriving on screen */
+  --ease-enter-functional:     cubic-bezier(0, 0, .3, 1);       --duration-enter-functional:     250ms;
+  --ease-enter-expressive:     cubic-bezier(0, 0, .3, 1.3);     --duration-enter-expressive:     300ms;
+  /* Exit: elements leaving the screen */
+  --ease-exit-functional:      cubic-bezier(.7, 0, 1, 1);       --duration-exit-functional:      200ms;
+  --ease-exit-expressive:      cubic-bezier(.7, -.3, 1, 1);     --duration-exit-expressive:      250ms;
+}

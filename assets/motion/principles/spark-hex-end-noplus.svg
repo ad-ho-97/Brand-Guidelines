@@ -1,0 +1,25 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="141.678" height="150.353" viewBox="0 0 141.678 150.353" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Rectangle 29267" mask="url(#rimcut)">
+<g filter="url(#filter0_i_0_11)">
+<path d="M0 30.1056C0 25.8223 2.72795 22.0146 6.78369 20.637L65.9737 0.531349C68.0122 -0.161097 70.2197 -0.177161 72.2681 0.485542L134.756 20.7019C138.882 22.0369 141.678 25.8794 141.678 30.2163V120.185C141.678 124.495 138.916 128.321 134.824 129.677L73.9854 149.845C71.9424 150.522 69.7354 150.522 67.6923 149.845L6.85344 129.677C2.76198 128.321 0 124.495 0 120.185L0 30.1056Z" fill="url(#paint0_linear_0_11)"/>
+</g>
+
+</g>
+<defs>
+<mask id="rimcut" maskUnits="userSpaceOnUse" x="0" y="0" width="141.678" height="150.353"><path d="M0 30.1056C0 25.8223 2.72795 22.0146 6.78369 20.637L65.9737 0.531349C68.0122 -0.161097 70.2197 -0.177161 72.2681 0.485542L134.756 20.7019C138.882 22.0369 141.678 25.8794 141.678 30.2163V120.185C141.678 124.495 138.916 128.321 134.824 129.677L73.9854 149.845C71.9424 150.522 69.7354 150.522 67.6923 149.845L6.85344 129.677C2.76198 128.321 0 124.495 0 120.185L0 30.1056Z" fill="white"/><path d="M66.7773 2.89847C68.3062 2.37914 69.9627 2.36726 71.499 2.86429L133.986 23.0801C137.081 24.0813 139.178 26.9641 139.178 30.2168V120.185C139.178 123.417 137.106 126.286 134.038 127.304L73.1992 147.472C71.6669 147.98 70.0108 147.98 68.4785 147.472L7.63965 127.304C4.57129 126.286 2.5 123.417 2.5 120.185V30.1055C2.50006 26.8931 4.54613 24.0372 7.58789 23.0039L66.7773 2.89847Z" stroke="black" stroke-width="7"/></mask>
+<filter id="filter0_i_0_11" x="0" y="0" width="141.678" height="150.353" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset/>
+<feGaussianBlur stdDeviation="8.5"/>
+<feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.3 0"/>
+<feBlend mode="normal" in2="shape" result="effect1_innerShadow_0_11"/>
+</filter>
+<linearGradient id="paint0_linear_0_11" x1="155.414" y1="299.515" x2="25.9649" y2="7.54893" gradientUnits="userSpaceOnUse">
+<stop offset="0.68023" stop-color="#D100C7" stop-opacity="0.17"/>
+<stop offset="1" stop-color="#D100C7"/>
+</linearGradient>
+</defs>
+</svg>

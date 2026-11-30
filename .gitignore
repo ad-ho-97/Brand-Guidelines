@@ -34,6 +34,7 @@ _src/
 !/assets/layout/grid-*.png
 !/assets/layout/usage-*
 !/assets/layout/adapt-*.jpg
+!/assets/layout/incorrect/
 /assets/logo/Active.svg
 /assets/logo/Active_logomark.svg
 /assets/logo/Default.svg
@@ -61,7 +62,8 @@ _src/
 /assets/logo/primary-logo-animated.svg
 /assets/logo/qr-code.png
 /assets/logo/subbrand-grid.mp4
-/assets/motion/
+# v2 motion page assets (easing/, principles/, logo intro) are tracked; app-open stays local
+/assets/motion/app-open/
 /assets/overview/cv-purps-on-white.png
 /assets/overview/cv-white-on-image.jpg
 /assets/overview/cv-white-on-purps.png
