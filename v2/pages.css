@@ -66,59 +66,10 @@
 }
 @media (prefers-reduced-motion: reduce) { .deck-card { transition: none; } }
 
-/* ─── Media carousel (+ fullscreen lightbox) ─── */
-.mcar { position: relative; background: var(--grey-900); }
-.ar-mcar { aspect-ratio: 813 / 506; }
-.mcar-track { position: absolute; inset: 0; display: flex; transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1); }
-.mcar-slide { position: relative; flex: 0 0 100%; height: 100%; }
-.mcar-slide img, .mcar-slide video { width: 100%; height: 100%; object-fit: cover; display: block; }
-.mcar-btn, .mcar-expand {
-  position: absolute; z-index: 3; display: flex; align-items: center; justify-content: center;
-  color: #fff; background: var(--f-core-black-translucent-black-a50); border: 1px solid var(--f-core-white-translucent-white-a20);
-  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-  opacity: 0; transition: opacity 200ms ease, background-color 200ms ease, scale 160ms cubic-bezier(0.23, 1, 0.32, 1); cursor: pointer;
-}
-.mcar-btn:active, .mcar-expand:active { scale: 0.94; }
-.mcar-btn { top: 50%; transform: translateY(-50%); width: 40px; height: 40px; border-radius: 50%; }
-.mcar-btn.prev { left: var(--space-12); }
-.mcar-btn.next { right: var(--space-12); }
-.mcar-expand { top: var(--space-12); right: var(--space-12); width: 38px; height: 38px; border-radius: var(--radius-8); }
-.mcar:hover .mcar-btn, .mcar:hover .mcar-expand, .mcar:focus-within .mcar-btn, .mcar:focus-within .mcar-expand { opacity: 1; }
-.mcar-btn:hover, .mcar-expand:hover { background: var(--f-core-black-translucent-black-80); }
-.mcar-btn[disabled] { opacity: 0 !important; pointer-events: none; }
-.mcar-dots { position: absolute; inset: auto 0 var(--space-12) 0; z-index: 3; display: flex; gap: 4px; justify-content: center; }
-.mcar-dots button { width: 20px; height: 20px; padding: 0; border: 0; background: none; display: grid; place-items: center; cursor: pointer; }
-.mcar-dots button::before { content: ''; width: 7px; height: 7px; border-radius: 4px; background: var(--f-core-white-translucent-white-50); transition: width 200ms ease, background-color 200ms ease; }
-.mcar-dots button[aria-current="true"]::before { width: 18px; background: #fff; }
-/* Touch: arrows always visible (no hover) */
-@media (hover: none) { .mcar-btn, .mcar-expand { opacity: 1; } }
-
-.mcar-lightbox {
-  position: fixed; inset: 0; z-index: 300; display: flex; align-items: center; justify-content: center; background: rgb(8 4 16 / 0.94);
-  opacity: 0; visibility: hidden; transition: opacity 150ms ease, visibility 0s linear 150ms;
-}
-.mcar-lightbox.on { opacity: 1; visibility: visible; transition: opacity 200ms cubic-bezier(0.23, 1, 0.32, 1); }
-.mcar-lightbox.measuring { transition: none; }
-.mcar-lightbox .mlb-stage { transform: scale(0.96); transition: transform 150ms ease-out; }
-.mcar-lightbox.on .mlb-stage { transform: none; transition: transform 280ms cubic-bezier(0.23, 1, 0.32, 1); }
-.mlb-stage { position: relative; width: min(92vw, 1400px); height: min(86vh, 900px); display: flex; align-items: center; justify-content: center; }
-.mlb-stage img, .mlb-stage video { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: var(--radius-8); display: block; }
-.mlb-close, .mlb-nav {
-  position: absolute; display: flex; align-items: center; justify-content: center; color: #fff; cursor: pointer;
-  background: var(--f-core-white-translucent-white-10); border: 1px solid var(--f-core-white-translucent-white-20);
-}
-.mlb-close { top: var(--space-24); right: var(--space-24); width: 44px; height: 44px; border-radius: var(--radius-12); z-index: 4; }
-.mlb-nav { top: 50%; transform: translateY(-50%); width: 52px; height: 52px; border-radius: 50%; }
-.mlb-nav.prev { left: 2vw; }
-.mlb-nav.next { right: 2vw; }
-.mlb-close:hover, .mlb-nav:hover { background: var(--f-core-white-translucent-white-20); }
-.mlb-nav[disabled] { opacity: 0.25; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) {
-  .mcar-track { transition: none; }
-  .mcar-lightbox .mlb-stage, .mcar-lightbox.on .mlb-stage { transform: none; transition: none; }
   .ct-card img, .ct-card { transition: none; }
   .ct-field.is-dragging .ct-dot { scale: none; }
-  .deck-card:active, .mcar-btn:active, .mcar-expand:active { scale: none; }
+  .deck-card:active { scale: none; }
 }
 
 /* Caption under a split section's media */

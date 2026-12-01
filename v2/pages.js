@@ -7,22 +7,6 @@
 
   /* ─── Media carousels ─── */
   var CAROUSELS = {
-    purps: [
-      { type: 'image', src: C + 'purps-use-hero.jpg', alt: 'Headout tote bag on the street' },
-      { type: 'video', src: C + 'purps-use-tabs.mp4', alt: 'Headout app tabs in Purps' },
-      { type: 'image', src: C + 'purps-use-suitcase.jpg', alt: 'Traveller with a Headout-branded suitcase' },
-      { type: 'image', src: C + 'purps-use-jeep.jpg', alt: 'Headout-branded SUV on a desert dune safari' },
-      { type: 'image', src: C + 'purps-use-pocketguide.jpg', alt: 'Headout Purps pocket guide in a jacket pocket' },
-      { type: 'video', src: C + 'purps-use-appicon-loop.mp4', alt: 'Headout app icon animation' },
-      { type: 'video', src: C + 'purps-use-3.mp4', alt: 'Purps in a Headout campaign' }
-    ],
-    secondary: [
-      { type: 'video', src: C + 'secondary-use-1.mp4', alt: 'Secondary colours in use, example 1' },
-      { type: 'video', src: C + 'secondary-use-2.mp4', alt: 'Secondary colours in use, example 2' },
-      { type: 'video', src: C + 'secondary-use-3.mp4', alt: 'Secondary colours in use, example 3' },
-      { type: 'video', src: C + 'secondary-use-4.mp4', alt: 'Secondary colours in use, example 4' },
-      { type: 'video', src: C + 'secondary-use-5.mp4', alt: 'Secondary colours in use, example 5' }
-    ],
     alignment: [
       { type: 'image', src: T + 'alignment-5.jpg', alt: 'Left-aligned headline and body copy' },
       { type: 'image', src: T + 'alignment-3.jpg', alt: 'Alignment example' },
@@ -42,6 +26,7 @@
 
   function mediaEl(s, cover) {
     var el;
+    if (s.type === 'node') return s.node.cloneNode(true);
     if (s.type === 'video') {
       el = document.createElement('video');
       el.muted = true; el.loop = true; el.playsInline = true; el.preload = 'metadata';
@@ -55,7 +40,16 @@
     return el;
   }
 
-  var cars = document.querySelectorAll('.mcar[data-carousel]');
+  // Slides come from CAROUSELS[data-carousel], or from the carousel's own children
+  // (<img>, <video> or any placeholder element) when it has no data-carousel.
+  function slidesFromMarkup(car) {
+    return Array.prototype.map.call(car.children, function (el) {
+      if (el.tagName === 'IMG') return { type: 'image', src: el.getAttribute('src'), alt: el.getAttribute('alt') || '' };
+      if (el.tagName === 'VIDEO') { var so = el.querySelector('source'); return { type: 'video', src: el.getAttribute('src') || (so && so.getAttribute('src')), alt: el.getAttribute('aria-label') || '' }; }
+      return { type: 'node', node: el };
+    });
+  }
+  var cars = document.querySelectorAll('.mcar');
   if (cars.length) {
     // Lightbox (one per page)
     var lb = document.createElement('div');
@@ -108,8 +102,9 @@
     });
 
     cars.forEach(function (car) {
-      var slides = CAROUSELS[car.dataset.carousel] || [];
+      var slides = car.dataset.carousel ? (CAROUSELS[car.dataset.carousel] || []) : slidesFromMarkup(car);
       if (!slides.length) return;
+      car.textContent = '';
       var label = car.getAttribute('aria-label') || 'Media';
       car.setAttribute('role', 'region'); car.setAttribute('aria-roledescription', 'carousel');
       var idx = 0, wrap = !!car.dataset.auto;
@@ -120,45 +115,133 @@
         sl.appendChild(mediaEl(s, true)); track.appendChild(sl);
       });
       function btn(cls, html, aria) { var b = document.createElement('button'); b.type = 'button'; b.className = cls; b.innerHTML = html; b.setAttribute('aria-label', aria); return b; }
-      var prev = btn('mcar-btn prev', ICON.prev, 'Previous slide');
-      var next = btn('mcar-btn next', ICON.next, 'Next slide');
+      var chev = '<img src="../assets/ui/carousel-chevron.svg" width="18" height="18" alt="" draggable="false" />';
+      var prev = btn('mcar-btn prev', chev, 'Previous slide');
+      var next = btn('mcar-btn next', chev, 'Next slide');
       var expand = btn('mcar-expand', ICON.expand, 'Expand ' + label.toLowerCase());
       var dots = document.createElement('div'); dots.className = 'mcar-dots';
       var dotBtns = slides.map(function (_, i) {
         var d = btn('', '', 'Slide ' + (i + 1));
-        d.addEventListener('click', function () { go(i); touched(); });
         dots.appendChild(d); return d;
       });
-      car.append(track, prev, next, expand, dots);
+      // Control bar (Figma 13998:54412): previous · dots · next, across the bottom
+      var bar = document.createElement('div'); bar.className = 'mcar-bar';
+      bar.append(prev, dots, next);
+      car.append(track, expand, bar);
       var vids = track.querySelectorAll('video');
-      function go(i) {
-        idx = Math.max(0, Math.min(i, slides.length - 1));
-        track.style.transform = 'translateX(' + (-idx * 100) + '%)';
+      var n = slides.length, SLIDE_MS = 450;
+      // Seamless loop: a copy of slide 1 sits after the last slide. Last → first slides onto the copy, then
+      // snaps (invisibly) back to the real slide 1, so the loop never rewinds across every slide.
+      var loop = wrap && n > 1 && !reduceMotion;
+      if (loop) {
+        var clone = track.firstChild.cloneNode(true);
+        clone.setAttribute('aria-hidden', 'true'); clone.inert = true;
+        clone.querySelectorAll('video').forEach(function (v) { v.autoplay = false; v.removeAttribute('autoplay'); v.pause(); });
+        track.appendChild(clone);
+      }
+      var pos = 0, snapT = 0;
+      function render(p, animate) {
+        track.style.transition = animate ? '' : 'none';
+        track.style.transform = 'translateX(' + (-p * 100) + '%)';
+        if (!animate) void track.offsetWidth;   // commit the jump before any transition that follows
+        pos = p;
+        clearTimeout(snapT);
+        if (p === n) snapT = setTimeout(function () { render(0, false); }, SLIDE_MS + 60);
+      }
+      var onSlide = function () {};   // set by autoplay below
+      // dir: +1 = forwards, -1 = backwards, 0 = jump (dots). moved: the drag already set the track position.
+      function go(i, dir, moved) {
+        i = Math.max(0, Math.min(i, n - 1));
+        if (!moved) {
+          if (pos === n) render(0, false);                                   // finish a pending loop snap first
+          if (loop && dir === 1 && idx === n - 1 && i === 0) render(n, true);
+          else if (loop && dir === -1 && idx === 0 && i === n - 1) { render(n, false); render(n - 1, true); }
+          else render(i, true);
+        }
+        idx = i;
         dotBtns.forEach(function (d, k) { d.setAttribute('aria-current', String(k === idx)); });
         track.querySelectorAll('.mcar-slide').forEach(function (s, k) { s.inert = k !== idx; });
-        prev.disabled = !wrap && idx === 0; next.disabled = !wrap && idx === slides.length - 1;
+        prev.disabled = !wrap && idx === 0; next.disabled = !wrap && idx === n - 1;
+        onSlide();
       }
-      prev.addEventListener('click', function () { go(wrap ? (idx - 1 + slides.length) % slides.length : idx - 1); touched(); });
-      next.addEventListener('click', function () { go(wrap ? (idx + 1) % slides.length : idx + 1); touched(); });
+      function step(d) { go(wrap ? (idx + d + n) % n : idx + d, d); }
+      prev.addEventListener('click', function () { step(-1); });
+      next.addEventListener('click', function () { step(1); });
+      dotBtns.forEach(function (d, i) { d.addEventListener('click', function () { go(i, 0); }); });
       expand.addEventListener('click', function () { lbOpen(slides, idx, expand); });
-      // swipe
-      var x0 = null;
-      car.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') x0 = e.clientX; });
-      car.addEventListener('pointerup', function (e) { if (x0 === null) return; var dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 40) (dx < 0 ? next : prev).click(); });
-      go(0);
-      // optional autoplay: data-auto="ms" — pauses on hover/focus, after input, off-screen, and for reduced motion
-      var ms = parseInt(car.dataset.auto || '0', 10), hover = false, hold = 0, vis = true;
-      function touched() { hold = performance.now() + ms * 3; }
-      if (ms > 0 && slides.length > 1 && !reduceMotion) {
-        ['mouseenter', 'focusin'].forEach(function (ev) { car.addEventListener(ev, function () { hover = true; }); });
-        ['mouseleave', 'focusout'].forEach(function (ev) { car.addEventListener(ev, function () { hover = false; }); });
-        if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; }, { threshold: 0.3 }).observe(car);
-        setInterval(function () { if (!hover && vis && !document.hidden && performance.now() >= hold) go((idx + 1) % slides.length); }, ms);
+      // Swipe (touch and pen): the track follows the finger; a flick or a 20% drag moves on, otherwise it settles back
+      var drag = null;
+      car.addEventListener('pointerdown', function (e) {
+        if (e.pointerType === 'mouse' || e.target.closest('.mcar-bar, .mcar-expand') || drag) return;
+        drag = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now(), dx: 0, on: false };
+      });
+      car.addEventListener('pointermove', function (e) {
+        if (!drag || e.pointerId !== drag.id) return;
+        var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+        if (!drag.on) {
+          if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { drag = null; return; }   // vertical: let the page scroll
+          if (Math.abs(dx) < 8) return;
+          drag.on = true; car.setPointerCapture(e.pointerId); car.classList.add('is-dragging'); onSlide.pause && onSlide.pause();
+          if (pos === n) render(0, false);
+          // dragging right from slide 1 in a loop: stand on the copy so the last slide is there to pull in
+          drag.base = (loop && idx === 0 && dx > 0) ? n : idx;
+          render(drag.base, false);
+        }
+        var edge = !loop && ((idx === 0 && dx > 0) || (idx === n - 1 && dx < 0));
+        drag.dx = edge ? dx * 0.3 : dx;                                       // friction past the ends instead of a hard stop
+        track.style.transform = 'translateX(calc(' + (-drag.base * 100) + '% + ' + drag.dx + 'px))';
+      });
+      function endDrag(e) {
+        if (!drag || e.pointerId !== drag.id) return;
+        var d = drag; drag = null;
+        if (!d.on) return;
+        car.classList.remove('is-dragging');
+        var w = car.clientWidth, v = Math.abs(d.dx) / Math.max(1, performance.now() - d.t);
+        var dir = (Math.abs(d.dx) > w * 0.2 || v > 0.11) ? (d.dx < 0 ? 1 : -1) : 0;
+        var target = dir ? (wrap ? (idx + dir + n) % n : idx + dir) : idx;
+        if (target < 0 || target > n - 1) { target = idx; dir = 0; }
+        var p = dir === 0 ? d.base : d.base + dir;                          // visual slot to settle into
+        render(p, true);
+        go(target, dir, true);
       }
-      // only play videos while the carousel is on screen
-      if (vids.length && 'IntersectionObserver' in window && !reduceMotion) {
-        new IntersectionObserver(function (es) { vids.forEach(function (v) { es[0].isIntersecting ? v.play().catch(function () {}) : v.pause(); }); }, { threshold: 0.1 }).observe(car);
+      car.addEventListener('pointerup', endDrag);
+      car.addEventListener('pointercancel', endDrag);
+      render(0, false); go(0, 0, true);
+      // Autoplay (data-auto="ms"). Image slides hold for ms; video slides play once from the start and
+      // advance when they end. Pauses (and later resumes where it left off) while the pointer is on the
+      // controls, while a control has keyboard focus, off-screen and in a background tab. Off for reduced motion.
+      var ms = parseInt(car.dataset.auto || '0', 10);
+      var slideEls = track.querySelectorAll('.mcar-slide');   // includes the loop copy at [n]; idx never reaches it
+      var auto = ms > 0 && slides.length > 1 && !reduceMotion;
+      var onControls = false, kbFocus = false, vis = false, timer = 0, left = ms, startedAt = 0;
+      function activeVideo() { return slideEls[idx].querySelector('video'); }
+      function canRun() { return auto && vis && !onControls && !kbFocus && !document.hidden && !(drag && drag.on); }
+      function stopClock() { if (timer) { clearTimeout(timer); timer = 0; left -= performance.now() - startedAt; } }
+      function advance() { step(1); }
+      function tick() {
+        // keep every video except the active one paused; the active one plays only while running
+        vids.forEach(function (v) { if (v !== activeVideo()) v.pause(); });
+        var v = activeVideo();
+        if (v) { stopClock(); if (canRun() || (!auto && vis && !reduceMotion)) v.play().catch(function () {}); else v.pause(); return; }
+        if (canRun()) { if (!timer) { startedAt = performance.now(); timer = setTimeout(function () { timer = 0; advance(); }, Math.max(0, left)); } }
+        else stopClock();
       }
+      onSlide = function () {
+        clearTimeout(timer); timer = 0; left = ms + SLIDE_MS;   // image holds for ms once it has landed
+        var v = activeVideo(); if (v && auto) v.currentTime = 0;
+        tick();
+      };
+      onSlide.pause = tick;   // a drag started: canRun() is now false, so this stops the clock
+      if (auto) vids.forEach(function (v) { v.loop = false; v.autoplay = false; v.addEventListener('ended', function () { if (v === activeVideo()) advance(); }); });
+      [bar, expand].forEach(function (el) {
+        el.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { onControls = true; tick(); } });
+        el.addEventListener('pointerleave', function () { onControls = false; tick(); });
+      });
+      car.addEventListener('focusin', function (e) { kbFocus = e.target.matches(':focus-visible'); tick(); });
+      car.addEventListener('focusout', function () { kbFocus = false; tick(); });
+      document.addEventListener('visibilitychange', tick);
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; tick(); }, { threshold: 0.3 }).observe(car);
+      else { vis = true; tick(); }
     });
   }
 
