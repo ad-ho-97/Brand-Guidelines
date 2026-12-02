@@ -149,7 +149,7 @@
 .embed-osaka { flex: 722 1 0; aspect-ratio: 722 / 437; background: #ebedf0; }
 .embed-flyer { flex: 492 1 0; aspect-ratio: 492 / 437; background: #0f1e3a; }
 .ar-typesetting { aspect-ratio: 2508 / 1458; background: var(--grey-100); }
-.ar-type-dont { aspect-ratio: 1635 / 1078; }
+.ar-type-dont, .ar-photo-dont { aspect-ratio: 1635 / 1078; }   /* Typography and Photography incorrect usage share one tile */
 .tool-frame { width: 100%; height: calc(540 * var(--u)); border: 0; display: block; background: var(--f-core-purps-variants-purps-20); }
 .ar-combos { aspect-ratio: auto; }
 .ar-combos > img { height: auto; }
@@ -521,3 +521,35 @@
 /* Motion · easing playground (iframe sizes itself and posts its height) */
 .ezc-play { margin-top: var(--space-48); display: grid; gap: var(--space-24); }
 .ezc-play-frame > iframe { display: block; width: 100%; border: 0; aspect-ratio: 1038 / 580; background: transparent; }
+
+/* ─── Photography (Figma 13543:1375) ───
+   Built from the shared shell: pagehead, .section, .grid / .grid-3, the Iconography .styles tabs, .eyebrow, .h3, .body,
+   .dont and .mcar. Only layout glue lives here; every size is a --space / --t / --radius token. */
+.ar-photo-hero { aspect-ratio: 880 / 355.56; }   /* Figma hero box; the hero exports are trimmed of their white matte to this shape */
+.ar-photo-rule { aspect-ratio: 277 / 210; }
+.ar-photo-choice { aspect-ratio: 277 / 200; }
+/* The five kinds: Iconography's tabs + preview. Copy column holds pills, then the rule 48 below.
+   Preview takes the assets' 2096 × 1435 shape so the mock screens aren't cropped. */
+.styles.kinds { gap: var(--space-48); align-items: flex-start; }
+.kinds .styles-controls { align-content: start; gap: var(--space-48); }
+@media (min-width: 861px) { .kinds .styles-controls { flex-basis: calc(280 * var(--u)); } }
+.kinds .styles-tabs { align-items: flex-start; }        /* pills hug their label, as in Figma */
+.kinds .st-rule { margin-top: 0; }
+.kinds .styles-preview { aspect-ratio: 2096 / 1435; }
+.kinds .styles-preview > .mcar { position: absolute; inset: 0; }
+.kinds .styles-preview > .mcar[hidden] { display: none; }
+/* What all five follow: 3 × 2 on the shared 24 gutter, 48 between rows */
+.grid.grid-rules { row-gap: var(--space-48); }
+.rule .h3, .choice .h3 { margin-top: var(--space-16); }
+.rule .body, .choice .body { margin-top: var(--space-4); }
+/* Who's in the frame: three ranked choices on the same grid as the rules, so the columns line up down the page */
+.grid.grid-choices { list-style: none; margin-left: 0; margin-right: 0; padding: 0; }
+.choice .eyebrow { margin-top: var(--space-16); color: var(--purps); }
+.choice .eyebrow + .h3 { margin-top: var(--space-4); }
+.choice-when { margin-top: var(--space-8); font-size: calc(14 * var(--t)); line-height: calc(20 * var(--t)); color: var(--grey-700); }
+#whos-in-the-frame .media-caption { margin-top: var(--space-32); }
+@media (max-width: 860px) {
+  .kinds .styles-controls { gap: var(--space-16); }
+  .kinds .styles-tabs button { flex: 0 0 auto; }   /* five pills wrap at their own width instead of squeezing into one row */
+  .grid.grid-rules { row-gap: var(--space-32); }
+}

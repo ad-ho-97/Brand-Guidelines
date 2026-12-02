@@ -216,23 +216,40 @@
       var onControls = false, kbFocus = false, vis = false, timer = 0, left = ms, startedAt = 0;
       function activeVideo() { return slideEls[idx].querySelector('video'); }
       function canRun() { return auto && vis && !onControls && !kbFocus && !document.hidden && !(drag && drag.on); }
-      function stopClock() { if (timer) { clearTimeout(timer); timer = 0; left -= performance.now() - startedAt; } }
+      // Progress fill in the active dot: it runs with the image hold (or the video's playback) and freezes when the clock pauses
+      var fills = auto ? dotBtns.map(function (d) { var w = document.createElement('span'); w.className = 'mcar-prog'; w.setAttribute('aria-hidden', 'true'); var f = document.createElement('i'); w.appendChild(f); d.appendChild(w); return f; }) : [];
+      if (auto) car.classList.add('is-auto');
+      function setFill(p, dur) {
+        var f = fills[idx]; if (!f) return;
+        if (dur) { f.style.transition = 'none'; f.style.transform = 'scaleX(' + fillNow() + ')'; void f.offsetWidth; }   // commit the start point, or a fresh dot jumps to full
+        f.style.transition = dur ? 'transform ' + dur + 'ms linear' : 'none'; f.style.transform = 'scaleX(' + p + ')';
+      }
+      function fillNow() { var f = fills[idx]; return f ? new DOMMatrix(getComputedStyle(f).transform).a : 0; }
+      var raf = 0;
+      function videoFill() { var v = activeVideo(); if (v && v.duration) setFill(Math.min(1, v.currentTime / v.duration), 0); raf = requestAnimationFrame(videoFill); }
+      function stopClock() { if (timer) { clearTimeout(timer); timer = 0; left -= performance.now() - startedAt; setFill(fillNow(), 0); } }
       function advance() { step(1); }
       function tick() {
         // keep every video except the active one paused; the active one plays only while running
         vids.forEach(function (v) { if (v !== activeVideo()) v.pause(); });
         var v = activeVideo();
         if (v) { stopClock(); if (canRun() || (!auto && vis && !reduceMotion)) v.play().catch(function () {}); else v.pause(); return; }
-        if (canRun()) { if (!timer) { startedAt = performance.now(); timer = setTimeout(function () { timer = 0; advance(); }, Math.max(0, left)); } }
+        if (canRun()) { if (!timer) { startedAt = performance.now(); setFill(1, Math.max(0, left)); timer = setTimeout(function () { timer = 0; advance(); }, Math.max(0, left)); } }
         else stopClock();
       }
       onSlide = function () {
         clearTimeout(timer); timer = 0; left = ms + SLIDE_MS;   // image holds for ms once it has landed
+        fills.forEach(function (f) { f.style.transition = 'none'; f.style.transform = 'scaleX(0)'; });
         var v = activeVideo(); if (v && auto) v.currentTime = 0;
         tick();
       };
       onSlide.pause = tick;   // a drag started: canRun() is now false, so this stops the clock
-      if (auto) vids.forEach(function (v) { v.loop = false; v.autoplay = false; v.addEventListener('ended', function () { if (v === activeVideo()) advance(); }); });
+      if (auto) vids.forEach(function (v) {
+        v.loop = false; v.autoplay = false;
+        v.addEventListener('ended', function () { if (v === activeVideo()) advance(); });
+        v.addEventListener('playing', function () { if (v === activeVideo() && !raf) videoFill(); });
+        v.addEventListener('pause', function () { cancelAnimationFrame(raf); raf = 0; });
+      });
       [bar, expand].forEach(function (el) {
         el.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { onControls = true; tick(); } });
         el.addEventListener('pointerleave', function () { onControls = false; tick(); });
@@ -534,13 +551,15 @@
   var list = document.querySelector('.styles-tabs'); if (!list) return;
   var tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
   var panel = document.getElementById('st-panel'), rule = panel.querySelector('.st-rule'), used = panel.querySelector('.st-used'), prev = document.querySelector('.st-preview');
-  var DATA = [
+  // A page can carry its own tab copy on the buttons (data-rule / data-used / data-ph); otherwise Iconography's data below
+  var own = tabs[0].hasAttribute('data-rule');
+  var DATA = own ? tabs.map(function (t) { return [t.getAttribute('data-rule'), t.getAttribute('data-used'), t.getAttribute('data-ph')]; }) : [
     ['Our default, and the one you\'ll use most. Line icons work anywhere an icon simply needs to say what something is: navigation, actions, lists, inputs and labels. They stay light and let the content lead.', 'Used in: navbar, lists, inputs, buttons', 'Stroke icons in use — e.g. navbar, list rows, inputs'],
     ['The same icon with more weight. Use it to show that something is active or selected, like the current tab in the navbar. Every filled icon has a stroke twin, so switching between the two reads as a change of state.', 'Used in: active tabs, selected states, small badges', 'Filled icons in use — e.g. active navbar tab, selected states'],
     ['Stroke icons with a colour accent, and fully coloured icons. Use them as expression where there is no photo or illustration to carry the message, such as value props and trust strips. Keep the accent to one small detail and stay within the brand palette.', 'Used in: value props, trust strips, descriptor rows, banners', 'Mixed icons in use — e.g. trust strip, value props']
   ];
   var box = document.getElementById('st-media');
-  var MEDIA = [
+  var MEDIA = own ? [] : [
     { type: 'video', src: '../assets/iconography/style-stroke.mp4', label: 'Stroke icons in use', ratio: '2454 / 1680' },
     { type: 'video', src: '../assets/iconography/style-filled.mp4?v=2', label: 'Filled icons in use: the active tab in the navbar', ratio: '2454 / 1680' },
     { type: 'video', src: '../assets/iconography/style-mixed.mp4', label: 'Mixed icons in use: value props', ratio: '1636 / 1120' }
@@ -563,7 +582,9 @@
     rule.textContent = DATA[i][0]; used.textContent = DATA[i][1];
     // Preview: real media where we have it, otherwise the labelled placeholder
     var m = MEDIA[i];
-    if (box) {
+    var panes = box ? box.querySelectorAll('[data-pane]') : [];
+    if (panes.length) Array.prototype.forEach.call(panes, function (p, k) { p.hidden = k !== i; });   // one carousel per tab, built by the media carousel above
+    else if (box) {
       box.classList.toggle('placeholder', !m);
       // Box keeps one fixed shape (CSS) so the section never changes height between tabs;
       // every clip is exported at the tile's 2454×1680 shape, so it fills the tile without cropping.

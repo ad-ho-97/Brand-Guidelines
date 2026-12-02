@@ -710,6 +710,13 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .mcar-dots button::before { content: ''; width: var(--dot); height: 7px; border-radius: 4px; background: var(--f-core-white-translucent-white-a30); transition: width var(--slide-ms) var(--slide-ease), background-color 200ms ease; }
 .mcar-dots button[aria-current="true"]::before { background: #fff; }
 .mcar-dots button::after { content: ''; position: absolute; inset: -6px -2px; }   /* taller hit area without widening the gaps */
+/* Autoplay progress: the active pill becomes a track (white 50%) that fills white over the slide's hold or the video's length.
+   The fill is a scaled child inside a rounded clip, so the ends stay round at every point. Off without data-auto / reduced motion. */
+.mcar-dots button::before, .mcar-prog { grid-area: 1 / 1; }
+.mcar-prog { width: var(--dot); height: 7px; border-radius: 4px; overflow: hidden; opacity: 0; transition: width var(--slide-ms) var(--slide-ease), opacity 200ms ease; pointer-events: none; }
+.mcar-prog > i { display: block; width: 100%; height: 100%; background: #fff; transform: scaleX(0); transform-origin: left center; will-change: transform; }
+.mcar.is-auto .mcar-dots button[aria-current="true"]::before { background: var(--f-core-white-translucent-white-a50); }
+.mcar.is-auto .mcar-dots button[aria-current="true"] .mcar-prog { opacity: 1; }
 
 .mcar-lightbox {
   position: fixed; inset: 0; z-index: 300; display: flex; align-items: center; justify-content: center; background: rgb(8 4 16 / 0.94);
