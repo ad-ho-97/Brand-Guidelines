@@ -6,6 +6,9 @@
 
 /* ─── Page footer-less hero (same box as Logo) ─── */
 .hero-media > video, .hero-media > img { width: 100%; height: 100%; object-fit: cover; }
+/* Colour hero: the gradient video fades to white; multiply it over the page surface so its white reads as #fafafa */
+.hero-media.on-surface { background: var(--surface-page); box-shadow: none; }   /* no card edge, so the fade runs straight into the page */
+.hero-media.on-surface > video { mix-blend-mode: multiply; }
 
 /* ─── Colour decks: stacked cards that lift on hover, click to copy ─── */
 .deck-wrap { margin-top: calc(104 * var(--u)); }            /* room for the lifted card above the band */
@@ -20,7 +23,7 @@
   transition: transform 450ms cubic-bezier(0.15, 0.5, 0.05, 1), scale 160ms cubic-bezier(0.23, 1, 0.32, 1);
   cursor: pointer; border: 0; padding: 0; font: inherit; text-align: left;
 }
-.deck-card.lite { box-shadow: inset 0 0 0 1px var(--f-core-black-translucent-black-a10); }
+.deck-card { box-shadow: inset 0 0 0 1px var(--f-core-black-translucent-black-a10); }
 .dk-info {
   position: absolute; inset: 0 0 auto 0; display: flex; justify-content: space-between; align-items: flex-start;
   gap: var(--space-12); padding: calc(15 * var(--u)) calc(18 * var(--u));
@@ -66,6 +69,47 @@
 }
 @media (prefers-reduced-motion: reduce) { .deck-card { transition: none; } }
 
+/* ─── Playground ramps: one strip per colour family, lightest to deepest. Hover or focus a step to read it, click to copy ─── */
+.section-head + .ramps { margin-top: var(--space-32); }
+.ramps { display: grid; gap: var(--space-8); }
+/* One line per family: name · strip · hex readout */
+.ramp { display: grid; grid-template-columns: calc(56 * var(--u)) minmax(0, 1fr) calc(60 * var(--u)); align-items: center; column-gap: var(--space-12); }
+.ramp-head { display: contents; font-family: var(--ht); font-size: calc(14 * var(--t)); line-height: calc(20 * var(--t)); font-weight: 500; color: var(--grey-900); }
+.ramp-head > :first-child { grid-column: 1; grid-row: 1; font-family: var(--ht); font-size: calc(14 * var(--t)); font-weight: 500; color: var(--grey-900); }
+.ramp-read { grid-column: 3; grid-row: 1; text-align: right; font-family: var(--ht); font-size: calc(13 * var(--t)); font-weight: 400; color: var(--grey-700); font-variant-numeric: tabular-nums; white-space: nowrap; transition: opacity 110ms ease, filter 110ms ease; }
+.ramp-read.is-swapping { opacity: 0; filter: blur(2px); }
+.ramp-strip { grid-column: 2; grid-row: 1; position: relative; display: flex; height: calc(36 * var(--u)); border-radius: calc(10 * var(--u)); overflow: hidden; }
+.ramp-strip::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--f-core-black-translucent-black-a10); pointer-events: none; }
+.ramp-sw {
+  position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; border: 0; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: flex-grow 280ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.ramp-sw.is-base { flex-grow: 1.6; }
+/* Hex printed inside the step, in ink that reads on it. Shown on the picked step and while "Copied" is up. */
+.ramp-lab {
+  position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none;
+  font-family: var(--ht); font-size: calc(12 * var(--t)); font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap;
+  opacity: 0; transition: opacity 120ms ease, filter 110ms ease;
+}
+.ramp-lab.is-swapping { opacity: 0 !important; filter: blur(2px); }
+.ramp-sw.is-copied .ramp-lab { opacity: 1; }
+/* Mouse and keyboard: the picked step widens so even a thin Purps step has room for its value; its neighbours give way */
+@media (hover: hover) {
+  .ramp-sw:hover, .ramp-sw:focus-visible, .ramp-sw.is-copied { flex-grow: 2.6; }
+  .ramp-sw:hover .ramp-lab, .ramp-sw:focus-visible .ramp-lab { opacity: 1; transition-delay: 60ms; }
+}
+.ramp-sw:focus-visible { outline: none; }
+@media (max-width: 860px) {
+  .section-head + .ramps { margin-top: var(--space-24); }
+  /* Phones: name and hex on a line above the strip */
+  .ramp { grid-template-columns: 1fr auto; row-gap: calc(4 * var(--u)); }
+  .ramp-head > :first-child { grid-column: 1; }
+  .ramp-read { grid-column: 2; }
+  .ramp-strip { grid-column: 1 / -1; grid-row: 2; height: calc(32 * var(--u)); }
+  .ramps { gap: var(--space-12); }
+}
+@media (prefers-reduced-motion: reduce) { .ramp-sw, .ramp-read, .ramp-lab { transition: none; } }
+
 @media (prefers-reduced-motion: reduce) {
   .ct-card img, .ct-card { transition: none; }
   .ct-field.is-dragging .ct-dot { scale: none; }
@@ -87,7 +131,7 @@
 /* Stage: full field width, always 399:506, centred. On desktop it is exactly the field; on phones it overflows top and bottom. */
 .ct-stage { position: absolute; left: 0; top: 50%; width: 100%; aspect-ratio: 399 / 506; transform: translateY(-50%); }
 .ct-field.is-dragging, .ct-field.is-dragging .ct-dot { cursor: grabbing; }
-.ct-field .ct-state { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 400ms cubic-bezier(0.23, 1, 0.32, 1); pointer-events: none; }
+.ct-field .ct-state { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 250ms cubic-bezier(0.23, 1, 0.32, 1); pointer-events: none; }
 .ct-field .ct-state.on { opacity: 1; }
 .ct-hex-glass {
   position: absolute; inset: 0; pointer-events: none; z-index: 1;

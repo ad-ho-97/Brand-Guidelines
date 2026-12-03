@@ -291,7 +291,7 @@
       card.className = 'deck-card' + (lum(c.h) > 0.88 ? ' lite' : '');
       card.style.left = (i * step).toFixed(3) + '%'; card.style.width = cardW + '%'; card.style.background = c.h;
       card.setAttribute('aria-label', c.n + ', ' + c.h + '. Copy hex');
-      card.innerHTML = '<span class="dk-info" style="color:' + (lum(c.h) > 0.6 ? '#111111' : '#FFFFFF') + '"><span class="nm">' + c.n + '</span><span class="dk-right"><span class="hex">' + c.h + '</span><span class="hint">' + (touch ? 'Tap to copy' : 'Click to copy') + '</span></span></span>';
+      card.innerHTML = '<span class="dk-info" style="color:' + (c.ink || (lum(c.h) > 0.6 ? '#111111' : '#FFFFFF')) + '"><span class="nm">' + c.n + '</span><span class="dk-right"><span class="hex">' + c.h + '</span><span class="hint">' + (touch ? 'Tap to copy' : 'Click to copy') + '</span></span></span>';
       // Phones: the first tap opens a card in the stack, a tap on the open card copies. Desktop: click copies.
       card.addEventListener('click', function () {
         if (stacked.matches && !card.classList.contains('is-open')) { cards.forEach(function (x) { x.classList.toggle('is-open', x === card); }); return; }
@@ -307,6 +307,62 @@
   }
   buildDeck('deck-primary', [{ n: 'Purps', h: '#8000FF' }, { n: 'White', h: '#FFFFFF' }, { n: 'Slate Black', h: '#111111' }], 66);
   buildDeck('deck-secondary', [{ n: 'Pink', h: '#FE3394' }, { n: 'Green', h: '#15D676' }, { n: 'Blue', h: '#00D5FF' }, { n: 'Yellow', h: '#FFE900' }, { n: 'Orange', h: '#FF7B00' }], 32);
+
+  // Playground: tints and shades per family, lightest to deepest. `b` is the index of the core colour.
+  // Purps, Neutral and Red are Eevee's colors.core.purps / grey / warningred; the five secondary ranges are the revised palette.
+  function buildRamps(id, rows) {
+    var host = document.getElementById(id); if (!host) return;
+    var noHover = window.matchMedia('(hover: none)').matches;
+    rows.forEach(function (r) {
+      var row = document.createElement('div'); row.className = 'ramp';
+      var head = document.createElement('div'); head.className = 'ramp-head';
+      var nm = document.createElement('span'); nm.textContent = r.n;
+      var read = document.createElement('span'); read.className = 'ramp-read'; read.textContent = r.s[r.b];
+      head.append(nm, read);
+      var strip = document.createElement('div'); strip.className = 'ramp-strip';
+      strip.setAttribute('role', 'group'); strip.setAttribute('aria-label', r.n + ', ' + r.s.length + ' steps, lightest to deepest');
+      var cur = r.b, shown = r.s[r.b];
+      function say(t) { if (t === shown) return; shown = t; swapText(read, t); }
+      var sws = r.s.map(function (h, i) {
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'ramp-sw' + (i === r.b && r.wide ? ' is-base' : '');
+        b.style.background = h; b.tabIndex = i === r.b ? 0 : -1;
+        var lab = document.createElement('span'); lab.className = 'ramp-lab'; lab.setAttribute('aria-hidden', 'true');
+        lab.style.color = lum(h) > 0.6 ? '#111111' : '#FFFFFF'; lab.textContent = h; b.appendChild(lab);
+        b.setAttribute('aria-label', r.n + ' ' + (i + 1) + ' of ' + r.s.length + ', ' + h + '. Copy hex');
+        b.addEventListener('pointerenter', function () { say(h); });
+        b.addEventListener('focus', function () { cur = i; sws.forEach(function (x, k) { x.tabIndex = k === i ? 0 : -1; }); say(h); });
+        b.addEventListener('click', function () {
+          // "Copied" lands in the step that was clicked; touch has no hover label, so the readout says it there too
+          function done() {
+            swapText(lab, 'Copied'); b.classList.add('is-copied'); live.textContent = r.n + ' ' + h + ' copied';
+            if (noHover) say('Copied ' + h);
+            clearTimeout(b._t); b._t = setTimeout(function () { swapText(lab, h); b.classList.remove('is-copied'); if (noHover) say(h); }, 1200);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(h).then(done, done); else done();
+        });
+        strip.appendChild(b); return b;
+      });
+      strip.addEventListener('pointerleave', function () { if (!strip.contains(document.activeElement)) say(r.s[r.b]); });
+      strip.addEventListener('focusout', function (e) { if (!strip.contains(e.relatedTarget)) say(r.s[r.b]); });
+      // One tab stop per family; arrow keys walk the steps
+      strip.addEventListener('keydown', function (e) {
+        var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (e.key === 'Home') { d = -cur; } else if (e.key === 'End') { d = sws.length - 1 - cur; }
+        if (!d) return; e.preventDefault(); sws[Math.max(0, Math.min(sws.length - 1, cur + d))].focus();
+      });
+      row.append(head, strip); host.appendChild(row);
+    });
+  }
+  buildRamps('ramps-playground', [
+    { n: 'Purps', b: 11, s: ['#F8F6FF', '#F3E9FF', '#ECD9FF', '#E6D1FF', '#E6CCFF', '#DFBFFF', '#D9B3FF', '#CC99FF', '#C68CFF', '#B266FF', '#9933FF', '#8000FF', '#7300E5', '#6600CC', '#330066', '#150029'] },
+    { n: 'Pink',   b: 3, wide: true, s: ['#FFF2F8', '#FFA4CF', '#FF66AF', '#FE3394', '#CC0062', '#660031'] },
+    { n: 'Green',  b: 3, wide: true, s: ['#DEFFEE', '#AAFFD4', '#49EE9C', '#15D676', '#10A35A', '#095730'] },
+    { n: 'Blue',   b: 3, wide: true, s: ['#D6F8FF', '#A4F0FF', '#66E6FF', '#00D5FF', '#0095B2', '#00404D'] },
+    { n: 'Yellow', b: 3, wide: true, s: ['#FFFDE5', '#FFF9B5', '#FFF266', '#FFE900', '#B2A300', '#4D4600'] },
+    { n: 'Orange', b: 3, wide: true, s: ['#FFEAD7', '#FFD5AE', '#FFAD60', '#FF7B00', '#B25600', '#4D2500'] },
+    { n: 'Neutral', b: 5, s: ['#FAFAFA', '#F8F8F8', '#F0F0F0', '#E2E2E2', '#C4C4C4', '#9F9F9F', '#888888', '#666666', '#444444', '#222222'] },
+    { n: 'Red',    b: 4, s: ['#FFE5E5', '#FFD8D8', '#EF9494', '#EF4C4C', '#EF0404', '#D60404', '#BD0303', '#570101'] }
+  ]);
 
   /* ─── Suggested combinations tool ─── */
   var field = document.getElementById('ct-field');
@@ -393,12 +449,12 @@
         if (p >= 1) { tween = null; pulse(); }
         place();
       }
-      if (target !== shown && (!tween || dragging)) show(target);   // swap the theme once the dot has landed, so the heavy repaint never lands mid-travel
+      if (target !== shown && (!tween || dragging || now - tween.t0 >= tween.dur * 0.5)) show(target);   // swap the theme halfway through the dot's travel, so the field answers without waiting for it to land
       requestAnimationFrame(frame);
     }
     dot.setAttribute('aria-valuemin', '1'); dot.setAttribute('aria-valuemax', '6');
     show(0); place(); tweenTarget = 0; requestAnimationFrame(frame);
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; if (vis) nextAuto = performance.now() + DWELL; else touched = false; }, { threshold: 0.25 }).observe(field);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; if (vis) nextAuto = performance.now() + 700; else touched = false; }, { threshold: 0.25 }).observe(field);
     // While dragging, the dot follows the finger (inside the hex) and the mood follows the nearest point
     var grabDX = 0, grabDY = 0;   // where on the dot it was grabbed, so it doesn't jump to centre under the cursor
     function pick(e) {
