@@ -1,0 +1,111 @@
+/* Next up — the hand-off at the end of every guideline page (built by next-up.js).
+   When the page runs out, more scrolling pins its last screen, slides the sidebar then the page off to the left
+   while it shrinks (to 90%) and fades (to 30%), and the next page's directory row and visual arrive on the right.
+   The page motion is scroll-scrubbed; the arrival is one timed, ordered beat. Transform + opacity only.
+   Everything here is scoped to html.nu-page, which next-up.js sets only on pages it builds a hand-off for. */
+
+:root { --nu-run: 140vh; --nu-ease: cubic-bezier(0.32, 0.72, 0, 1); }
+
+/* ── The page is the "card" that slides away: an opaque face on its own layer ── */
+html.nu-page .main { position: relative; z-index: 2; background: var(--surface-page); }
+html.nu-ready .main { position: sticky; top: var(--nu-top); }  /* pins its last screen; set once JS has measured */
+html.nu-on .sidebar { background: var(--surface-page); }
+/* the page face continues under the sidebar, so when the sidebar slides off first there's page behind it */
+html.nu-page .main::before { content: ''; position: absolute; top: 0; bottom: 0; right: 100%; width: var(--sidebar-w); background: var(--surface-page); }
+html.nu-on .main, html.nu-on .sidebar, html.nu-on .m-header { will-change: transform, opacity; }
+
+/* scroll room after the page; transparent and click-through */
+.nu-runway { height: var(--nu-run); pointer-events: none; }
+
+/* ── The next page, waiting underneath on the same surface ── */
+.nu-stage {
+  position: fixed; inset: 0; z-index: 1; visibility: hidden;
+  background: var(--surface-page); color: var(--grey-900); -webkit-font-smoothing: antialiased;
+  display: grid; grid-template-columns: 22vw 1fr; /* first track = the strip of page left behind */
+}
+html.nu-on .nu-stage { visibility: visible; }
+
+.nu-inner {
+  grid-column: 2; position: relative;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: center;
+  column-gap: clamp(32px, 4.5vw, 80px);
+  padding: clamp(24px, 4vh, 48px) clamp(24px, 4vw, 64px);
+}
+.nu-col { display: grid; justify-items: start; }
+
+/* same values as .eyebrow in pages.css (not every page loads pages.css) */
+.nu-eyebrow {
+  margin: 0 0 var(--space-16);
+  font-size: var(--caps-size); line-height: var(--caps-lh); font-weight: var(--caps-weight); letter-spacing: var(--caps-track);
+  text-transform: uppercase; color: var(--grey-700);
+}
+
+/* the next page's name, in the Overview page's directory type */
+.nu-rows { list-style: none; margin: 0; padding: 0; }
+.nu-row {
+  font-family: var(--hd); font-weight: 500; letter-spacing: -0.01em;
+  font-size: clamp(44px, 4.6vw, 75px); line-height: 1.18; text-wrap: balance;
+}
+.nu-row a { display: inline-flex; color: var(--grey-900); text-decoration: none; border-radius: 4px; touch-action: manipulation; }
+.nu-row a:focus-visible { outline: 2px solid var(--grey-900); outline-offset: 6px; }
+.nu-go { display: inline-flex; flex: none; width: 0.58em; height: 0.58em; margin-top: 0.08em; /* optical: centred on the x-height */ transition: transform 150ms ease-out; }
+.nu-go svg { width: 100%; height: 100%; display: block; }
+.nu-row a:active .nu-go { transform: translateX(2px); }
+
+.nu-intro {
+  margin: var(--space-24) 0 0; max-width: var(--copy);
+  font-size: calc(17 * var(--t)); line-height: calc(28 * var(--t)); color: var(--grey-700); text-wrap: pretty;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; /* long intros stay three lines */
+}
+
+/* preview pane: one frame for every kind of visual (video, photo, artwork); media covers it */
+.nu-pane {
+  position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; max-height: min(64vh, 640px);
+  border-radius: var(--card-radius); overflow: hidden; isolation: isolate; background: var(--grey-100);
+}
+.nu-pane > img, .nu-pane > video {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
+  pointer-events: none; user-select: none;
+}
+
+/* ── Arrival: one timed, ordered beat once the page has cleared the column (.is-in, set by next-up.js).
+   Timed rather than scrubbed so it lands crisply at any scroll speed; transitions, so reversing retargets.
+   Order (--d): label 0 → name 50ms → intro 130ms → visual 170ms. Exits are quick and quiet. ── */
+.nu-fade { opacity: 0; transform: translateY(10px); transition: opacity 150ms ease-in, transform 150ms ease-in; }
+.nu-fade.is-in { opacity: 1; transform: none; transition: opacity 360ms ease-out var(--d), transform 600ms var(--nu-ease) var(--d); }
+
+/* the name rises out of a mask */
+.nu-mask { display: inline-flex; overflow: hidden; padding-bottom: 0.14em; margin-bottom: -0.14em; /* room for descenders */ }
+.nu-rise { display: inline-flex; align-items: center; gap: 0.22em; transform: translateY(110%); transition: transform 180ms ease-in; }
+.nu-row.is-in .nu-rise { transform: none; transition: transform 720ms var(--nu-ease) var(--d); }
+
+/* the visual grows out from its bottom-right corner: frame first, picture settling a beat later */
+.nu-pane { transform-origin: right bottom; transform: scale(0.8); opacity: 0; transition: transform 200ms ease-in, opacity 150ms ease-in; }
+.nu-pane > img, .nu-pane > video { transform-origin: right bottom; transform: scale(1.3); transition: transform 200ms ease-in; }
+.nu-pane.is-in { transform: none; opacity: 1; transition: transform 700ms var(--nu-ease) var(--d), opacity 240ms ease-out var(--d); }
+.nu-pane.is-in > img, .nu-pane.is-in > video { transform: none; transition: transform 900ms var(--nu-ease) calc(var(--d) + 90ms); }
+
+@media (hover: hover) and (pointer: fine) {
+  .nu-row a:hover .nu-go { transform: translateX(4px); }
+  /* hover zoom uses the separate `scale` property, so it layers on the entrance transform */
+  .nu-pane > img, .nu-pane > video { transition: transform 200ms ease-in, scale 400ms cubic-bezier(0.23, 1, 0.32, 1); }
+  .nu-pane.is-in > img, .nu-pane.is-in > video { transition: transform 900ms var(--nu-ease) calc(var(--d) + 90ms), scale 400ms cubic-bezier(0.23, 1, 0.32, 1); }
+  .nu-pane:hover > img, .nu-pane:hover > video { scale: 1.02; }
+}
+
+@media (max-width: 900px) {
+  .nu-stage { grid-template-columns: 10vw 1fr; }
+  .nu-inner { grid-template-columns: 1fr; row-gap: var(--space-32); align-content: center; }
+  .nu-pane { order: -1; aspect-ratio: 16 / 10; }
+  .nu-row { font-size: clamp(36px, 9vw, 56px); }
+}
+
+/* Reduced motion: no pin, no slide, no entrance. "Next up" is simply the page's last section. */
+@media (prefers-reduced-motion: reduce) {
+  .nu-runway { display: none; }
+  .nu-stage { position: relative; visibility: visible; min-height: 80vh; grid-template-columns: 1fr; margin-left: var(--sidebar-w); }
+  .nu-inner { grid-column: 1; }
+  .nu-pane, .nu-pane > img, .nu-pane > video, .nu-fade, .nu-rise { transform: none; opacity: 1; }
+  .nu-go, .nu-pane, .nu-pane > img, .nu-pane > video, .nu-fade, .nu-rise { transition: none; }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 860px) { .nu-stage { margin-left: 0; } }  /* sidebar hides at 860 */

@@ -1,0 +1,171 @@
+/* ─── Motion page (from the Motion guidelines artifact, Figma 13877:1894) ───
+   Built on the shared shell: pagehead, .section, .grid, .usage, .eyebrow, .h3, .body, .media, .dont.
+   Clip crops are the artifact's own framing, measured from its Figma slots and kept as percentages of the slot,
+   so a clip shows the same part of the recording at any width. */
+
+/* Small pill: "Job · Feedback", the principle a pattern serves */
+.mo-chip {
+  display: inline-flex; align-items: center; height: calc(26 * var(--t)); padding: 0 var(--space-12);
+  border-radius: 999px; background: var(--f-core-black-translucent-black-a05); box-shadow: inset 0 0 0 1px var(--grey-200);
+  font-size: calc(12 * var(--t)); line-height: 1; color: var(--grey-900); white-space: nowrap;
+}
+
+/* A clip cropped the way Figma frames it: --x/--y/--w/--h are % of the slot */
+/* (scoped so it beats the shell's .media > video fill rule) */
+.media .mo-crop, .mo-layer .mo-crop, .mo-win .mo-crop { position: absolute; left: var(--x, 0%); top: var(--y, 0%); width: var(--w, 100%); height: var(--h, 100%); max-width: none; object-fit: fill; display: block; }
+.media .mo-crop.is-cover, .mo-layer .mo-crop.is-cover { object-fit: cover; }
+.mo-win { position: absolute; overflow: hidden; }
+
+/* ── 01 · Two kinds of movement (Figma 14370:2895 / 2927): the clip leads, the facts sit as label / answer rows ── */
+.mo-kind { display: grid; align-content: start; gap: var(--space-16); padding: var(--space-24); border-radius: var(--card-radius); background: var(--surface-white); box-shadow: var(--shadow-card); }
+.mo-kind__title { font-family: var(--hd); font-weight: 500; font-size: calc(18 * var(--t)); line-height: calc(24 * var(--t)); color: var(--grey-900); }
+.mo-kind__head .body { margin-top: var(--space-4); color: var(--grey-900); }
+/* the clip is framed larger than its box and offset, the way the Figma frames it (% of the 609 × 388 box) */
+.mo-kind__media { aspect-ratio: 609 / 388; border-radius: var(--radius-12); background: var(--surface-white); box-shadow: inset 0 0 0 1px rgb(0 0 0 / .06); }
+.mo-kind__media.is-plate { background: url(../assets/motion/clips/interaction-plate.jpg) center / cover; }   /* soft brand glow behind the browser window */
+.mo-facts { display: grid; gap: var(--space-4); margin: 0; }
+.mo-facts > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: baseline; }
+.mo-facts dt { font-size: calc(13 * var(--t)); line-height: calc(19 * var(--t)); color: var(--grey-700); }   /* same as the principle labels (.mo-job) */
+.mo-facts dd { margin: 0; font-size: calc(14 * var(--t)); line-height: calc(21 * var(--t)); color: var(--grey-900); }
+
+/* Principles layout — decided from the v2/_proto/principles prototype (2026-12-03)
+   - Direction: scroll layout + vertical Product/Brand tabs under each principle's copy (Figma 14370:2781)
+   - One clip at a time; the playing tab's line fills over the clip's length (3–8 s), then hands over
+   - Clip pins centred in the viewport; the active principle lines up with the clip's centre
+   - Rejected: both clips side by side (heavy, two things moving), thumbnail swap (brand felt secondary),
+     tabs under the clip (captions truncated), tabs over the clip (scrim on footage), static rows without scroll */
+/* ── 02 · Principles: the copy scrolls on the left, the clip pins centred on the right (Figma 14370:2781).
+   Each principle has a Product and a Brand tab; the playing tab's line fills over its clip, then hands over. ── */
+.mo-principles { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 7fr); gap: var(--space-32); margin-top: var(--space-32); }
+.mo-steps { display: grid; }
+/* step heights come from motion-page.js: --edge = clip height (first/last start and end centred on it), --mid = clip + a beat */
+.mo-step { min-height: var(--mid, 70vh); display: flex; flex-direction: column; justify-content: center; }
+.mo-step:first-child { min-height: var(--edge, 40vh); }
+.mo-step:last-child { min-height: calc(var(--edge, 40vh) + var(--cap, 0px)); padding-bottom: var(--cap, 0px); }
+.mo-job { font-size: calc(13 * var(--t)); line-height: calc(19 * var(--t)); color: var(--grey-700); }
+.mo-step .h3 { margin-top: var(--space-12); color: var(--f-core-neutrals-grey-400); transition: color 200ms ease; }   /* eyebrow sits with its title */
+.mo-step__title { all: unset; cursor: pointer; }
+.mo-step__title:focus-visible { outline: 2px solid var(--grey-900); outline-offset: 4px; border-radius: 4px; }
+@media (hover: hover) and (pointer: fine) { .mo-step:not([data-on]) .mo-step__title:hover { color: var(--grey-700); } }
+.mo-step .body { margin-top: var(--space-8); }
+.mo-step .mo-job, .mo-step .body, .mo-tabs { opacity: .4; transition: opacity 200ms ease; }
+.mo-step[data-on] .h3 { color: var(--grey-900); }
+.mo-step[data-on] .mo-step__title { cursor: default; }
+.mo-step[data-on] .mo-job, .mo-step[data-on] .body, .mo-step[data-on] .mo-tabs { opacity: 1; }
+
+/* Product / Brand tabs: a label with the same space above and below, then a line that fills while its clip plays */
+.mo-tabs { display: grid; margin-top: var(--space-24); }
+.mo-tab { all: unset; display: grid; gap: var(--space-12); min-height: 44px; padding-top: var(--space-12); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.mo-tab__label { font-size: calc(15 * var(--t)); line-height: calc(22 * var(--t)); font-weight: 500; color: var(--grey-700); transition: color 150ms ease; }
+.mo-tab[aria-selected="true"] .mo-tab__label { color: var(--grey-900); }
+@media (hover: hover) and (pointer: fine) { .mo-tab:hover .mo-tab__label { color: var(--grey-900); } }
+.mo-tab:focus-visible { outline: 2px solid var(--grey-900); outline-offset: 2px; border-radius: 4px; }
+.mo-tab__track { position: relative; height: 2px; overflow: hidden; background: rgb(0 0 0 / .08); }
+.mo-tab__fill { position: absolute; inset: 0; background: var(--grey-900); transform: scaleX(0); transform-origin: 0 50%; }
+.mo-tab.is-full .mo-tab__fill { transform: scaleX(1); }   /* reduced motion: the selected tab shows a full line */
+
+.mo-stage { position: sticky; top: var(--top, 20vh); align-self: start; display: grid; }
+.mo-pane { grid-area: 1 / 1; transition: opacity 220ms ease, visibility 0s; }
+.mo-pane[hidden] { display: block; opacity: 0; visibility: hidden; transition: opacity 220ms ease, visibility 0s 220ms; }
+.mo-frame { aspect-ratio: 577 / 395; container-type: inline-size; background: #f6f6f4; }
+.mo-caps { display: grid; margin-top: var(--space-8); }
+.mo-cap { grid-area: 1 / 1; font-size: calc(13 * var(--t)); line-height: calc(19 * var(--t)); color: var(--grey-700); text-wrap: pretty; opacity: 0; transition: opacity 250ms ease; }
+.mo-cap.is-on { opacity: 1; }
+
+/* Product and Brand live in the same frame; the swap is a cross-fade in step with the caption */
+.mo-layer { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; opacity: 0; transition: opacity 250ms ease; }
+.mo-layer.is-on { opacity: 1; }
+.mo-layer > img.mo-plate { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; }
+
+/* Add the magic, brand: a phone recording in the same phone frame and scale as Keep it simple's product phone,
+   bottom-aligned so the lower half of the screen shows. Geometry from the artifact's 577 × 395 slot. */
+.mo-phone__body {
+  position: absolute; left: 23.061%; top: -68.699%; width: 53.532%; height: 161.863%; box-sizing: border-box;
+  border: 1.5px solid #7e7e80; border-radius: 7.487cqw; background: #000; box-shadow: 0 1.5px 4px rgb(0 0 0 / .06), 0 13px 29px rgb(0 0 0 / .1);
+}
+.mo-phone__screen { position: absolute; left: 24.090%; top: -60.253%; width: 51.473%; height: 151.646%; border-radius: 6.412cqw; overflow: hidden; background: #fff; }
+.mo-phone__screen > video { position: absolute; left: -5.424%; top: -2.225%; width: 110.384%; height: 104.811%; max-width: none; display: block; }
+.mo-phone__fade { position: absolute; left: 0; right: 0; top: 0; height: 25.561%; background: linear-gradient(to top, rgb(246 246 244 / 0), #f6f6f4); }
+
+/* ── 03 · Foundations ── */
+.mo-sub { margin-top: var(--space-48); }
+.mo-sub > .h3 + * { margin-top: var(--space-16); }
+.mo-sub > .body { max-width: var(--copy); margin-top: var(--space-8); }
+.mo-sub > .body + .grid { margin-top: var(--space-24); }
+.mo-rule .eyebrow + .h3 { margin-top: var(--space-4); }
+.mo-dur { display: grid; align-content: start; gap: var(--space-4); padding-top: var(--space-16); border-top: 2px solid var(--grey-900); }
+.mo-dur .ms { font-family: var(--hd); font-weight: 500; font-size: calc(21 * var(--t)); line-height: calc(28 * var(--t)); color: var(--grey-900); font-variant-numeric: tabular-nums; }
+.mo-dur .body { margin-top: 0; color: var(--grey-700); }
+.mo-dur:nth-child(2) { border-top-color: var(--f-core-neutrals-grey-700); }
+.mo-dur:nth-child(3) { border-top-color: var(--f-core-neutrals-grey-500); }
+.mo-dur:nth-child(4) { border-top-color: var(--f-core-neutrals-grey-300); }
+.mo-rule .h3 { font-size: calc(18 * var(--t)); line-height: calc(24 * var(--t)); }
+.mo-rule .body { margin-top: var(--space-4); }
+
+/* ── 04 · Product patterns ── */
+.mo-pattern .media { aspect-ratio: 469 / 200; }
+.mo-pattern .h3 { margin-top: var(--space-16); }
+.mo-spec-line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8) var(--space-12); margin-top: var(--space-8); }
+.mo-spec-line .k { font-size: calc(13 * var(--t)); line-height: calc(19 * var(--t)); color: var(--grey-700); }
+.mo-spec-line .v { font-size: calc(14 * var(--t)); line-height: calc(21 * var(--t)); color: var(--grey-900); }
+.mo-spec-line .mo-chip { margin-left: auto; }
+
+/* Loading: the next-deimos page loader (blob turns in 3 s, stroke travels in 2 s), placed as in the artifact's frame */
+.mo-loader { position: absolute; inset: 0; pointer-events: none; }
+.mo-loader__portal { position: absolute; left: 35.991%; top: 16.15%; width: 27.399%; height: 75.4%; overflow: visible; }
+.mo-loader__blimp { position: absolute; left: 43.923%; top: 41.5%; width: 11.514%; height: 16.3%; }
+.mo-loader__blob { animation: mo-ldr-spin 3s linear infinite; }
+.mo-loader__dash { animation: mo-ldr-dash 2s var(--ease-in-out) infinite; }
+@keyframes mo-ldr-spin { to { transform: rotate(360deg); } }
+@keyframes mo-ldr-dash { from { stroke-dashoffset: 270; } to { stroke-dashoffset: -210; } }
+
+/* ── 05 · Brand: what's coming ── */
+.mo-next .h3 { font-size: calc(18 * var(--t)); line-height: calc(24 * var(--t)); }
+.mo-next .body { margin-top: var(--space-4); color: var(--grey-700); }
+.mo-next-list { padding-top: var(--space-16); border-top: 1px dashed var(--f-core-neutrals-grey-300); }
+
+/* ── 06 · Don'ts: drag to compare, Don't on the left, Do on the right ── */
+@property --pos { syntax: '<percentage>'; inherits: true; initial-value: 50%; }
+.ar-mo-cmp { aspect-ratio: 327 / 220; }
+.cmp { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.cmp.is-jump { transition: --pos 220ms var(--ease-out); }
+.cmp-side { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: var(--space-24); background: var(--grey-50); }
+.cmp-side--do { background: var(--surface-white); clip-path: inset(0 0 0 var(--pos)); }
+.cmp-side > video, .cmp-side > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cmp-ph { font-size: calc(13 * var(--t)); line-height: calc(19 * var(--t)); color: var(--grey-700); text-align: center; }
+.cmp-side--dont:has(> .cmp-ph) { padding-right: 50%; }
+.cmp-side--do:has(> .cmp-ph) { padding-left: 50%; }
+.cmp-tag { position: absolute; top: var(--space-8); padding: 3px 8px; border-radius: var(--radius-4); font-size: calc(11 * var(--t)); line-height: calc(14 * var(--t)); font-weight: 500; letter-spacing: 0.08em; color: #fff; pointer-events: none; }
+.cmp-tag--dont { left: var(--space-8); background: var(--warning-red); }
+.cmp-tag--do { right: var(--space-8); background: var(--f-core-okay-green-variants-okaygreen-700); }
+.cmp-handle { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 0 0.5px rgb(0 0 0 / .12); outline: none; }
+.cmp-handle i { position: absolute; top: 50%; left: 50%; width: 28px; height: 28px; margin: -14px 0 0 -14px; border-radius: 50%; background: #fff;
+  box-shadow: 0 0 0 1px var(--grey-200), 0 2px 6px rgb(0 0 0 / .12); transition: transform 150ms var(--ease-out); }
+.cmp-handle i::before, .cmp-handle i::after { content: ''; position: absolute; top: 50%; width: 0; height: 0; margin-top: -4px; border: 4px solid transparent; }
+.cmp-handle i::before { left: 4px; border-right: 4px solid var(--grey-900); border-left-width: 0; }
+.cmp-handle i::after { right: 4px; border-left: 4px solid var(--grey-900); border-right-width: 0; }
+.cmp.is-drag .cmp-handle i { transform: scale(.92); }
+.cmp-handle:focus-visible i { box-shadow: 0 0 0 2px var(--purps), 0 2px 6px rgb(0 0 0 / .12); }
+
+/* ── 07 · Ship it ── */
+.mo-ship { padding: var(--space-24); border-radius: var(--card-radius); background: var(--surface-white); box-shadow: var(--shadow-card); }
+.mo-ship .h3 { font-size: calc(18 * var(--t)); line-height: calc(24 * var(--t)); }
+.mo-ship .body { margin-top: var(--space-8); }
+
+@media (max-width: 1100px) and (min-width: 861px) {
+  .grid-4.mo-grid-4 { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 860px) {
+  .grid-4.mo-grid-4 { grid-template-columns: 1fr 1fr; gap: var(--space-24) var(--space-12); }
+  .mo-kinds.grid, .mo-patterns.grid { grid-template-columns: 1fr; }
+  /* phone: the clip pins at the top, the principles scroll under it */
+  .mo-principles { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .mo-stage { order: -1; top: 0; z-index: 3; padding: var(--space-12) 0; background: var(--surface-page); }
+  .mo-step, .mo-step:first-child, .mo-step:last-child { min-height: 45vh; justify-content: flex-start; padding: var(--space-24) 0 0; }
+  .mo-step:last-child { min-height: 60vh; }
+  .mo-spec-line .mo-chip { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mo-layer, .mo-cap, .mo-pane, .mo-pane[hidden], .mo-step *, .mo-tabs, .cmp.is-jump { transition: none; }
+  .mo-loader__blob, .mo-loader__dash { animation: none; }
+}

@@ -2,20 +2,22 @@
 <html lang="en-GB">
 <head>
   <meta charset="utf-8" />
-  <script src="page-transition.js?v=20261130a"></script>
+  <script src="page-transition.js?v=20261203i"></script>
   <script src="scroll-reveal.js?v=20261130b"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Motion · Headout brand guidelines</title>
-  <meta name="description" content="Headout motion: principles, motion in product UI and brand marketing, easing and duration, and don'ts." />
+  <meta name="description" content="How Headout moves: interaction and motion, four principles, shared curves and durations, product patterns, brand motion, don'ts and how to ship it." />
   <link rel="preload" href="../assets/shared/fonts/HalyardDisplay-Medium.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="../assets/shared/fonts/HalyardText-Light.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="../assets/shared/fonts/HalyardText-Book.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="foundation.css?v=20261126a" />
-  <link rel="stylesheet" href="logo-fluid-base.css?v=20261202a" />
+  <link rel="stylesheet" href="logo-fluid-base.css?v=20261203f" />
   <link rel="stylesheet" href="logo-fluid.css?v=20261130a" />
-  <link rel="stylesheet" href="pages.css?v=20261202h" />
+  <link rel="stylesheet" href="pages.css?v=20261203e" />
+  <link rel="stylesheet" href="motion.css?v=20261203f" />
+  <link rel="stylesheet" href="next-up.css?v=20261203e" />
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -76,7 +78,7 @@
 <section class="m-sheet" id="m-sheet" role="dialog" aria-modal="true" aria-label="Sections on this page" inert>
   <div class="m-sheet-grab" aria-hidden="true"><span></span></div>
   <div class="m-sheet-title"><span>Foundations / Motion</span><button class="m-close" type="button" aria-label="Close sections"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div>
-  <ul class="m-list m-sheet-list"><li><a class="m-row" href="#main" aria-current="true">Top</a></li><li><a class="m-row" href="#motion-principles">Principles</a></li><li><a class="m-row" href="#easing">Easing and duration</a></li><li><a class="m-row" href="#motion-application">Motion application</a></li><li><a class="m-row" href="#motion-donts">Don'ts</a></li></ul>
+  <ul class="m-list m-sheet-list"><li><a class="m-row" href="#main" aria-current="true">Top</a></li><li><a class="m-row" href="#overview">Overview</a></li><li><a class="m-row" href="#principles">Principles</a></li><li><a class="m-row" href="#foundations">Foundations</a></li><li><a class="m-row" href="#product">Product</a></li><li><a class="m-row" href="#brand">Brand</a></li><li><a class="m-row" href="#donts">Don'ts</a></li><li><a class="m-row" href="#ship-it">Ship it</a></li></ul>
 </section>
 
 <main class="main" id="main">
@@ -86,69 +88,119 @@
     <header class="pagehead">
       <h1 class="page-title">Motion</h1>
       <div class="pagehead-copy">
-        <p class="intro">Motion is how Headout feels in use. Four principles keep every movement useful, quick and a little bit delightful.</p>
+        <p class="intro">How Headout moves. Interaction is how the product answers you. Motion is how the brand shows up on its own. Both follow the same four principles.</p>
       </div>
     </header>
-    <div class="media hero-media placeholder"><span class="placeholder-tag">Hero loop · date picker beside a stars pop</span></div>
+    <div class="media hero-media placeholder"><span class="placeholder-tag">Reel · 15 seconds of real, shipped work: search, bottom sheet, booking confirmed, blimp sign-off</span></div>
 
-    <section class="section" id="motion-principles" data-index="Principles" data-layout="grid">
+    <section class="section" id="overview" data-index="Overview" data-layout="grid">
       <div class="section-head"><div class="copy">
-        <h2 class="h2">Motion principles</h2>
-        <p class="body">Four ideas. Each one has a job.</p>
+        <h2 class="h2">Two kinds of movement</h2>
+        <p class="body">One question separates them: if nobody touches anything, does it still play? If it does, it is motion. If it waits for you, it is interaction.</p>
       </div></div>
-      <div class="grid grid-tight grid-stack-m">
-        <figure class="mo-principle">
-          <h3 class="h3">Keep it simple</h3>
-          <p class="body">One thing moves at a time. If it does not help someone book, it stays still.</p>
-          <div class="media mo-tile" data-principle="simple" role="img" aria-label="A shape of light waits at the bottom edge; on hover it rises and stops. One move, nothing else."></div>
-        </figure>
-        <figure class="mo-principle">
-          <h3 class="h3">Guide the way</h3>
-          <p class="body">Motion shows where to look and where things went.</p>
-          <div class="media mo-tile" data-principle="guide" role="img" aria-label="Three outline shapes. On hover the others step aside and the hexagon travels to the centre while the light follows it."></div>
-        </figure>
-        <figure class="mo-principle">
-          <h3 class="h3">Feel instant</h3>
-          <p class="body">Every tap answers right away. Loading never looks stuck.</p>
-          <div class="media mo-tile" data-principle="instant" role="img" aria-label="An outline hexagon. On hover it answers at once, shows loading dots, then morphs into its finished form."></div>
-        </figure>
-        <figure class="mo-principle">
-          <h3 class="h3">Add a spark</h3>
-          <p class="body">A small surprise now and then, only where nothing is in the way.</p>
-          <div class="media mo-tile" data-principle="spark" role="img" aria-label="An outline hexagon. On hover it fills with a small swell and concentric lines ripple out from it, ring by ring."></div>
-        </figure>
+      <div class="grid mo-kinds">
+        <article class="mo-kind">
+          <div class="mo-kind__head"><h3 class="mo-kind__title">Interaction</h3><p class="body">Answers a person.</p></div>
+          <div class="media mo-kind__media is-plate"><video class="mo-crop" style="--x:-30.54%;--y:5.67%;--w:126.27%;--h:111.08%" src="../assets/motion/clips/interaction-carousel-scroll.mp4" autoplay loop muted playsinline preload="metadata" aria-label="Headout top recommendations carousel scrolled by hand"></video></div>
+          <dl class="mo-facts"><div><dt>Starts with</dt><dd>A tap, a type, a scroll or a drag</dd></div><div><dt>Length</dt><dd>100 to 600 ms</dd></div><div><dt>Built with</dt><dd>CSS transitions and springs, from tokens</dd></div><div><dt>Governed by</dt><dd>Rules. Strict.</dd></div><div><dt>Lives in</dt><dd>Mostly product: web and app</dd></div></dl>
+        </article>
+        <article class="mo-kind">
+          <div class="mo-kind__head"><h3 class="mo-kind__title">Motion</h3><p class="body">Plays on its own.</p></div>
+          <div class="media mo-kind__media"><video class="mo-crop is-cover" style="--x:-17.9%;--y:-10.05%;--w:135.8%;--h:120.1%" src="../assets/motion/clips/motion-blimp-signoff.mp4" autoplay loop muted playsinline preload="metadata" aria-label="Headout blimp and wordmark sign-off"></video></div>
+          <dl class="mo-facts"><div><dt>Starts with</dt><dd>A timeline: a video, a loop, a page load</dd></div><div><dt>Length</dt><dd>Seconds</dd></div><div><dt>Built with</dt><dd>After Effects, Rive, Lottie, edited video</dd></div><div><dt>Governed by</dt><dd>Recommendations, not rules</dd></div><div><dt>Lives in</dt><dd>Mostly brand and marketing</dd></div></dl>
+        </article>
       </div>
     </section>
 
-    <section class="section" id="easing" data-index="Easing and duration" data-layout="stacked">
+    <section class="section" id="principles" data-index="Principles" data-layout="stacked">
       <div class="section-head"><div class="copy">
-        <h2 class="h2">Easing and duration</h2>
-        <p class="body">Three easings, each in two styles. Pick the easing by what the element is doing, then the style by who started it: Functional when the system does, Expressive when someone taps. Not sure? Use Functional.</p>
+        <h2 class="h2">Four principles, each with a job</h2>
+        <p class="body">An animation is allowed to exist for one of three reasons: feedback, spatial context or a change of state. The fourth principle is the exception, and it is rare on purpose. Each one plays a product example, then a brand one.</p>
       </div></div>
-      <div class="usage-list ezc-list">
-        <div class="usage ezc" id="easing-std" data-k="std" data-st="fn">
-          <div class="usage-copy">
-            <p class="eyebrow">Easing 1</p>
-            <h3 class="h3">Standard</h3>
-            <p class="body">Starts from rest, reaches its highest pace, then gently comes back to rest. Use it whenever an element changes to a different state on screen.</p>
+      <div class="mo-principles">
+        <div class="mo-steps">
+          <div class="mo-step" data-on>
+            <p class="mo-job">Feedback</p>
+            <h3 class="h3"><button type="button" class="mo-step__title">Feel instant</button></h3>
+            <p class="body">Every tap answers right away. Loading never looks stuck.</p>
+            <div class="mo-tabs" role="tablist" aria-label="Feel instant: examples">
+              <button type="button" class="mo-tab" role="tab" data-side="product" aria-selected="true"><span class="mo-tab__label">Product</span><span class="mo-tab__track"><span class="mo-tab__fill"></span></span></button>
+              <button type="button" class="mo-tab" role="tab" data-side="brand" aria-selected="false" tabindex="-1"><span class="mo-tab__label">Brand</span><span class="mo-tab__track"><span class="mo-tab__fill"></span></span></button>
+            </div>
           </div>
-          <div class="media ezc-surface"></div>
+          <div class="mo-step">
+            <p class="mo-job">Spatial context</p>
+            <h3 class="h3"><button type="button" class="mo-step__title">Guide the way</button></h3>
+            <p class="body">Motion shows where to look and where things went.</p>
+            <div class="mo-tabs" role="tablist" aria-label="Guide the way: examples">
+              <button type="button" class="mo-tab" role="tab" data-side="product" aria-selected="true"><span class="mo-tab__label">Product</span><span class="mo-tab__track"><span class="mo-tab__fill"></span></span></button>
+              <button type="button" class="mo-tab" role="tab" data-side="brand" aria-selected="false" tabindex="-1"><span class="mo-tab__label">Brand</span><span class="mo-tab__track"><span class="mo-tab__fill"></span></span></button>
+            </div>
+          </div>
+          <div class="mo-step">
+            <p class="mo-job">Restraint</p>
+            <h3 class="h3"><button type="button" class="mo-step__title">Keep it simple</button></h3>
+            <p class="body">One thing moves at a time. If it does not help someone book, it stays still.</p>
+            <div class="mo-tabs" role="tablist" aria-label="Keep it simple: examples">
+              <button type="button" class="mo-tab" role="tab" data-side="product" aria-selected="true"><span class="mo-tab__label">Product</span><span class="mo-tab__track"><span class="mo-tab__fill"></span></span></button>
+              <button type="button" class="mo-tab" role="tab" data-side="brand" aria-selected="false" tabindex="-1"><span class="mo-tab__label">Brand</span><span class="mo-tab__track"><span class="mo-tab__fill"></span></span></button>
+            </div>
+          </div>
+          <div class="mo-step">
+            <p class="mo-job">The exception</p>
+            <h3 class="h3"><button type="button" class="mo-step__title">Add the magic</button></h3>
+            <p class="body">A small surprise now and then, only where nothing is in the way.</p>
+            <div class="mo-tabs" role="tablist" aria-label="Add the magic: examples">
+              <button type="button" class="mo-tab" role="tab" data-side="product" aria-selected="true"><span class="mo-tab__label">Product</span><span class="mo-tab__track"><span class="mo-tab__fill"></span></span></button>
+              <button type="button" class="mo-tab" role="tab" data-side="brand" aria-selected="false" tabindex="-1"><span class="mo-tab__label">Brand</span><span class="mo-tab__track"><span class="mo-tab__fill"></span></span></button>
+            </div>
+          </div>
         </div>
-        <div class="usage ezc" id="easing-enter" data-k="enter" data-st="fn">
-          <div class="usage-copy">
-            <p class="eyebrow">Easing 2</p>
-            <h3 class="h3">Enter</h3>
-            <p class="body">Starts at its highest pace and slows down to a gentle rest. Use it when adding elements to the view, like a modal or a toast appearing.</p>
+        <div class="mo-stage">
+          <div class="mo-pane">
+            <div class="media mo-frame">
+              <div class="mo-layer is-on" data-side="product"><video class="mo-crop is-cover" style="--x:0%;--y:0%;--w:100%;--h:100%" src="../assets/motion/clips/instant-product-apply-offers.mp4" loop muted playsinline preload="metadata" aria-label="Applying an offer at desktop checkout"></video></div>
+              <div class="mo-layer" data-side="brand"><video class="mo-crop is-cover" style="--x:-10%;--y:0%;--w:120%;--h:100%" src="../assets/motion/clips/instant-brand-horizon-launch.mp4" loop muted playsinline preload="metadata" aria-label="Horizon launch, instant"></video></div>
+            </div>
+            <div class="mo-caps" aria-live="polite"><p class="mo-cap is-on" data-side="product">Instant button feedback that affirms the tap</p><p class="mo-cap" data-side="brand">Horizon launch, instant</p></div>
           </div>
-          <div class="media ezc-surface"></div>
+          <div class="mo-pane" hidden>
+            <div class="media mo-frame">
+              <div class="mo-layer is-on" data-side="product"><video class="mo-crop is-cover" style="--x:0%;--y:0%;--w:100%;--h:100%" src="../assets/motion/clips/guide-product-reviews-flag.mp4" loop muted playsinline preload="metadata" aria-label="Reviews on a phone in hand: the flag scrolls in"></video></div>
+              <div class="mo-layer" data-side="brand"><img class="mo-plate" src="../assets/motion/clips/guide-brand-billboard-bg.jpg" alt="" /><video class="mo-crop is-cover" style="--x:23.085%;--y:23.472%;--w:54.676%;--h:40.865%" src="../assets/motion/clips/guide-brand-billboard.mp4" loop muted playsinline preload="metadata" aria-label="“Don’t wait to…” billboard"></video></div>
+            </div>
+            <div class="mo-caps" aria-live="polite"><p class="mo-cap is-on" data-side="product">The flag moves in to guide attention to reviews</p><p class="mo-cap" data-side="brand">“Don’t wait to…” billboard</p></div>
+          </div>
+          <div class="mo-pane" hidden>
+            <div class="media mo-frame">
+              <div class="mo-layer is-on" data-side="product"><img class="mo-plate" src="../assets/motion/clips/simple-product-phone.jpg" alt="Headout home on a phone; only the search placeholder moves" /><div class="mo-win" style="left:27.142%;top:51.930%;width:45.372%;height:5.048%"><video class="mo-crop" style="--x:-10.307%;--y:-591.77%;--w:119.785%;--h:1179.62%" src="../assets/motion/clips/simple-product-search-placeholder.mp4" loop muted playsinline preload="metadata" aria-label="Search placeholder cycling through destinations"></video></div></div>
+              <div class="mo-layer" data-side="brand"><video class="mo-crop" style="--x:-0.717%;--y:-30.563%;--w:101.422%;--h:154.499%" src="../assets/motion/clips/simple-brand-hero-hub.mp4" loop muted playsinline preload="metadata" aria-label="Hero Hub on mobile: experience card"></video></div>
+            </div>
+            <div class="mo-caps" aria-live="polite"><p class="mo-cap is-on" data-side="product">A minimal search animation to prompt the user</p><p class="mo-cap" data-side="brand">Hero Hub: experience card</p></div>
+          </div>
+          <div class="mo-pane" hidden>
+            <div class="media mo-frame">
+              <div class="mo-layer is-on" data-side="product"><video class="mo-crop is-cover" style="--x:0%;--y:0%;--w:100%;--h:100%" src="../assets/motion/clips/magic-product-promise-carousel.mp4" loop muted playsinline preload="metadata" aria-label="Headout promise carousel on desktop"></video></div>
+              <div class="mo-layer" data-side="brand"><div class="mo-phone__body"></div><div class="mo-phone__screen"><video src="../assets/motion/clips/magic-brand-app-home.mp4" loop muted playsinline preload="metadata" aria-label="Headout app home on a phone"></video></div><div class="mo-phone__fade"></div></div>
+            </div>
+            <div class="mo-caps" aria-live="polite"><p class="mo-cap is-on" data-side="product">A delight that does not break the experience</p><p class="mo-cap" data-side="brand">Headout app home</p></div>
+          </div>
         </div>
-        <div class="usage ezc" id="easing-exit" data-k="exit" data-st="fn">
-          <div class="usage-copy">
-            <p class="eyebrow">Easing 3</p>
-            <h3 class="h3">Exit</h3>
-            <p class="body">Starts at rest and ends at its highest pace. Use it when removing elements from view for good. If it is only hidden, like a dropdown, use Standard so it reads as retrievable.</p>
-          </div>
-          <div class="media ezc-surface"></div>
+      </div>
+    </section>
+
+    <section class="section" id="foundations" data-index="Foundations" data-layout="stacked">
+      <div class="section-head"><div class="copy">
+        <h2 class="h2">Shared by both</h2>
+        <p class="body">Curves, durations and three ground rules. The values come from the design system tokens; this page shows them, it does not redefine them.</p>
+      </div></div>
+      <div class="mo-sub" id="easing">
+        <h3 class="h3">Curves</h3>
+        <p class="body">Three easings, each in two styles. Pick the easing by what the element is doing, then the style by who started it: Functional when the system does, Expressive when someone taps. Not sure? Use Functional.</p>
+        <div class="grid grid-3 grid-stack-m mo-curves">
+          <div class="mo-rule"><p class="eyebrow">Easing 1</p><h4 class="h3">Standard</h4><p class="body">Starts from rest, reaches its highest pace, then gently comes back to rest. Use it whenever an element changes to a different state on screen.</p></div>
+          <div class="mo-rule"><p class="eyebrow">Easing 2</p><h4 class="h3">Enter</h4><p class="body">Starts at its highest pace and slows down to a gentle rest. Use it when adding elements to the view, like a modal or a toast appearing.</p></div>
+          <div class="mo-rule"><p class="eyebrow">Easing 3</p><h4 class="h3">Exit</h4><p class="body">Starts at rest and ends at its highest pace. Use it when removing elements from view for good. If it is only hidden, like a dropdown, use Standard so it reads as retrievable.</p></div>
         </div>
       </div>
       <div class="ezc-play" id="easing-playground">
@@ -159,54 +211,135 @@
         </div>
         <div class="ezc-play-frame"><iframe src="../assets/motion/easing/playground/?embed&amp;v=20261130a" title="Easing playground: try the Standard, Enter and Exit easings on a Headout screen" allow="clipboard-write" loading="lazy" scrolling="no"></iframe></div>
       </div>
-    </section>
 
-    <section class="section" id="motion-application" data-index="Motion application" data-layout="stacked">
-      <div class="section-head"><div class="copy">
-        <h2 class="h2">Motion application</h2>
-        <p class="body">The same principles show up in two places. In the product, motion is quick and quiet, there to help someone book. In brand marketing it has more room to perform, but it still moves with purpose and always lands on the logo.</p>
-      </div></div>
-      <div class="usage-list">
-        <div class="usage">
-          <div class="usage-copy">
-            <p class="eyebrow">Usage 1</p>
-            <h3 class="h3">Product UI</h3>
-            <p class="body">On web and in the app, motion answers a tap, shows where something came from and keeps waiting calm. Keep it short and use the Standard, Enter and Exit curves. Save Expressive for the rare spark, like a heart filling when someone saves an experience.</p>
-          </div>
-          <div class="media mcar ar-mcar-wide" data-auto="3500" aria-label="Product UI: examples">
-            <span class="cf-ph placeholder" role="img" aria-label="Placeholder: button press to confirmed loop"><span class="placeholder-tag">Loop · button press to confirmed</span></span>
-            <span class="cf-ph placeholder" role="img" aria-label="Placeholder: experience card to detail page loop"><span class="placeholder-tag">Loop · experience card to detail page</span></span>
-            <span class="cf-ph placeholder" role="img" aria-label="Placeholder: search suggestions loop"><span class="placeholder-tag">Loop · search suggestions</span></span>
-            <span class="cf-ph placeholder" role="img" aria-label="Placeholder: bottom sheet in and out loop"><span class="placeholder-tag">Loop · bottom sheet in and out</span></span>
-            <span class="cf-ph placeholder" role="img" aria-label="Placeholder: skeleton to content loop"><span class="placeholder-tag">Loop · skeleton to content</span></span>
-          </div>
+      <div class="mo-sub" id="duration">
+        <h3 class="h3">Duration, by size</h3>
+        <div class="grid-4 mo-grid-4">
+          <div class="mo-dur"><p class="eyebrow">Small</p><p class="ms">100 to 200 ms</p><p class="body">Buttons, chips, checkboxes, toggles</p></div>
+          <div class="mo-dur"><p class="eyebrow">Medium</p><p class="ms">200 to 300 ms</p><p class="body">Dropdowns, bottom sheets, toasts</p></div>
+          <div class="mo-dur"><p class="eyebrow">Large</p><p class="ms">300 to 500 ms</p><p class="body">Modals, list to product page</p></div>
+          <div class="mo-dur"><p class="eyebrow">Page</p><p class="ms">Up to 600 ms</p><p class="body">Full page transitions. Closing is always faster than opening.</p></div>
         </div>
-        <div class="usage">
-          <div class="usage-copy">
-            <p class="eyebrow">Usage 2</p>
-            <h3 class="h3">Brand marketing</h3>
-            <p class="body">In video, social and campaigns, motion sets the pace. Go fast and cut on the beat for energy, or slow and smooth for calm. Text moves by line, never letter by letter, and the blimp and Halyard are never stretched or squashed. Every piece signs off on the logo.</p>
-          </div>
-          <div class="media mcar ar-mcar-wide" data-auto="3500" aria-label="Brand marketing: examples">
-            <video loop muted playsinline preload="metadata" aria-label="The Headout logo resolving: blimp first, then the wordmark"><source src="../assets/motion/headout_logo_intro_white.mp4" type="video/mp4" /></video>
-            <span class="cf-ph placeholder" role="img" aria-label="Placeholder: headline by line loop"><span class="placeholder-tag">Loop · headline by line</span></span>
-            <span class="cf-ph placeholder" role="img" aria-label="Placeholder: match cut between destinations loop"><span class="placeholder-tag">Loop · match cut between destinations</span></span>
-            <span class="cf-ph placeholder" role="img" aria-label="Placeholder: Purps colour wipe loop"><span class="placeholder-tag">Loop · Purps colour wipe</span></span>
-            <span class="cf-ph placeholder" role="img" aria-label="Placeholder: 9:16 social cut loop"><span class="placeholder-tag">Loop · 9:16 social cut</span></span>
-          </div>
+      </div>
+      <div class="mo-sub">
+        <h3 class="h3">Ground rules</h3>
+        <div class="grid grid-3 grid-stack-m">
+          <div class="mo-rule"><h4 class="h3">The more it is used, the less it moves</h4><p class="body">Search, filters and date selection happen constantly, so they get the least animation.</p></div>
+          <div class="mo-rule"><h4 class="h3">Transform and opacity only</h4><p class="body">Never animate position or size properties. They drop frames on slower phones.</p></div>
+          <div class="mo-rule"><h4 class="h3">Reduced motion</h4><p class="body">When the device asks for less motion, travel becomes a simple fade.</p></div>
         </div>
       </div>
     </section>
 
-
-    <section class="section" id="motion-donts" data-index="Don'ts" data-layout="grid">
+    <section class="section" id="product" data-index="Product" data-layout="grid">
       <div class="section-head"><div class="copy">
-        <h2 class="h2">Don'ts</h2>
+        <h2 class="h2">How the product answers you</h2>
+        <p class="body">Interaction follows rules, and they are strict. Every pattern shows a real clip, its spec and the principle it serves.</p>
+      </div></div>
+      <div class="grid grid-tight mo-patterns">
+        <figure class="mo-pattern">
+          <div class="media"><video class="mo-crop" style="--x:-2.835%;--y:-61.914%;--w:105.67%;--h:537.078%" src="../assets/motion/clips/pattern-press-date.mp4" autoplay loop muted playsinline preload="metadata" aria-label="Select a date: press and selection"></video></div>
+          <h3 class="h3">Press and selection</h3>
+          <p class="mo-spec-line"><span class="k">Spec</span> <span class="v">Small · Standard or Expressive</span> <span class="mo-chip">Feel instant</span></p>
+        </figure>
+        <figure class="mo-pattern">
+          <div class="media"><video class="mo-crop" style="--x:0%;--y:-407.992%;--w:100%;--h:508.258%" src="../assets/motion/clips/pattern-navigation-next.mp4" autoplay loop muted playsinline preload="metadata" aria-label="At The Top: the Next button"></video></div>
+          <h3 class="h3">Navigation</h3>
+          <p class="mo-spec-line"><span class="k">Spec</span> <span class="v">Large · Standard</span> <span class="mo-chip">Guide the way</span></p>
+        </figure>
+        <figure class="mo-pattern">
+          <div class="media"><div class="mo-loader" role="img" aria-label="Page loader: the blimp in a portal"><svg class="mo-loader__portal" viewBox="0 0 101 118" fill="none" overflow="visible" aria-hidden="true"><defs><filter id="mo-ldr-blur" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="10"/></filter><linearGradient id="mo-ldr-stroke" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#8000FF"/><stop offset="45%" stop-color="rgba(128,0,255,0)"/><stop offset="55%" stop-color="rgba(128,0,255,0)"/><stop offset="100%" stop-color="#8000FF"/></linearGradient></defs><path d="M 101.676 61.3289 L 101.676 92.4052 C 101.676 96.1209 98.6635 99.1331 94.9478 99.1331 C 92.641 99.1331 90.5254 100.338 89.0395 102.102 C 83.1756 109.065 70.1552 119 50.9329 119 C 34.3273 119 20.7765 107.961 14.3772 100.565 C 12.9936 98.9664 11.0305 97.9391 8.91587 97.9391 C 5.27514 97.9391 2.32374 94.9877 2.32374 91.3469 L 2.32373 61.2651 L 2.32373 30.2525 C 2.32373 26.2811 5.27514 23.0616 8.91587 23.0616 C 11.0305 23.0616 12.9936 22.0342 14.3772 20.4351 C 20.7765 13.0391 34.3273 2 50.9329 2 C 70.8883 2 83.727 14.6036 89.1157 20.6255 C 90.4903 22.1617 92.3959 23.0615 94.4574 23.0616 C 98.4288 23.0616 101.676 26.2811 101.676 30.2525 L 101.676 61.3289 Z" stroke="#EAD6FF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><g filter="url(#mo-ldr-blur)" transform="translate(52,60)"><g class="mo-loader__blob"><circle cx="-15" cy="0" r="20" fill="#E6CCFF"/><circle cx="15" cy="0" r="20" fill="#FFA5D3" fill-opacity="0.45"/></g></g><path class="mo-loader__dash" d="M 101.676 61.3289 L 101.676 92.4052 C 101.676 96.1209 98.6635 99.1331 94.9478 99.1331 C 92.641 99.1331 90.5254 100.338 89.0395 102.102 C 83.1756 109.065 70.1552 119 50.9329 119 C 34.3273 119 20.7765 107.961 14.3772 100.565 C 12.9936 98.9664 11.0305 97.9391 8.91587 97.9391 C 5.27514 97.9391 2.32374 94.9877 2.32374 91.3469 L 2.32373 61.2651 L 2.32373 30.2525 C 2.32373 26.2811 5.27514 23.0616 8.91587 23.0616 C 11.0305 23.0616 12.9936 22.0342 14.3772 20.4351 C 20.7765 13.0391 34.3273 2 50.9329 2 C 70.8883 2 83.727 14.6036 89.1157 20.6255 C 90.4903 22.1617 92.3959 23.0615 94.4574 23.0616 C 98.4288 23.0616 101.676 26.2811 101.676 30.2525 L 101.676 61.3289 Z" stroke="url(#mo-ldr-stroke)" stroke-width="4" stroke-dasharray="40 443" stroke-dashoffset="270" stroke-linecap="round" stroke-linejoin="round" pathLength="483"/></svg><svg class="mo-loader__blimp" viewBox="0 0 58 35" aria-hidden="true"><path d="M57.1701 12.2349C55.6882 2.87537 43.6088 -1.38854 32.3228 0.399244C26.4719 1.3266 18.7902 5.22721 12.8675 9.55804C12.6763 9.29035 12.3608 8.9653 11.8685 8.76453C10.9411 8.3869 1.3282 7.71289 0.606399 9.27601C-0.110626 10.8296 2.98214 16.8573 4.32537 18.2771C3.89515 19.1662 3.71351 19.9836 3.82345 20.6863C3.93817 21.4033 4.36361 22.1251 5.03761 22.8373C4.20108 24.6251 3.13033 31.2791 4.29191 32.5315C5.46305 33.7935 14.3972 30.1844 15.162 29.5391C15.6305 29.1424 15.8264 28.6596 15.9077 28.3393C18.8236 29.2284 22.0072 29.9311 25.1382 30.3565L27.5904 32.7753C28.4031 33.5784 29.4929 34.0468 30.6354 34.0659C31.8496 34.0898 33.6182 34.0277 35.798 33.6835C38.2741 33.2916 40.5256 32.6558 42.0074 32.1778C43.1355 31.8145 44.0724 31.021 44.6222 29.9693L45.908 27.4884C52.9875 24.1997 58.2026 18.7646 57.1701 12.2349ZM34.0006 4.32854C43.4367 2.83235 51.2188 6.32665 53.6901 10.6049C50.3249 9.4959 45.0619 8.22915 34.9136 9.83529C25.0856 11.3936 16.2519 14.5485 10.7165 16.9912C14.77 12.8659 24.0961 5.89643 34.0006 4.32854ZM36.3859 26.2408C26.2807 27.8422 13.4172 24.0133 8.76136 21.5132C14.7222 21.9769 26.5436 22.2255 36.6202 20.6289C45.1671 19.2761 51.2762 16.7665 54.3355 14.7111C53.1595 19.4386 45.9032 24.7351 36.3859 26.2408Z" fill="#8000FF"/></svg></div></div>
+          <h3 class="h3">Loading and system states</h3>
+          <p class="mo-spec-line"><span class="k">Spec</span> <span class="v">Linear for loops · no bounce on errors</span> <span class="mo-chip">Add the magic</span></p>
+        </figure>
+        <figure class="mo-pattern">
+          <div class="media"><video class="mo-crop is-cover" style="--x:-0.426%;--y:-137.437%;--w:100.853%;--h:236.5%" src="../assets/motion/clips/pattern-reveal-discount-tag.mp4" autoplay loop muted playsinline preload="metadata" aria-label="Check availability with the discount tag"></video></div>
+          <h3 class="h3">In-page reveals</h3>
+          <p class="mo-spec-line"><span class="k">Spec</span> <span class="v">Medium · Enter</span> <span class="mo-chip">Keep it simple</span></p>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="brand" data-index="Brand" data-layout="grid">
+      <div class="section-head"><div class="copy">
+        <h2 class="h2">How the brand shows up</h2>
+        <p class="body">Recommendations, not rules. Version 1 documents the logo. The rest is listed so you can see where this page is going.</p>
+      </div></div>
+      <div class="mo-sub mo-next-list">
+        <p class="eyebrow">Coming next</p>
+        <div class="grid-4 mo-grid-4" style="margin-top: var(--space-16)">
+          <div class="mo-next"><h3 class="h3">Portal as a motif</h3><p class="body">Opening, framing content, and as a transition between scenes.</p></div>
+          <div class="mo-next"><h3 class="h3">Type in video</h3><p class="body">Lower thirds and headlines: how they enter, hold and leave.</p></div>
+          <div class="mo-next"><h3 class="h3">Stats and offers</h3><p class="body">Counters and price callouts, such as the 43 million guests ad.</p></div>
+          <div class="mo-next"><h3 class="h3">Formats and pacing</h3><p class="body">9:16, 1:1 and 16:9 versions, openers, and cutting on the beat.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="donts" data-index="Don'ts" data-layout="grid">
+      <div class="section-head"><div class="copy">
+        <h2 class="h2">Five things we never do</h2>
+        <p class="body">Each one is a pair: the wrong version beside the right one, using the same clip. Drag the line to compare.</p>
       </div></div>
       <div class="grid grid-3 grid-tight grid-stack-m">
-        <figure class="dont"><div class="media placeholder ar-mo-dont"><span class="placeholder-tag">Loop · everything moving at once</span></div><figcaption><span class="dont-x" aria-hidden="true"></span>Never animate for its own sake.</figcaption></figure>
-        <figure class="dont"><div class="media placeholder ar-mo-dont"><span class="placeholder-tag">Loop · button locked mid-animation</span></div><figcaption><span class="dont-x" aria-hidden="true"></span>Never block a tap while something moves.</figcaption></figure>
-        <figure class="dont"><div class="media placeholder ar-mo-dont"><span class="placeholder-tag">Loop · two sparks competing</span></div><figcaption><span class="dont-x" aria-hidden="true"></span>Never run more than one spark at a time.</figcaption></figure>
+        <figure class="dont">
+          <div class="media ar-mo-cmp"><div class="cmp" style="--pos:50%">
+            <div class="cmp-side cmp-side--dont" data-side="dont"><p class="cmp-ph">Don't version</p></div>
+            <div class="cmp-side cmp-side--do" data-side="do"><p class="cmp-ph">Do version</p></div>
+            <span class="cmp-tag cmp-tag--dont">DON'T</span><span class="cmp-tag cmp-tag--do">DO</span>
+            <div class="cmp-handle" role="slider" tabindex="0" aria-label="Compare the wrong and right versions" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50% wrong, 50% right"><i></i></div>
+          </div></div>
+          <figcaption><span class="dont-x" aria-hidden="true"></span>Never animate for its own sake.</figcaption>
+        </figure>
+        <figure class="dont">
+          <div class="media ar-mo-cmp"><div class="cmp" style="--pos:50%">
+            <div class="cmp-side cmp-side--dont" data-side="dont"><p class="cmp-ph">Don't version</p></div>
+            <div class="cmp-side cmp-side--do" data-side="do"><p class="cmp-ph">Do version</p></div>
+            <span class="cmp-tag cmp-tag--dont">DON'T</span><span class="cmp-tag cmp-tag--do">DO</span>
+            <div class="cmp-handle" role="slider" tabindex="0" aria-label="Compare the wrong and right versions" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50% wrong, 50% right"><i></i></div>
+          </div></div>
+          <figcaption><span class="dont-x" aria-hidden="true"></span>Never block a tap while something moves.</figcaption>
+        </figure>
+        <figure class="dont">
+          <div class="media ar-mo-cmp"><div class="cmp" style="--pos:50%">
+            <div class="cmp-side cmp-side--dont" data-side="dont"><p class="cmp-ph">Don't version</p></div>
+            <div class="cmp-side cmp-side--do" data-side="do"><p class="cmp-ph">Do version</p></div>
+            <span class="cmp-tag cmp-tag--dont">DON'T</span><span class="cmp-tag cmp-tag--do">DO</span>
+            <div class="cmp-handle" role="slider" tabindex="0" aria-label="Compare the wrong and right versions" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50% wrong, 50% right"><i></i></div>
+          </div></div>
+          <figcaption><span class="dont-x" aria-hidden="true"></span>Never start slowly when something enters.</figcaption>
+        </figure>
+        <figure class="dont">
+          <div class="media ar-mo-cmp"><div class="cmp" style="--pos:50%">
+            <div class="cmp-side cmp-side--dont" data-side="dont"><p class="cmp-ph">Don't version</p></div>
+            <div class="cmp-side cmp-side--do" data-side="do"><p class="cmp-ph">Do version</p></div>
+            <span class="cmp-tag cmp-tag--dont">DON'T</span><span class="cmp-tag cmp-tag--do">DO</span>
+            <div class="cmp-handle" role="slider" tabindex="0" aria-label="Compare the wrong and right versions" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50% wrong, 50% right"><i></i></div>
+          </div></div>
+          <figcaption><span class="dont-x" aria-hidden="true"></span>Never grow something from nothing.</figcaption>
+        </figure>
+        <figure class="dont">
+          <div class="media ar-mo-cmp"><div class="cmp" style="--pos:50%">
+            <div class="cmp-side cmp-side--dont" data-side="dont"><p class="cmp-ph">Don't version</p></div>
+            <div class="cmp-side cmp-side--do" data-side="do"><p class="cmp-ph">Do version</p></div>
+            <span class="cmp-tag cmp-tag--dont">DON'T</span><span class="cmp-tag cmp-tag--do">DO</span>
+            <div class="cmp-handle" role="slider" tabindex="0" aria-label="Compare the wrong and right versions" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50% wrong, 50% right"><i></i></div>
+          </div></div>
+          <figcaption><span class="dont-x" aria-hidden="true"></span>Never run more than one spark at a time.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="ship-it" data-index="Ship it" data-layout="grid">
+      <div class="section-head"><div class="copy">
+        <h2 class="h2">From this page to production</h2>
+        <p class="body">What a designer or engineer needs to use any of the above without asking.</p>
+      </div></div>
+      <div class="grid-4 mo-grid-4">
+        <div class="mo-ship"><h3 class="h3">Tokens</h3><p class="body">Names and values for every curve and duration, copied from the design system. No other easings in any design.</p></div>
+        <div class="mo-ship"><h3 class="h3">Tools</h3><p class="body">CSS and springs for interaction. Rive or Lottie for product motion. After Effects for video.</p></div>
+        <div class="mo-ship"><h3 class="h3">Review</h3><p class="body">Expressive, Cubic and Extreme need a senior product designer to sign off before they ship.</p></div>
+        <div class="mo-ship"><h3 class="h3">Check</h3><p class="body">Watch it at slow speed. Turn on reduced motion. Try it on a mid-range phone.</p></div>
       </div>
     </section>
 
@@ -215,14 +348,15 @@
 
 <!-- ─── Section index (desktop) ─── -->
 <nav class="index" aria-label="On this page">
-  <div class="index-rail" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-  <div class="index-pop"><a href="#motion-principles">Principles</a><a href="#easing">Easing and duration</a><a href="#motion-application">Motion application</a><a href="#motion-donts">Don'ts</a></div>
+  <div class="index-rail" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="index-pop"><a href="#overview">Overview</a><a href="#principles">Principles</a><a href="#foundations">Foundations</a><a href="#product">Product</a><a href="#brand">Brand</a><a href="#donts">Don'ts</a><a href="#ship-it">Ship it</a></div>
 </nav>
 
 <script src="motion-easing.js?v=20261127e" defer></script>
-<script src="motion-principles.js?v=20261127d" defer></script>
+<script src="motion-page.js?v=20261203b" defer></script>
 <script src="logo.js?v=20261130a" defer></script>
 <script src="pages.js?v=20261203i" defer></script>
+<script src="next-up.js?v=20261203d" defer></script>
 <script type="module" src="agentation.js"></script>
 <!-- Visual Edit (dev only): loads on localhost/file only -->
 <!-- visual-edit disabled: <script>if (['localhost','127.0.0.1','0.0.0.0'].includes(location.hostname) || location.protocol === 'file:') { var ve = document.createElement('script'); ve.src = 'visual-edit.js'; document.body.appendChild(ve); }</script> -->
