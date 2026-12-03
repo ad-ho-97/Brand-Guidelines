@@ -100,6 +100,34 @@ html.nu-on .nu-stage { visibility: visible; }
   .nu-row { font-size: clamp(36px, 9vw, 56px); }
 }
 
+/* Phones: no pin and no wipe. Next up is the section below the page, and scrolls up like any other;
+   its name, intro and visual still arrive as one beat when it comes into view (next-up.js, IntersectionObserver). */
+@media (max-width: 860px) {
+  .nu-runway { display: none; }
+  html.nu-ready .main { position: relative; top: auto; }
+  html.nu-page .content { padding-bottom: var(--space-48); }   /* the one gap between the page and Next up */
+  /* A full-bleed grey band below the page: a change of surface, edge to edge, so it reads as the next page
+     rather than one more section of this one (a rounded white sheet read as a swipe-up sheet) */
+  .nu-stage {
+    position: relative; inset: auto; visibility: visible; grid-template-columns: 1fr;
+    margin-top: 0; padding: var(--space-8) 0 var(--space-32);
+    background: var(--f-core-neutrals-grey-200);
+  }
+  .nu-inner { grid-column: 1; align-content: start; row-gap: var(--space-16); }
+  /* Label first, then the visual, then name and intro: the column's children join the grid so they can be ordered */
+  .nu-col { display: contents; }
+  .nu-eyebrow { order: -2; margin: 0; }
+  .nu-pane { order: -1; }
+  /* Type from the page's own scale: the name at the mobile page-title size, the intro at body size */
+  .nu-row { font-size: calc(30 * var(--t)); line-height: calc(38 * var(--t)); }
+  .nu-intro { margin-top: calc(-4 * var(--u)); font-size: calc(15 * var(--t)); line-height: calc(24 * var(--t)); }   /* name and intro read as one block: 12px between them */
+  /* Arrival moves upward, with the scroll: the visual rises into place (picture settling a beat later),
+     then label, name and intro rise after it. Same order and easing as desktop, no corner growth. */
+  .nu-pane { transform-origin: center bottom; transform: translateY(40px); }
+  .nu-pane > img, .nu-pane > video { transform-origin: center bottom; transform: scale(1.12); }
+  .nu-fade { transform: translateY(16px); }
+}
+
 /* Reduced motion: no pin, no slide, no entrance. "Next up" is simply the page's last section. */
 @media (prefers-reduced-motion: reduce) {
   .nu-runway { display: none; }

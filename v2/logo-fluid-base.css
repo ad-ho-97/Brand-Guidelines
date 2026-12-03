@@ -329,6 +329,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .context-block .copy, .media-caption, .story-more, .usage-copy, .styles-rule { max-width: none; }
   .grid { gap: var(--space-12); }
   .grid.grid-tight { row-gap: var(--space-24); }
+  .grid:has(> .dont) { grid-template-columns: 1fr; }   /* Don'ts: one per row, full width */
 }
 
 /* ─── Surfaces ────────────────────────────────────────────────── */

@@ -75,6 +75,20 @@
     if (!e.target.closest('a[href]')) return;
     stage.querySelector('.nu-pane').style.viewTransitionName = 'nu-hero';
     window.__nuMorph = true;
+    // Same frame on both sides: freeze the video and hand its exact frame (and time) to the next page,
+    // which shows it over its hero until the hero video has seeked to that moment (page-transition.js).
+    var v = stage.querySelector('.nu-pane video');
+    if (v && v.readyState >= 2 && v.videoWidth) {
+      v.pause();
+      try {
+        var w = Math.min(1280, v.videoWidth), h = Math.round(w * v.videoHeight / v.videoWidth);
+        var c = document.createElement('canvas'); c.width = w; c.height = h;
+        c.getContext('2d').drawImage(v, 0, 0, w, h);
+        sessionStorage.setItem('hd-nu-frame', JSON.stringify({
+          src: new URL(v.currentSrc, location.href).pathname, t: v.currentTime, img: c.toDataURL('image/jpeg', 0.9), at: Date.now()
+        }));
+      } catch (err) {}
+    }
   });
   addEventListener('pageshow', function (e) {
     if (!e.persisted) return;
@@ -89,6 +103,8 @@
     return;
   }
 
+  // Phones: the stage is a plain section below the page (CSS). No pin or wipe; the arrival plays when it scrolls into view.
+  var flat = matchMedia('(max-width: 860px)');
   var side = document.querySelector('.sidebar');
   var mhead = document.querySelector('.m-header');
   var index = document.querySelector('.index');
@@ -100,7 +116,7 @@
   function pinTop() { main.style.setProperty('--nu-top', (innerHeight - main.offsetHeight) + 'px'); }
   pinTop();
   root.classList.add('nu-ready');
-  stage.inert = true;
+  stage.inert = !flat.matches;
   addEventListener('resize', pinTop);
   if ('ResizeObserver' in window) new ResizeObserver(pinTop).observe(main);
 
@@ -175,6 +191,7 @@
   // a real push completes. Waits for a pause, not 'scrollend' (a notched wheel ends a scroll every notch).
   var lastY = scrollY, dir = 1, settleT = 0;
   function settle() {
+    if (flat.matches) return;
     var r = read();
     if (r.p <= .01 || r.p >= .99) return;
     var goEnd = dir > 0 ? r.p > .15 : r.p > .85;
@@ -188,15 +205,38 @@
 
   // The vertical pin is CSS; the slide, shrink and fade follow a lightly smoothed copy of the scroll.
   // Time-based (τ ≈ 80ms) so it feels the same at 60Hz and 120Hz; idle frames do no work.
-  var prevT = 0;
+  var prevT = 0, running = false;
   function frame(now) {
+    if (flat.matches) { running = false; return; }
     var p = read().p, dt = Math.min(64, now - prevT); prevT = now;
     cur += (p - cur) * (1 - Math.exp(-dt / 80));
     if (Math.abs(p - cur) < .0005) cur = p;
     if (cur !== last) { apply(cur); last = cur; }
     requestAnimationFrame(frame);
   }
-  requestAnimationFrame(function (t) { prevT = t; frame(t); });
+  function start() { if (running || flat.matches) return; running = true; last = -1; requestAnimationFrame(function (t) { prevT = t; frame(t); }); }
+  // Clear everything the wipe set inline, so the page and stage sit in normal flow
+  function unwipe() {
+    root.classList.remove('nu-on');
+    [main, side, mhead].forEach(function (el) { if (el) { el.style.transform = el.style.transformOrigin = el.style.clipPath = el.style.opacity = ''; } });
+    if (index) index.style.opacity = '';
+    stage.style.clipPath = ''; stage.inert = false;
+  }
+  var seen = false;
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) {
+    seen = es[0].isIntersecting;
+    if (!flat.matches) return;
+    triggers.forEach(function (el) { el.classList.toggle('is-in', seen); });
+    videos.forEach(function (v) { if (seen) { if (v.preload === 'none') v.preload = 'auto'; v.play().catch(function () {}); } else v.pause(); });
+  }, { threshold: 0.25 }).observe(stage);
+  function onMode() {
+    if (flat.matches) {
+      unwipe();
+      triggers.forEach(function (el) { el.classList.toggle('is-in', seen); });
+    } else { cur = 0; colLeft = null; start(); }
+  }
+  if (flat.addEventListener) flat.addEventListener('change', onMode); else flat.addListener(onMode);
+  if (flat.matches) onMode(); else start();
 
-  addEventListener('pageshow', function (e) { if (e.persisted) { cur = read().p; last = -1; } });
+  addEventListener('pageshow', function (e) { if (e.persisted && !flat.matches) { cur = read().p; last = -1; } });
 })();

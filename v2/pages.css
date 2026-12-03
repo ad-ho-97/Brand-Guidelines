@@ -105,7 +105,7 @@
   .ramp { grid-template-columns: 1fr auto; row-gap: calc(4 * var(--u)); }
   .ramp-head > :first-child { grid-column: 1; }
   .ramp-read { grid-column: 2; }
-  .ramp-strip { grid-column: 1 / -1; grid-row: 2; height: calc(32 * var(--u)); }
+  .ramp-strip { grid-column: 1 / -1; grid-row: 2; height: calc(32 * var(--u)); border-radius: var(--card-radius); }
   .ramps { gap: var(--space-12); }
 }
 @media (prefers-reduced-motion: reduce) { .ramp-sw, .ramp-read, .ramp-lab { transition: none; } }
@@ -185,6 +185,7 @@
 .purpose-card .h3 { margin-top: var(--space-16); }
 .purpose-card .body { margin-top: var(--space-4); }
 @media (max-width: 1100px) { .grid-4 { grid-template-columns: 1fr 1fr; row-gap: var(--space-32); } }
+@media (max-width: 860px) { .grid-4 { grid-template-columns: 1fr; } }   /* phones: one card per row */
 
 /* ─── Typography: specimen cards + live type embeds ─── */
 .ar-specimen { aspect-ratio: 2145 / 1367; }

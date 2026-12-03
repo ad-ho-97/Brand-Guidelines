@@ -32,7 +32,7 @@
     // Cross-document View Transition, opted into only for that click (skipped for every other navigation).
     '@view-transition{navigation:auto}' +
     'html.nu-arrive .hero-media,html.nu-arrive .story-frame,html.nu-arrive .ov-preview{view-transition-name:nu-hero;animation:none!important}' +
-    '::view-transition-group(nu-hero){animation-duration:700ms;animation-timing-function:cubic-bezier(.32,.72,0,1);overflow:hidden;border-radius:12px}' +
+    '::view-transition-group(nu-hero){animation-duration:700ms;animation-timing-function:cubic-bezier(.32,.72,0,1);overflow:hidden;border-radius:var(--card-radius,12px)}' +
     '::view-transition-old(nu-hero),::view-transition-new(nu-hero){width:100%;height:100%;object-fit:cover;mix-blend-mode:normal}' +
     // old picture stays solid underneath while the new one fades in on top: no see-through midpoint
     'html.pt-hold::after{animation-play-state:paused}' +
@@ -42,7 +42,14 @@
     '::view-transition-new(nu-hero){animation:nu-vt-in 300ms ease-out 160ms both}' +
     '@keyframes nu-vt-in{from{opacity:0}}' +
     // both pages show the sweep at the same point, so the page itself swaps under it without a crossfade
-    '::view-transition-old(root),::view-transition-new(root){animation:none}';
+    '::view-transition-old(root),::view-transition-new(root){animation:none}' +
+    // ...except a Next-up click, which has no sweep: the old page fades out quickly under the flying visual
+    'html.nu-arrive::view-transition-old(root){animation:nu-vt-out 200ms ease-in both}' +
+    'html.nu-arrive::view-transition-new(root){animation:nu-vt-in 300ms ease-out 100ms both}' +
+    '@keyframes nu-vt-out{to{opacity:0}}' +
+    // the handed-over frame, laid exactly over the hero video (same fit, same blend)
+    '.nu-still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;z-index:1}' +
+    '.hero-media.on-surface>.nu-still{mix-blend-mode:multiply}';
   var style = document.createElement('style');
   style.textContent = css;
   (document.head || root).appendChild(style);
@@ -72,6 +79,49 @@
     var m = +sessionStorage.getItem(MORPH); sessionStorage.removeItem(MORPH);
     if (m && Date.now() - m < 4000 && !reduce) root.classList.add('nu-arrive');
   } catch (e) {}
+  // Next-up morph, same frame: the previous page froze its video and passed the frame along. Show that frame
+  // over this page's hero video (so the flying visual starts and lands on one picture), seek the video to the
+  // same moment underneath, and only lift the still once the video has drawn that frame. Playback carries on
+  // from where it froze. If the files differ, the hero simply plays from its start once ready.
+  var frame = null;
+  try { frame = JSON.parse(sessionStorage.getItem('hd-nu-frame')); sessionStorage.removeItem('hd-nu-frame'); } catch (e) {}
+  if (frame && frame.img && root.classList.contains('nu-arrive') && Date.now() - frame.at < 4000) {
+    var hooked = false;
+    var hook = function () {
+      if (hooked) return;
+      var hv = document.querySelector('.hero-media > video');
+      var so = hv && (hv.querySelector('source') || (hv.getAttribute('src') && hv));
+      if (!so) return;
+      hooked = true; mo.disconnect();
+      var still = document.createElement('img');
+      still.src = frame.img; still.alt = ''; still.setAttribute('aria-hidden', 'true'); still.className = 'nu-still';
+      hv.after(still);
+      hv.pause();
+      var same = new URL(so.getAttribute('src'), location.href).pathname === frame.src;
+      var lifted = false;
+      var lift = function () {
+        if (lifted) return; lifted = true;
+        still.style.transition = 'opacity 160ms ease-out'; still.style.opacity = '0';
+        setTimeout(function () { still.remove(); }, 220);
+      };
+      var play = function () {
+        var p = hv.play(); if (p && p.catch) p.catch(function () {});
+        if (hv.requestVideoFrameCallback) hv.requestVideoFrameCallback(function () { lift(); });   // a real frame is on screen
+        else hv.addEventListener('playing', function () { requestAnimationFrame(lift); }, { once: true });
+      };
+      var go = function () {
+        if (same && Math.abs(hv.currentTime - frame.t) > 0.04) { hv.addEventListener('seeked', play, { once: true }); hv.currentTime = frame.t; }
+        else if (hv.readyState >= 2) play();
+        else hv.addEventListener('canplay', play, { once: true });
+      };
+      if (hv.readyState >= 1) go(); else hv.addEventListener('loadedmetadata', go, { once: true });
+      setTimeout(function () { play(); setTimeout(lift, 120); }, 2500);   // never leave the still up
+    };
+    var mo = new MutationObserver(hook);
+    mo.observe(root, { childList: true, subtree: true });
+    hook();
+    document.addEventListener('DOMContentLoaded', function () { hook(); mo.disconnect(); });   // pages with no hero video
+  }
   window.addEventListener('pagereveal', function (e) {
     if (e.viewTransition && (reduce || !root.classList.contains('nu-arrive'))) e.viewTransition.skipTransition();
   });
@@ -84,6 +134,9 @@
   // Leaving: start the sweep, navigate under its peak.
   document.addEventListener('click', function (e) {
     if (reduce || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    // Next up: no sweep. The browser navigates straight away; the clicked visual flies into the next page's hero
+    // (View Transition) while the rest of the page cross-fades underneath.
+    if (window.__nuMorph) return;
     var a = e.target.closest && e.target.closest('a[href]');
     if (!a || a.target && a.target !== '_self' || a.hasAttribute('download')) return;
     var url = new URL(a.href, location.href);
@@ -97,9 +150,6 @@
     root.classList.add('pt-out');
     setTimeout(function () {
       try { sessionStorage.setItem(KEY, JSON.stringify({ t: Date.now() })); } catch (err) {}
-      // Next-up morph: hold the sweep at full cover until the next page is ready, so the visual
-      // comes out of the sweep there instead of the old page peeking back in while it loads.
-      if (window.__nuMorph) root.classList.add('pt-hold');
       location.href = url.href;
     }, MID);
   });

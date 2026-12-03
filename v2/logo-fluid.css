@@ -79,7 +79,7 @@
 /* ─── Banner · Figma 11990:6472 (792×60, r12, #FAFAFA + blurred peach→grey→lilac) ─── */
 .banner {
   height: calc(60 * var(--u)); padding: 0 calc(12 * var(--u));
-  border-radius: calc(12 * var(--u));
+  border-radius: var(--card-radius);   /* matches the hero above it: 12 on desktop, 6 on phones */
   /* Sampled from the Figma render of the 170px-blurred gradient vector */
   background: linear-gradient(90deg,
     #fae3cd 0%, #f9e6d4 19%, #f5e9dd 28%, #f4ede6 38%, #f7f5f3 48%,
@@ -89,8 +89,8 @@
 .banner .banner-art {
   position: absolute; left: 0; top: calc(-15.574 * var(--u)); bottom: 0; /* overflows the top, clipped at the banner's bottom edge */
   width: calc(180 * var(--u)); height: auto;
-  /* free above (tiles rise out of the banner), cut at the bottom edge following the banner's 12px corner */
-  clip-path: inset(calc(-40 * var(--u)) calc(-40 * var(--u)) 0 0 round 0 0 0 calc(12 * var(--u)));
+  /* free above (tiles rise out of the banner), cut at the bottom edge following the banner's corner */
+  clip-path: inset(calc(-40 * var(--u)) calc(-40 * var(--u)) 0 0 round 0 0 0 var(--card-radius));
   pointer-events: none;
 }
 /* Copy · Figma 12533:4178 — in flow so it wraps instead of colliding with the CTA.
