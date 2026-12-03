@@ -208,8 +208,8 @@
       car.addEventListener('pointercancel', endDrag);
       render(0, false); go(0, 0, true);
       // Autoplay (data-auto="ms"). Image slides hold for ms; video slides play once from the start and
-      // advance when they end. Pauses (and later resumes where it left off) while the pointer is on the
-      // controls, while a control has keyboard focus, off-screen and in a background tab. Off for reduced motion.
+      // advance when they end. Pauses (and later resumes where it left off) while the pointer is on the dots
+      // or expand button (not the chevrons), while a control has keyboard focus, off-screen and in a background tab. Off for reduced motion.
       var ms = parseInt(car.dataset.auto || '0', 10);
       var slideEls = track.querySelectorAll('.mcar-slide');   // includes the loop copy at [n]; idx never reaches it
       var auto = ms > 0 && slides.length > 1 && !reduceMotion;
@@ -250,7 +250,8 @@
         v.addEventListener('playing', function () { if (v === activeVideo() && !raf) videoFill(); });
         v.addEventListener('pause', function () { cancelAnimationFrame(raf); raf = 0; });
       });
-      [bar, expand].forEach(function (el) {
+      // the chevrons don't pause: they're for moving on, not for holding a slide
+      [dots, expand].forEach(function (el) {
         el.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { onControls = true; tick(); } });
         el.addEventListener('pointerleave', function () { onControls = false; tick(); });
       });
@@ -620,4 +621,28 @@
   }
   MEDIA.forEach(function (m) { if (m && m.type === 'video') { var l = document.createElement('link'); l.rel = 'preload'; l.as = 'video'; l.href = m.src; document.head.appendChild(l); } });
   pick(0);
+})();
+
+// Video warm-up: every <video> ships with preload="metadata", so it only starts downloading when it's asked to
+// play, and then stalls on a blank frame while it buffers. Switch each one to full preload a screen and a half
+// before it scrolls in, so it's ready to play the moment it arrives. (Once warmed it stays warmed.)
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  if (navigator.connection && navigator.connection.saveData) return;   // respect data saver
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      // the browser picks this up and keeps buffering; no load() (that would restart a playing clip)
+      (groups.get(e.target) || []).forEach(function (v) { v.preload = 'auto'; });
+    });
+  }, { rootMargin: '150% 0px 150% 0px' });
+  // Watch each video's carousel / principles block rather than the video, so clips in off-screen slides and hidden
+  // panes warm along with the one that's showing (on their own they never count as on screen)
+  var groups = new Map();
+  document.querySelectorAll('video').forEach(function (v) {
+    var box = v.closest('.mcar, .mo-principles') || v;
+    if (!groups.has(box)) { groups.set(box, []); io.observe(box); }
+    groups.get(box).push(v);
+  });
 })();
