@@ -566,6 +566,9 @@
 /* Motion · easing playground (iframe sizes itself and posts its height) */
 .ezc-play { margin-top: var(--space-48); display: grid; gap: var(--space-24); }
 .ezc-play-frame > iframe { display: block; width: 100%; border: 0; aspect-ratio: 1038 / 580; background: transparent; }
+/* Motion · How the product answers you: the interaction patterns frame */
+.section-head + .mo-product-frame { margin-top: var(--space-32); }
+@media (max-width: 860px) { .section-head + .mo-product-frame { margin-top: var(--space-24); } }
 
 /* ─── Photography (Figma 13543:1375) ───
    Built from the shared shell: pagehead, .section, .grid / .grid-3, the Iconography .styles tabs, .eyebrow, .h3, .body,

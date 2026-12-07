@@ -101,10 +101,11 @@
 
 /* Easing playground iframe: take the height it reports (it scales itself to the frame's width) */
 (() => {
-  const f = document.querySelector('.ezc-play-frame iframe');
-  if (!f) return;
+  const frames = [...document.querySelectorAll('.ezc-play-frame iframe, iframe[data-fit-height]')];
+  if (!frames.length) return;
   addEventListener('message', e => {
-    if (e.source !== f.contentWindow || !e.data || e.data.type !== 'headout-easing:height') return;
+    const f = frames.find(x => x.contentWindow === e.source);
+    if (!f || !e.data || e.data.type !== 'headout-easing:height') return;
     f.style.aspectRatio = 'auto';
     f.style.height = e.data.height + 'px';
   });

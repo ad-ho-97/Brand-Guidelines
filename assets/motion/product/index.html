@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<!-- Section 04 · How the product answers you, on its own. Copied from motion-figma.html (the <section id="how-the-product-answers-you"> block and its <style>); the live page is the source of truth. -->
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>04 · How the product answers you</title>
+	<link rel="stylesheet" href="css/figma-tw.css" />
+	<link rel="stylesheet" href="css/motion-figma.css" />
+	<style>body{margin:0;background:#fff}.s04-wrap{max-width:1038px;margin:0 auto;padding:64px 24px}
+	/* brand-guidelines site: inside the Motion page the section's own heading is hidden (the page has one) and the frame has no margins */
+	html.embed body{background:transparent}html.embed .s04-wrap{max-width:none;padding:0}html.embed .pa-head{display:none}</style>
+	<script>if (window.self !== window.top || new URLSearchParams(location.search).has('embed')) document.documentElement.classList.add('embed');</script>
+</head>
+<body>
+<div class="s04-wrap">
+<style>
+  .pa{display:flex;flex-direction:column;gap:40px;align-items:flex-start;width:100%}
+  .pa *{box-sizing:border-box}
+  .pa-head{display:flex;flex-direction:column;gap:8px;width:100%}
+  .pa-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:40px;width:100%;align-items:stretch}
+  .pa-side{display:flex;flex-direction:column;justify-content:space-between;gap:32px;min-width:0}
+  .pa-tabs{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+  .pa .pa-tab{appearance:none;cursor:pointer;height:38px;padding:0 16px;border-radius:10px;border:1px solid #e2e2e2;background:#fff;color:#666;white-space:nowrap;text-align:left;transition:background-color .15s ease,color .15s ease,border-color .15s ease}
+  .pa .pa-tab:hover{border-color:#c4c4c4;color:#222}
+  .pa .pa-tab[aria-selected="true"]{background:#222;border-color:#222;color:#fff}
+  .pa .pa-tab:focus-visible{outline:2px solid #8000ff;outline-offset:2px}
+  .pa-info{display:flex;flex-direction:column;gap:10px}
+  .pa-info[hidden]{display:none}
+  .pa-desc,.pa-meta{margin:0}
+  .pa .pa-chip{display:inline-flex;align-self:flex-start;background:#222;border-radius:9px;padding:5px 10px;margin-top:2px}
+  .pa .pa-chip p{margin:0}
+  .pa-media{min-width:0}
+  .pa-stage{position:relative;width:100%;aspect-ratio:3/2;container-type:size;border-radius:16px;overflow:hidden;background:#f4f4f4;border:1px solid #e2e2e2}
+  .pa-stage[hidden]{display:none}
+  .pa-stage--white{background:#fff}
+  .pa-center{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+  .pa-loader-frame{position:relative;flex:none;width:469px;height:216px;transform:scale(1.5)}
+  /* One phone for all four patterns: flat frame cropped at the bottom with a fade, as in the Portal brand guidelines (600 x 400 scene, scaled to the stage) */
+  #pa-stage-phone{background:#f6f6f4}
+  .pa-scene{position:absolute;left:0;top:0;width:600px;height:400px;transform-origin:0 0;transform:scale(var(--pa-s,1))}
+  .pa-phone{position:absolute;left:145.56px;top:28px;transform-origin:50% 0;transform:translateY(0) scale(1);width:308.88px;height:613.36px;transition:transform .5s cubic-bezier(.75,0,.25,1);box-sizing:border-box;border:1.5px solid #7e7e80;border-radius:43.2px;background:#000;box-shadow:inset 0 0 0 1.8px #1f1f24,0 1.5px 4px rgba(0,0,0,.06),0 13px 29px rgba(0,0,0,.1)}
+  .pa-phone__screen{position:absolute;left:4.44px;top:5.5px;width:297px;height:599px;border-radius:37px;overflow:hidden;background:#fff}
+  .pa-phone__video{position:absolute;left:0;width:297px;height:644px;max-width:none;object-fit:cover;display:block;opacity:0;transition:opacity 0s linear .25s}
+  .pa-phone__video[data-for="press"]{top:0;object-position:top}
+  .pa-phone__video[data-for="nav"]{bottom:0;object-position:bottom}
+  [data-state="press"] .pa-phone__video[data-for="press"],[data-state="nav"] .pa-phone__video[data-for="nav"],[data-state="reveal"][data-variant="tag"] .pa-phone__video[data-for="reveal"],[data-state="reveal"][data-variant="pay"] .pa-phone__video[data-for="pay"]{opacity:1}
+  /* In-page reveals, example 2: the payment screen fills the whole phone, so the whole phone is shown */
+  .pa-phone__video[data-for="pay"]{top:0;height:599px;object-position:50% 50%}
+  /* In-page reveals: the square clip sits at the bottom of the screen and fades into white above it */
+  .pa-phone__video[data-for="reveal"]{bottom:16px;height:297px;object-position:bottom;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 22px);mask-image:linear-gradient(to bottom,transparent 0,#000 22px)}
+  /* Loading: the blimp loader centred on a white screen */
+  .pa-phone__load{position:absolute;left:0;top:0;width:297px;height:599px;background:#fff;opacity:0;transition:opacity 0s linear .25s}
+  [data-state="load"] .pa-phone__load{opacity:1}
+  .pa-phone__load .pa-loader-frame{position:absolute;left:50%;top:50%;margin:-108px 0 0 -234.5px;transform:scale(.8)}
+  /* when the phone does not move between two screens, swap with a short cross-fade instead of a cut */
+  .pa-stage.is-still .pa-phone__video,.pa-stage.is-still .pa-phone__load{transition:opacity .25s ease}
+  /* Press shows the top of the phone; Navigation slides it up so the bottom (where the taps are) is in view */
+  [data-state="nav"] .pa-phone{transform:translateY(-269.36px) scale(1)}
+  [data-state="load"] .pa-phone{transform:translateY(-134.68px) scale(1)}
+  /* In-page reveals: zoom in 1.7x on the price, the discount tag and the button, with a few lines of the page above for context */
+  [data-state="reveal"] .pa-phone{transform:translateY(-707.3px) scale(1.7)}
+  /* example 2 (payment success): the whole phone, scaled to sit in the frame with even space around it */
+  [data-state="reveal"][data-variant="pay"] .pa-phone{transform:translateY(-2.8px) scale(.57)}
+  /* the slide takes 0.5s with 75% ease on both ends; everything on the screen swaps at 0.25s, when the phone is at its fastest */
+  .pa-stage.is-snap *{transition:none!important}
+  /* clean top bar: the clips' own status bar is covered by a stretched blank row from the clip, so the mock island sits on a plain header */
+  .pa-phone__sbar{position:absolute;left:0;top:0;width:297px;height:44px;display:block;background:#fff;transition:opacity 0s linear .25s}
+  [data-state="reveal"][data-variant="pay"] .pa-phone__sbar{opacity:0}
+  .pa-phone__island{position:absolute;left:115.53px;top:18.2px;width:74.82px;height:21.46px;border-radius:12.6px;background:#000}
+  .pa-scene__fade{position:absolute;left:0;width:600px;height:101px;pointer-events:none;opacity:0;transition:opacity 0s linear .25s}
+  .pa-scene__fade--top{top:0;background:linear-gradient(to top,rgba(250,250,250,0),#fafafa)}
+  .pa-scene__fade--bottom{bottom:0;background:linear-gradient(to bottom,rgba(250,250,250,0),#fafafa)}
+  [data-state="nav"] .pa-scene__fade--top,[data-state="load"] .pa-scene__fade--top,[data-state="reveal"][data-variant="tag"] .pa-scene__fade--top,[data-state="press"] .pa-scene__fade--bottom,[data-state="load"] .pa-scene__fade--bottom{opacity:1}
+  /* Fake name and email painted over the real ones once the checkout form shows (clip is 884 x 1920, the form appears at 2.0s) */
+  .pa-pii{position:absolute;left:0;bottom:0;width:297px;height:644px;pointer-events:none;opacity:0;transition:opacity 0s linear .25s}
+  [data-state="nav"] .pa-pii{opacity:1}
+  .pa-pii span{visibility:hidden}
+  /* the taps: the easing card's touch circle (same size, opacity, colours: its saved Touch circle settings), driven by the clip's own time.
+     Navigation taps Next; Press and selection taps each date (placed per tap from the script) */
+  .pa-tap{position:absolute;width:0;height:0;display:none;pointer-events:none}
+  .pa-tap--nav{left:222.8px;top:559px}
+  [data-state="nav"] .pa-tap--nav,[data-state="press"] .pa-tap--press{display:block}
+  .pa-tap__dot{position:absolute;left:0;top:0;box-sizing:border-box;border-radius:50%;border:0 solid #fff;opacity:0;will-change:transform,opacity}
+  .pa-pii.is-on span{visibility:visible}
+  .pa-pii span{position:absolute;left:5.8%;width:70%;display:flex;align-items:center;box-sizing:border-box;padding-left:3px;background:#fff;color:#111;font-size:11.6px;line-height:1;white-space:nowrap}
+  /* the two examples for In-page reveals */
+  .pa-toggle{display:inline-flex;align-self:flex-start;gap:2px;padding:3px;border:1px solid #e2e2e2;border-radius:10px;background:#fff}
+  .pa .pa-tog{appearance:none;cursor:pointer;height:26px;padding:0 12px;border:0;border-radius:7px;background:transparent;color:#666;white-space:nowrap;transition:background-color .15s ease,color .15s ease}
+  .pa .pa-tog:hover{color:#222}
+  .pa .pa-tog[aria-pressed="true"]{background:#222;color:#fff}
+  .pa .pa-tog:focus-visible{outline:2px solid #8000ff;outline-offset:2px}
+  .pa-square{position:relative;flex:none;height:100%;aspect-ratio:1}
+  @media (max-width:900px){
+    .pa-body{grid-template-columns:minmax(0,1fr);gap:24px}
+    .pa-side{gap:20px}
+    .pa-tabs{flex-direction:row;flex-wrap:wrap}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .pa .pa-tab,.pa .pa-tog,.pa-phone,.pa-phone__video,.pa-phone__load,.pa-scene__fade,.pa-pii{transition:none}
+  }
+</style>
+
+<section class="pa" id="how-the-product-answers-you" data-name="04 · How the product answers you">
+
+  <div class="pa-head">
+    <p class="font-['Halyard_Text:Light'] leading-[16px] text-[#888] text-[11px] tracking-[1.6px]" style="margin:0">04 · INTERACTION · PRODUCT</p>
+    <h2 class="font-['Halyard_Display:Medium'] leading-[30px] not-italic text-[#222] text-[24px]" style="margin:0">How the product answers you</h2>
+    <p class="font-['Halyard_Text:Light'] leading-[24px] text-[#222] text-[15px]" style="margin:0;max-width:480px">Rules, and they are strict. Pick a pattern to see the real clip, the spec it follows and the principle it serves.</p>
+  </div>
+
+  <div class="pa-body">
+
+    <div class="pa-side">
+      <div class="pa-tabs" role="tablist" aria-label="Interaction patterns" aria-orientation="vertical">
+        <button class="pa-tab font-['Halyard_Text:Medium'] leading-[normal] not-italic text-[14px]" role="tab" id="pa-tab-press" aria-controls="pa-stage-phone" aria-selected="true" tabindex="0">Press and selection</button>
+        <button class="pa-tab font-['Halyard_Text:Medium'] leading-[normal] not-italic text-[14px]" role="tab" id="pa-tab-nav" aria-controls="pa-stage-phone" aria-selected="false" tabindex="-1">Navigation</button>
+        <button class="pa-tab font-['Halyard_Text:Medium'] leading-[normal] not-italic text-[14px]" role="tab" id="pa-tab-loading" aria-controls="pa-stage-phone" aria-selected="false" tabindex="-1">Loading and system states</button>
+        <button class="pa-tab font-['Halyard_Text:Medium'] leading-[normal] not-italic text-[14px]" role="tab" id="pa-tab-reveal" aria-controls="pa-stage-phone" aria-selected="false" tabindex="-1">In-page reveals</button>
+      </div>
+
+      <div class="pa-infos" aria-live="polite">
+        <div class="pa-info" data-for="pa-tab-press">
+          <p class="pa-desc font-['Halyard_Text:Light'] leading-[24px] text-[#222] text-[15px]">Every tap answers right away. Loading never looks stuck.</p>
+          <p class="pa-meta font-['Halyard_Text:Light'] leading-[19px] text-[#8a8a8a] text-[13px]">Spec: Small · Standard or Expressive</p>
+          <span class="pa-chip"><p class="font-['Halyard_Text:Light'] leading-[16px] text-[12px] text-white whitespace-nowrap">Feel instant</p></span>
+        </div>
+        <div class="pa-info" data-for="pa-tab-nav" hidden>
+          <p class="pa-desc font-['Halyard_Text:Light'] leading-[24px] text-[#222] text-[15px]">Motion shows where to look and where things went.</p>
+          <p class="pa-meta font-['Halyard_Text:Light'] leading-[19px] text-[#8a8a8a] text-[13px]">Spec: Large · Standard</p>
+          <span class="pa-chip"><p class="font-['Halyard_Text:Light'] leading-[16px] text-[12px] text-white whitespace-nowrap">Guide the way</p></span>
+        </div>
+        <div class="pa-info" data-for="pa-tab-loading" hidden>
+          <p class="pa-desc font-['Halyard_Text:Light'] leading-[24px] text-[#222] text-[15px]">A small surprise now and then, only where nothing is in the way.</p>
+          <p class="pa-meta font-['Halyard_Text:Light'] leading-[19px] text-[#8a8a8a] text-[13px]">Spec: Linear for loops · no bounce on errors</p>
+          <span class="pa-chip"><p class="font-['Halyard_Text:Light'] leading-[16px] text-[12px] text-white whitespace-nowrap">Add the magic</p></span>
+        </div>
+        <div class="pa-info" data-for="pa-tab-reveal" hidden>
+          <p class="pa-desc font-['Halyard_Text:Light'] leading-[24px] text-[#222] text-[15px]">One thing moves at a time. If it does not help someone book, it stays still.</p>
+          <p class="pa-meta font-['Halyard_Text:Light'] leading-[19px] text-[#8a8a8a] text-[13px]">Spec: Medium · Enter</p>
+          <span class="pa-chip"><p class="font-['Halyard_Text:Light'] leading-[16px] text-[12px] text-white whitespace-nowrap">Keep it simple</p></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="pa-media">
+
+      <div class="pa-stage" role="tabpanel" id="pa-stage-phone" aria-labelledby="pa-tab-press" data-state="press" data-variant="pay">
+        <div class="pa-scene">
+          <div class="pa-phone">
+            <div class="pa-phone__screen">
+              <video class="pa-phone__video" data-for="press" src="assets/figma/video/press-select-date.mp4" muted loop playsinline preload="metadata" aria-label="Select a date: press and selection"></video>
+              <video class="pa-phone__video" data-for="nav" src="assets/figma/video/navigation-next-v2.mp4" muted loop playsinline preload="metadata" aria-label="Select number of tickets: Next button"></video>
+              <video class="pa-phone__video" data-for="reveal" src="assets/in-page-reveal/discount-tag-smooth-square.mp4" muted loop playsinline preload="metadata" aria-label="Check availability with the discount tag"></video>
+              <video class="pa-phone__video" data-for="pay" src="assets/in-page-reveal/payments-animation.mp4" muted playsinline preload="metadata" aria-label="Payment in progress, then payment successful"></video>
+              <canvas class="pa-phone__sbar" width="297" height="44" aria-hidden="true"></canvas>
+              <div class="pa-pii" aria-hidden="true">
+                <span class="font-['Halyard_Text:Light']" style="top:44.37%;height:2.68%">Alex Morgan</span>
+                <span class="font-['Halyard_Text:Light']" style="top:51.94%;height:2.86%">alex.morgan@example.com</span>
+                <span class="font-['Halyard_Text:Light']" style="top:59.59%;height:2.86%">alex.morgan@example.com</span>
+              </div>
+            </div>
+            <div class="pa-phone__island"></div>
+          </div>
+          <div class="pa-scene__fade pa-scene__fade--top"></div>
+          <div class="pa-scene__fade pa-scene__fade--bottom"></div>
+        </div>
+        <script>
+          (function () {
+            var stage = document.getElementById('pa-stage-phone');
+            var scene = stage.querySelector('.pa-scene');
+            function fit() { if (stage.clientWidth) scene.style.setProperty('--pa-s', stage.clientWidth / 600); }
+            if (window.ResizeObserver) new ResizeObserver(fit).observe(stage); else window.addEventListener('resize', fit);
+            var vid = stage.querySelector('.pa-phone__video[data-for="nav"]'), pii = stage.querySelector('.pa-pii');
+            var sbar = stage.querySelector('.pa-phone__sbar'), sctx = sbar.getContext('2d');
+            function paintBar(v) {
+              if (!v.videoWidth || v.getAttribute('data-for') !== 'press') return;
+              try { sctx.drawImage(v, 0, Math.round(v.videoHeight * 0.0645), v.videoWidth, 3, 0, 0, sbar.width, sbar.height); } catch (e) {}
+            }
+            Array.prototype.forEach.call(stage.querySelectorAll('.pa-phone__video'), function (v) {
+              if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(function cb() { paintBar(v); v.requestVideoFrameCallback(cb); });
+              else v.addEventListener('timeupdate', function () { paintBar(v); });
+              v.addEventListener('loadeddata', function () { paintBar(v); });
+            });
+            var screenEl = stage.querySelector('.pa-phone__screen');
+            function makeTap(cls) {
+              var el = document.createElement('div');
+              el.className = 'pa-tap ' + cls; el.setAttribute('aria-hidden', 'true');
+              el.innerHTML = '<i class="pa-tap__dot"></i>';
+              screenEl.appendChild(el);
+              return el;
+            }
+            var dot = makeTap('pa-tap--nav').firstChild, pressTap = makeTap('pa-tap--press');
+            /* the easing card's touch circle: size and stroke in px on screen, opacity in %; its saved settings load below */
+            var touch = { size: 28, opacity: 15, color: '#000000', stroke: 1.5, strokeColor: '#ffffff' };
+            var sm = function (x) { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
+            /* one tap: the finger fades in by arrive, presses (shrinks 15%) at down and lets go at up, then fades */
+            function drawTap(d0, t, arrive, down, up) {
+              var a = sm((t - arrive) / 0.12) * (1 - sm((t - up) / 0.15));
+              if (a <= 0) { d0.style.opacity = 0; return; }
+              var k = screenEl.getBoundingClientRect().width / 297 || 1, d = touch.size / k;
+              d0.style.width = d0.style.height = d + 'px';
+              d0.style.background = touch.color; d0.style.borderColor = touch.strokeColor; d0.style.borderWidth = touch.stroke / k + 'px';
+              d0.style.transform = 'translate(-50%, -50%) scale(' + (1 - 0.15 * sm((t - down) / 0.08) + 0.15 * sm((t - up) / 0.15)).toFixed(3) + ')';
+              d0.style.opacity = (a * touch.opacity / 100).toFixed(3);
+            }
+            function mark(t) {
+              pii.classList.toggle('is-on', t >= 1.99);
+              /* the finger arrives at 0.55s, presses at 0.70s and lets go at 1.03s of the clip, as the sheet starts to close */
+              drawTap(dot, t, 0.55, 0.70, 1.03);
+            }
+            /* Press and selection: four quick taps, Dec 10, 11, 12, 13 (chip centres, measured at 0.297 px per clip px). The selection
+               jumps on the frame each tap lets go: 0.917, 1.683, 2.550 and 3.533 s of the clip. */
+            var PRESS_TAPS = [[35.6, 149.4, 0.91], [92.1, 149.4, 1.675], [147.9, 149.4, 2.54], [204.6, 149.4, 3.525]];
+            function markPress(t) {
+              for (var i = 0; i < PRESS_TAPS.length; i++) {
+                var p = PRESS_TAPS[i];
+                if (t > p[2] - 0.3 && t < p[2] + 0.2) {
+                  pressTap.style.left = p[0] + 'px'; pressTap.style.top = p[1] + 'px';
+                  return drawTap(pressTap.firstChild, t, p[2] - 0.27, p[2] - 0.12, p[2]);
+                }
+              }
+              pressTap.firstChild.style.opacity = 0;
+            }
+            addEventListener('DOMContentLoaded', function () {   /* the shared store (js/store-vercel.js) loads after this script */
+              if (!window.claude || !window.claude.use) return;
+              window.claude.use('db').then(function (db) {
+                if (db) db.collection('settings').onSnapshot(function (snap) {
+                  snap.docs.forEach(function (d) { var v = d.id === 'easing-touch' && d.data() && d.data().v; if (v) Object.keys(touch).forEach(function (k) { if (v[k] !== undefined) touch[k] = v[k]; }); });
+                });
+              }).catch(function () {});
+            });
+            /* Press loops over just the selection (before the date sheet). */
+            var pressVid = stage.querySelector('.pa-phone__video[data-for="press"]');
+            function chkPress(t) { markPress(t); if (t >= 4.33) pressVid.currentTime = 0; }
+            if (pressVid.requestVideoFrameCallback) pressVid.requestVideoFrameCallback(function cb(now, meta) { chkPress(meta.mediaTime); pressVid.requestVideoFrameCallback(cb); });
+            else pressVid.addEventListener('timeupdate', function () { chkPress(pressVid.currentTime); });
+            /* Navigation runs as a cycle: rest on the ticket page, tap Next, the page slides, the checkout form stays for a while, then it snaps back and rests again. */
+            var NAV_END = 2.6, START_HOLD = 300, END_HOLD = 1800, navT = null, navOn = false;
+            vid.playbackRate = 1;
+            function navStop() { navOn = false; clearTimeout(navT); vid.pause(); }
+            function navCycle(delay) {
+              clearTimeout(navT); navOn = true;
+              vid.pause(); vid.currentTime = 0; mark(0);
+              navT = setTimeout(function () { if (navOn) { var p = vid.play(); if (p && p.catch) p.catch(function () {}); } }, (delay || 0) + START_HOLD);
+            }
+            function chkNav(t) {
+              if (navOn && !vid.paused && t >= NAV_END) {
+                vid.pause();
+                navT = setTimeout(function () { if (navOn) navCycle(0); }, END_HOLD);
+              }
+            }
+            stage._nav = { cycle: navCycle, stop: navStop };
+            if (vid.requestVideoFrameCallback) {
+              vid.requestVideoFrameCallback(function cb(now, meta) { mark(meta.mediaTime); chkNav(meta.mediaTime); vid.requestVideoFrameCallback(cb); });
+            } else {
+              vid.addEventListener('timeupdate', function () { mark(vid.currentTime); chkNav(vid.currentTime); });
+            }
+            fit();
+          })();
+        </script>
+      </div>
+
+      <div class="pa-stage pa-stage--white" role="tabpanel" id="pa-stage-loading" aria-labelledby="pa-tab-loading" hidden>
+        <div class="pa-center">
+          <div class="pa-loader-frame"><div class="fp-loader" aria-label="Page loader: the blimp in a portal" role="img"><svg class="fp-loader__portal" viewBox="0 0 101 118" fill="none" overflow="visible"><defs><filter id="fp-ldr-blur" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="10"/></filter><linearGradient id="fp-ldr-stroke" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#8000FF"/><stop offset="45%" stop-color="rgba(128,0,255,0)"/><stop offset="55%" stop-color="rgba(128,0,255,0)"/><stop offset="100%" stop-color="#8000FF"/></linearGradient></defs><path d="M 101.676 61.3289 L 101.676 92.4052 C 101.676 96.1209 98.6635 99.1331 94.9478 99.1331 C 92.641 99.1331 90.5254 100.338 89.0395 102.102 C 83.1756 109.065 70.1552 119 50.9329 119 C 34.3273 119 20.7765 107.961 14.3772 100.565 C 12.9936 98.9664 11.0305 97.9391 8.91587 97.9391 C 5.27514 97.9391 2.32374 94.9877 2.32374 91.3469 L 2.32373 61.2651 L 2.32373 30.2525 C 2.32373 26.2811 5.27514 23.0616 8.91587 23.0616 C 11.0305 23.0616 12.9936 22.0342 14.3772 20.4351 C 20.7765 13.0391 34.3273 2 50.9329 2 C 70.8883 2 83.727 14.6036 89.1157 20.6255 C 90.4903 22.1617 92.3959 23.0615 94.4574 23.0616 C 98.4288 23.0616 101.676 26.2811 101.676 30.2525 L 101.676 61.3289 Z" stroke="#EAD6FF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><g filter="url(#fp-ldr-blur)" transform="translate(52,60)"><g class="fp-loader__blob"><circle cx="-15" cy="0" r="20" fill="#E6CCFF"/><circle cx="15" cy="0" r="20" fill="#FFA5D3" fill-opacity="0.45"/></g></g><path class="fp-loader__dash" d="M 101.676 61.3289 L 101.676 92.4052 C 101.676 96.1209 98.6635 99.1331 94.9478 99.1331 C 92.641 99.1331 90.5254 100.338 89.0395 102.102 C 83.1756 109.065 70.1552 119 50.9329 119 C 34.3273 119 20.7765 107.961 14.3772 100.565 C 12.9936 98.9664 11.0305 97.9391 8.91587 97.9391 C 5.27514 97.9391 2.32374 94.9877 2.32374 91.3469 L 2.32373 61.2651 L 2.32373 30.2525 C 2.32373 26.2811 5.27514 23.0616 8.91587 23.0616 C 11.0305 23.0616 12.9936 22.0342 14.3772 20.4351 C 20.7765 13.0391 34.3273 2 50.9329 2 C 70.8883 2 83.727 14.6036 89.1157 20.6255 C 90.4903 22.1617 92.3959 23.0615 94.4574 23.0616 C 98.4288 23.0616 101.676 26.2811 101.676 30.2525 L 101.676 61.3289 Z" stroke="url(#fp-ldr-stroke)" stroke-width="4" stroke-dasharray="40 443" stroke-dashoffset="270" stroke-linecap="round" stroke-linejoin="round" pathLength="483"/></svg><svg class="fp-loader__blimp" viewBox="0 0 58 35"><path d="M57.1701 12.2349C55.6882 2.87537 43.6088 -1.38854 32.3228 0.399244C26.4719 1.3266 18.7902 5.22721 12.8675 9.55804C12.6763 9.29035 12.3608 8.9653 11.8685 8.76453C10.9411 8.3869 1.3282 7.71289 0.606399 9.27601C-0.110626 10.8296 2.98214 16.8573 4.32537 18.2771C3.89515 19.1662 3.71351 19.9836 3.82345 20.6863C3.93817 21.4033 4.36361 22.1251 5.03761 22.8373C4.20108 24.6251 3.13033 31.2791 4.29191 32.5315C5.46305 33.7935 14.3972 30.1844 15.162 29.5391C15.6305 29.1424 15.8264 28.6596 15.9077 28.3393C18.8236 29.2284 22.0072 29.9311 25.1382 30.3565L27.5904 32.7753C28.4031 33.5784 29.4929 34.0468 30.6354 34.0659C31.8496 34.0898 33.6182 34.0277 35.798 33.6835C38.2741 33.2916 40.5256 32.6558 42.0074 32.1778C43.1355 31.8145 44.0724 31.021 44.6222 29.9693L45.908 27.4884C52.9875 24.1997 58.2026 18.7646 57.1701 12.2349ZM34.0006 4.32854C43.4367 2.83235 51.2188 6.32665 53.6901 10.6049C50.3249 9.4959 45.0619 8.22915 34.9136 9.83529C25.0856 11.3936 16.2519 14.5485 10.7165 16.9912C14.77 12.8659 24.0961 5.89643 34.0006 4.32854ZM36.3859 26.2408C26.2807 27.8422 13.4172 24.0133 8.76136 21.5132C14.7222 21.9769 26.5436 22.2255 36.6202 20.6289C45.1671 19.2761 51.2762 16.7665 54.3355 14.7111C53.1595 19.4386 45.9032 24.7351 36.3859 26.2408Z" fill="#8000FF"/></svg></div></div>
+        </div>
+      </div>
+
+      <div class="pa-stage" role="tabpanel" id="pa-stage-reveal" aria-labelledby="pa-tab-reveal" hidden>
+        <div class="pa-center">
+          <div class="pa-square"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+  (function () {
+    var root = document.getElementById('how-the-product-answers-you');
+    if (!root) return;
+    var tabs = Array.prototype.slice.call(root.querySelectorAll('[role="tab"]'));
+    var stages = tabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
+    var infos = tabs.map(function (t) { return root.querySelector('.pa-info[data-for="' + t.id + '"]'); });
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // All four patterns share one phone (a single stage); the phone slides between them
+    var current = null, inView = false, userClick = false, vtimer = null, variant = 'pay', prevKey = null;
+    var still = { press: 0, nav: 1, load: 0.5, 'reveal-tag': 2, 'reveal-pay': 3 };
+    function keyOf(state) { return state === 'reveal' ? 'reveal-' + variant : state; }
+    function clipOf(state) { return state === 'reveal' && variant === 'pay' ? 'pay' : state; }
+    var phone = document.getElementById('pa-stage-phone');
+    var allVids = Array.prototype.slice.call(phone.querySelectorAll('.pa-phone__video'));
+    function stopAll() { clearTimeout(vtimer); if (phone._nav) phone._nav.stop(); allVids.forEach(function (v) { v.pause(); }); }
+    // the video for a pattern starts on the click
+    function startVideo(state, delay) {
+      stopAll();
+      if (reduce || !inView) return;
+      if (state === 'nav') { phone._nav.cycle(delay); return; }
+      var clip = clipOf(state);
+      var v = phone.querySelector('.pa-phone__video[data-for="' + clip + '"]');
+      if (!v) return;
+      v.currentTime = 0;
+      vtimer = setTimeout(function () { if (inView && phone.getAttribute('data-state') === state && clipOf(state) === clip) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } }, delay);
+    }
+    // scroll to play: start when the phone reaches the middle of the screen, stop when it leaves
+    if (window.IntersectionObserver) new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting && !inView) { inView = true; startVideo(current, 0); }
+        else if (!e.isIntersecting && inView) { inView = false; stopAll(); }
+      });
+    }, { rootMargin: '-20% 0px -20% 0px' }).observe(phone);
+    function select(i, focus) {
+      var stage = stages[i];
+      var state = ['press', 'nav', 'load', 'reveal'][i];
+      var prevState = stage.getAttribute('data-state');
+      if (prevKey) stage.classList.toggle('is-still', still[prevKey] === still[keyOf(state)]);
+      prevKey = keyOf(state);
+      var wasHidden = stage.hidden;
+      tabs.forEach(function (t, j) {
+        var on = i === j;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        if (infos[j]) infos[j].hidden = !on;
+      });
+      stages.forEach(function (s) {
+        s.hidden = s !== stage;
+        if (s === stage) s.setAttribute('aria-labelledby', tabs[i].id);
+      });
+      if (stage.hasAttribute('data-state') && stage.getAttribute('data-state') !== state) {
+        if (wasHidden) {
+          stage.classList.add('is-snap');
+          stage.setAttribute('data-state', state);
+          void stage.offsetWidth;
+          requestAnimationFrame(function () { stage.classList.remove('is-snap'); });
+        } else {
+          stage.setAttribute('data-state', state);
+        }
+      }
+      if (state !== current) {
+        current = state;
+        var byUser = userClick || focus;
+        if (byUser) inView = true;
+        startVideo(state, 0);   // the clip plays the moment you switch tabs
+      }
+      if (focus) tabs[i].focus({ preventScroll: true });
+    }
+    // In-page reveals shows the payment screen (the whole phone); the discount tag example was dropped
+    var payVid = phone.querySelector('.pa-phone__video[data-for="pay"]');
+    payVid.addEventListener('ended', function () { // hold on the success screen, then play it again
+      clearTimeout(vtimer);
+      vtimer = setTimeout(function () { if (inView && phone.getAttribute('data-state') === 'reveal' && variant === 'pay') { payVid.currentTime = 0; var p = payVid.play(); if (p && p.catch) p.catch(function () {}); } }, 1500);
+    });
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { userClick = true; select(i, false); userClick = false; });
+      t.addEventListener('keydown', function (e) {
+        var n = null;
+        if (e.key === 'ArrowDown' || e.key === 'ArrowRight') n = (i + 1) % tabs.length;
+        else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') n = (i - 1 + tabs.length) % tabs.length;
+        else if (e.key === 'Home') n = 0;
+        else if (e.key === 'End') n = tabs.length - 1;
+        if (n !== null) { e.preventDefault(); select(n, true); }
+      });
+    });
+    // Loading joins the same phone: move the loader onto the screen
+    var screen = document.querySelector('#pa-stage-phone .pa-phone__screen');
+    var lf = document.querySelector('#pa-stage-loading .pa-loader-frame');
+    if (screen && lf) {
+      var layer = document.createElement('div');
+      layer.className = 'pa-phone__load';
+      layer.setAttribute('aria-hidden', 'true');
+      layer.appendChild(lf);
+      screen.insertBefore(layer, screen.querySelector('.pa-phone__sbar'));
+    }
+    select(0, false);
+  })();
+  </script>
+</section>
+</div>
+<script>
+/* brand-guidelines site: tell the Motion page how tall this frame needs to be (v2/motion-easing.js) */
+(function () {
+  if (window.parent === window) return;
+  var w = document.querySelector('.s04-wrap'), last = 0;
+  function tell() { var h = Math.ceil(w.getBoundingClientRect().bottom + window.scrollY); if (h && h !== last) { last = h; parent.postMessage({ type: 'headout-easing:height', height: h }, '*'); } }
+  if ('ResizeObserver' in window) new ResizeObserver(tell).observe(w);
+  addEventListener('load', tell); tell();
+})();
+</script>
+</body>
+</html>

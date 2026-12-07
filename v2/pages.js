@@ -536,7 +536,9 @@
   if (demo) {
     var live = demo.querySelector('.gd-live') || document.createElement('div'), canvas = demo.querySelector('.gd-canvas');
     var art = document.getElementById('gd-img'), overlay = document.getElementById('gd-overlay');
-    ['2', '4', '6', '8', '10', 'modular'].forEach(function (k) { var pre = new Image(); pre.src = '../assets/layout/grid-' + k + '.png?v=2'; });
+    // 2, 4, 6 and 8 are photo artworks at 2x (jpg); 10 and modular are png
+    function gridSrc(k) { return '../assets/layout/grid-' + k + (/^(2|4|6|8)$/.test(String(k)) ? '.jpg' : '.png') + '?v=3'; }
+    ['2', '4', '6', '8', '10', 'modular'].forEach(function (k) { var pre = new Image(); pre.src = gridSrc(k); });
     // Each artwork's grid, in the artwork's own 1258 × 722 space: x = column edges in left/right pairs, y = row edges
     // (top and bottom margin for column grids; top/bottom pairs per row for the modular grid).
     var GRIDS = {
@@ -565,7 +567,7 @@
       radios.forEach(function (r) { var on = r.dataset.cols === String(v); r.setAttribute('aria-checked', String(on)); r.tabIndex = on ? 0 : -1; });
       canvas.setAttribute('aria-label', v === 'modular' ? 'Modular grid shown on a Headout artwork' : names[v] + '-column grid shown on a Headout artwork');
       // Artwork per grid: a clean version, and the same artwork with its grid drawn on (shown by the switch)
-      if (art) art.src = '../assets/layout/grid-' + v + '.png?v=2';
+      if (art) art.src = gridSrc(v);
       if (overlay) drawGrid(v);
     }
     radios.forEach(function (r, i) {

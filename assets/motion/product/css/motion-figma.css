@@ -1,0 +1,266 @@
+/* motion-figma.html: the live parts on top of Figma's own layout (css/figma-tw.css).
+   Font family names are Figma's ("Halyard Text:Light"), so the exported classes resolve as-is. */
+@font-face { font-family: 'Halyard Text:Light'; font-display: swap; src: url('../assets/fonts/HalyardText-Light.woff2') format('woff2'); }
+@font-face { font-family: 'Halyard Text:Book'; font-display: swap; src: url('../assets/fonts/HalyardText-Book.woff2') format('woff2'); }
+@font-face { font-family: 'Halyard Text:Medium'; font-display: swap; src: url('../assets/fonts/HalyardText-Medium.woff2') format('woff2'); }
+@font-face { font-family: 'Halyard Text:SemiBold'; font-display: swap; src: url('../assets/fonts/HalyardText-SemiBold.woff2') format('woff2'); }
+@font-face { font-family: 'Halyard Display:Medium'; font-display: swap; src: url('../assets/fonts/HalyardDisplay-Medium.woff2') format('woff2'); }
+@font-face { font-family: 'DM Mono:Regular'; font-display: swap; src: url('../assets/fonts/DMMono-Regular.woff2') format('woff2'); }
+
+/* ── Frame: 1440 wide, sidebar 230, content at x 346 / y 34, sections 100 apart ── */
+body { background: #fafafa; overflow-x: hidden; }
+.fp { width: 1440px; margin: 0 auto; display: flex; align-items: flex-start; zoom: var(--fp-zoom, 1); }
+.fp-side { position: sticky; top: 0; flex: none; width: 230px; height: 100vh; overflow-y: auto; }
+.fp-main { flex: none; width: 1038px; margin-left: 116px; padding: 34px 0 120px; display: flex; flex-direction: column; gap: 100px; }
+.fp-s02 { display: flex; flex-direction: column; gap: 40px; width: 100%; }
+
+/* ── Clip fills (Figma video/image fills) ── */
+.fp-fill { position: absolute; display: block; pointer-events: none; max-width: none; } /* the base reset caps video at 100%; crops run wider */
+.fp-fill--cover { inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.fp-fill--crop { object-fit: fill; }
+.fp-fill--still { inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* Figma's render includes the node's 1px border: lay it over the CSS border, same corners. */
+.fp-fill--bordered { inset: -1px; width: calc(100% + 2px); height: calc(100% + 2px); border-radius: inherit; z-index: 1; }
+/* An image fill is clipped to its own layer in Figma. */
+[data-node-id="14325:3689"], [data-node-id="14186:706"], [data-node-id="14299:5373"], [data-node-id="14299:5382"],
+[data-node-id="14315:3491"], [data-node-id="14299:5409"], [data-node-id="14299:5414"], [data-node-id="14299:5418"],
+[data-node-id="14299:5432"], [data-node-id="14127:19325"] { overflow: hidden; }
+
+/* ── 02 · Brand / Product switch: tap the thumbnail to swap it into the main clip ── */
+.sw-thumb { cursor: pointer; }
+.sw-thumb:focus-visible { outline: 2px solid #8000ff; outline-offset: 2px; }
+.sw-layer { position: absolute; inset: -1px; z-index: 2; border-radius: inherit; overflow: hidden; background: #f4f4f4; opacity: 0; pointer-events: none;
+	transition: opacity 150ms cubic-bezier(0.7, 0, 1, 1); }
+.sw-layer > video, .sw-layer > img { width: 100%; height: 100%; display: block; object-fit: cover; }
+.sw-layer--contain > video { object-fit: contain; }
+.is-swapped .sw-layer { opacity: 1; transition: opacity 250ms cubic-bezier(0, 0, 0.3, 1); }
+
+/* .fp-bside: the small pill toggle under a section heading */
+.fp-bside { display: flex; flex: none; align-items: center; gap: 12px; margin-top: 8px; }
+.fp-bside__label { font: 13px/19px 'Halyard Text:Light'; color: #666; }
+.fp-bside__seg { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid #e2e2e2; border-radius: 10px; background: #fff; }
+.fp-bside__seg button { appearance: none; cursor: pointer; height: 26px; padding: 0 12px; border: 0; border-radius: 7px; background: transparent; color: #666; font: 13px/16px 'Halyard Text:Medium'; white-space: nowrap; transition: background-color 150ms ease, color 150ms ease; }
+.fp-bside__seg button:hover { color: #222; }
+.fp-bside__seg button[aria-pressed="true"] { background: #222; color: #fff; }
+.fp-bside__seg button:focus-visible { outline: 2px solid #8000ff; outline-offset: 2px; }
+
+/* 02 · brand examples: a full-bleed clip has no outline and fills its frame; only the zoomed-out phone (Add a spark) sits on white inside a stroked frame */
+.fp-s02 .sw-layer:not(:has(> .sw-phone)):not(.sw-thumb > .sw-layer)::after { content: none; }
+[data-node-id="14127:19219"].is-swapped, [data-node-id="14106:18635"].is-swapped, [data-node-id="14127:19221"].is-swapped { border-color: transparent; }
+[data-node-id="13944:1874"]:not(.is-swapped), [data-node-id="14299:5430"]:not(.is-swapped), [data-node-id="13902:25300"]:not(.is-swapped) { border-color: transparent !important; background-clip: padding-box; }
+.sw-layer:has(> .sw-phone), .sw-phone { background: #fff; }
+.sw-phone__fade { background: linear-gradient(to top, rgba(255, 255, 255, 0), #fff); }
+[data-node-id="13902:25304"]:not(.is-swapped) { background-color: #fff !important; }
+[data-node-id="14299:5420"] { background: linear-gradient(to bottom, #fff, rgba(255, 255, 255, 0)) !important; }
+
+/* ── 03 · the live easing card, same box as Figma's 1038 × 580 card ── */
+.fp-easing { display: block; flex: none; width: 1038px; height: 580px; border: 0; background: transparent; }
+
+/* ── 06 · Don'ts: drag to compare ── */
+@property --pos { syntax: '<percentage>'; inherits: true; initial-value: 50%; }
+.cmp { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.cmp.is-jump { transition: --pos 220ms cubic-bezier(0, 0, 0.3, 1); }
+.cmp-side { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 24px; background: #f4f4f4; }
+.cmp-side--do { background: #fff; clip-path: inset(0 0 0 var(--pos)); }
+.cmp-side--dont::after { content: ""; position: absolute; inset: 0; z-index: 1; background: rgba(80, 80, 80, 0.28); pointer-events: none; } /* grey wash over the whole wrong version, clip included */
+.cmp-side > video, .cmp-side > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cmp-ph { font: 13px/19px 'Halyard Text:Light'; color: #8a8a8a; text-align: center; }
+/* Placeholders sit in their own half so each reads whole at the 50% start. */
+.cmp-side--dont:has(> .cmp-ph) { padding-right: 50%; }
+.cmp-side--do:has(> .cmp-ph) { padding-left: 50%; }
+.cmp-tag { position: absolute; top: 10px; padding: 3px 8px; border-radius: 4px; font: 11px/14px 'DM Mono:Regular'; color: #fff; pointer-events: none; }
+.cmp-tag--dont { left: 10px; background: #bd0303; }
+.cmp-tag--do { right: 10px; background: #1b7f3b; }
+.cmp-handle { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.12); outline: none; }
+.cmp-handle i { position: absolute; top: 50%; left: 50%; width: 28px; height: 28px; margin: -14px 0 0 -14px; border-radius: 50%; background: #fff;
+	box-shadow: 0 0 0 1px #e2e2e2, 0 2px 6px rgba(0, 0, 0, 0.12); transition: transform 150ms cubic-bezier(0, 0, 0.3, 1); }
+.cmp-handle i::before, .cmp-handle i::after { content: ''; position: absolute; top: 50%; width: 0; height: 0; margin-top: -4px; border: 4px solid transparent; }
+.cmp-handle i::before { left: 4px; border-right: 4px solid #222; border-left-width: 0; }
+.cmp-handle i::after { right: 4px; border-left: 4px solid #222; border-right-width: 0; }
+.cmp.is-drag .cmp-handle i { transform: scale(0.92); }
+.cmp-handle:focus-visible i { box-shadow: 0 0 0 2px #8000ff, 0 2px 6px rgba(0, 0, 0, 0.12); }
+
+/* 06 · Do / Don't pairs (as on animations.dev): one wide card per rule, the wrong way on the left and the Headout way on the right,
+   side by side, nothing on a loop: you press each one. A cross / check sits under each. Demos: js/motion-figma-donts.js */
+[data-name="06 · Five things we never do"] [data-name="Don't tiles"] { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 28px; } /* two cards to a row */
+[data-name="06 · Five things we never do"] [data-name="Don't row"] { display: contents; }
+[data-name="06 · Five things we never do"] [data-name="Don't"].opacity-0 { display: none; } /* Figma's empty sixth slot */
+[data-name="Clip slot"]:has(> .cmp--pair) { height: 260px; background: #fff; }
+.cmp--pair { cursor: auto; touch-action: auto; }
+.cmp--pair > .cmp-side { inset: 0 50% 0 0; padding: 16px 16px 60px; background: transparent; }
+.cmp--pair > .cmp-side--do { inset: 0 0 0 50%; clip-path: none; }
+.cmp--pair > .cmp-side--dont::after { content: none; }
+/* size and colours: --mark-size / --mark-do / --mark-dont, set from the Marks controls (Edit assets mode) */
+.cmp-mark { position: absolute; left: 50%; bottom: 28px; z-index: 2; width: var(--mark-size, 18px); height: var(--mark-size, 18px); margin-left: calc(var(--mark-size, 18px) / -2); pointer-events: none; }
+.cmp-mark svg { display: block; width: 100%; height: 100%; overflow: visible; } /* the circle touches its box: let its edge show at any zoom */
+.cmp-mark--dont { color: var(--mark-dont, #b4b4b4); }
+.cmp-mark--do { color: var(--mark-do, #1b7f3b); }
+.dd-marks { display: none; align-items: center; gap: 18px; padding: 10px 14px; border: 1px solid #e2e2e2; border-radius: 12px; background: #fff; font: 13px/20px 'Halyard Text:Book'; color: #444; }
+.swap-on .dd-marks { display: flex; }
+.dd-marks label { display: flex; align-items: center; gap: 8px; }
+.dd-marks input[type="range"] { width: 120px; accent-color: #222; }
+.dd-marks input[type="color"] { width: 28px; height: 22px; padding: 0; border: 1px solid #e2e2e2; border-radius: 6px; background: none; cursor: pointer; }
+.dd-marks output { min-width: 34px; color: #888; font-variant-numeric: tabular-nums; }
+.dd-view { position: absolute; inset: 0 0 46px; display: grid; place-items: center; }
+.dd-gchev:focus-visible, .dd-btn:focus-visible { outline: 2px solid #8000ff; outline-offset: 2px; }
+/* press: the app's Check availability button (49 pt tall, label 15.5), narrowed so the label isn't lost in purple */
+.dd-btn { position: relative; display: flex; align-items: center; justify-content: center; width: 200px; height: 49px; padding: 0; border: 0; border-radius: 9.5px; background: #7500ff; color: #fff;
+	font: 15.5px/1 'Halyard Text:Medium'; white-space: pre; cursor: pointer; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none;
+	transition: transform 200ms cubic-bezier(0, 0, 0.3, 1); }
+.dd-btn.is-down { transform: scale(0.95); transition-duration: 100ms; }
+.dd-btn span[aria-hidden] { display: inline-block; }
+.dd-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* enter: the gallery's photo card from the recording, at 216 × 135 (its 1.6 shape) */
+.dd-gal { position: relative; width: 216px; height: 135px; }
+.dd-gwin { position: absolute; inset: 0; border-radius: 8px; overflow: hidden; }
+.dd-gstrip { display: flex; will-change: transform; }
+.dd-gstrip img { flex: none; display: block; width: 216px; height: 135px; max-width: none; object-fit: cover; }
+.dd-gcount { position: absolute; top: 8px; right: 8px; padding: 0 7px; border-radius: 10px; background: rgba(0, 0, 0, 0.74); color: #fff; font: 11px/20px 'Halyard Text:Book'; }
+.dd-gchev { position: absolute; top: 50%; display: grid; place-items: center; width: 26px; height: 26px; margin-top: -13px; padding: 0; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18); cursor: pointer; }
+.dd-gchev[hidden] { display: none; }
+.dd-gprev { left: 8px; }
+.dd-gnext { right: 8px; }
+
+@media (prefers-reduced-motion: reduce) {
+	.cmp.is-jump, .sw-layer, .is-swapped .sw-layer { transition: none; }
+}
+
+.cmp-tag, .cmp-badge-off { display: none !important; }
+
+/* ── 02 · Four principles: one stage (Figma 14370:2781, drawn at 1191.72 wide and scaled to the 1038 column) ──
+   Text and tabs on the left, one clip on the right that stays in the middle of the screen while the principles scroll past.
+   The old rows (the slots Edit assets works on) sit hidden in .st-src; see js/motion-figma.js. */
+.st-src { position: absolute; left: 0; top: 0; width: 1038px; height: 0; overflow: hidden; visibility: hidden; pointer-events: none; }
+.st { width: 1191.72px; zoom: calc(1038 / 1191.72); display: grid; grid-template-columns: 352px 798.72px; column-gap: 41px; align-items: stretch; }
+.st-steps { display: flex; flex-direction: column; gap: 64px; }
+.st-step { box-sizing: border-box; min-height: 582px; width: 352px; padding-right: 9.7px; display: flex; flex-direction: column; justify-content: center; gap: 40px; opacity: 0.4; transition: opacity 200ms cubic-bezier(0, 0, 0.3, 1); }
+.st-step.is-active { opacity: 1; }
+.st-step:not(.is-active) { cursor: pointer; }
+.st-eyebrow { margin: 0; font: 15.6px/22.8px 'Halyard Text:Book'; color: #666; }
+.st-copy { display: flex; flex-direction: column; }
+.st-title { margin: 0; padding-top: 6px; font: 25.2px/33.6px 'Halyard Display:Medium'; color: #222; }
+.st-body { margin: 0; padding-top: 13px; font: 18px/28.8px 'Halyard Text:Book'; color: #222; text-wrap: pretty; }
+.st-tabs { display: flex; flex-direction: column; }
+.st-tab { appearance: none; position: relative; display: block; width: 100%; padding: 10px 0; border: 0; border-bottom: 1px solid rgba(0, 0, 0, 0.12); background: none; text-align: left; cursor: pointer; font: inherit; }
+.st-tab__l { display: block; font: 15.6px/22.8px 'Halyard Text:Medium'; color: #666; transition: color 150ms; }
+.st-tab[aria-pressed="true"] .st-tab__l, .st-tab:hover .st-tab__l { color: #222; }
+.st-tab__f { position: absolute; left: 0; bottom: -1px; width: 100%; height: 2px; background: #222; transform: scaleX(0); transform-origin: 0 50%; }
+.st-tab:focus-visible { outline: 2px solid #8000ff; outline-offset: 2px; }
+.st-stage { position: sticky; top: 0; align-self: start; display: flex; flex-direction: column; gap: 12px; width: 798.72px; }
+.st-frame { position: relative; width: 798.72px; height: 546.78px; border-radius: 19px; overflow: hidden; isolation: isolate; background: #f6f6f4; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06); }
+.st-layer { position: absolute; inset: 0; opacity: 0; pointer-events: none; transition: opacity 250ms cubic-bezier(0, 0, 0.3, 1); }
+.st-layer.is-on { opacity: 1; pointer-events: auto; }
+.st-layer--phone { background: #fff; box-shadow: inset 0 0 0 1px #e2e2e2; }   /* a phone shown zoomed out sits on white with a stroke; a full-bleed clip has none */
+/* Feel instant · Product: the laptop sits 46/1200 further right so its left margin matches its top margin and the checkout's side panel
+   stays off the right edge; the strip it opens is filled with the clip's own left-edge colours (sampled top to bottom) */
+.st-frame video[src$="product-instant.mp4"] { transform: translateX(3.83%); }
+.st-frame :has(> video[src$="product-instant.mp4"]) { background: linear-gradient(#bfb5a8, #bdb2a5 10%, #bab0a3 20%, #c6b9ac 30%, #c8bcad 40%, #c5b8a9 50%, #b7ab9c 60%, #a59486 70%, #a6917f 80%, #9b8b78 90%, #98897b); }
+.st-phone { position: absolute; left: 0; top: 0; width: 577px; height: 395px; transform-origin: 0 0; }
+.st-cap { margin: 0; font: 15.6px/22.8px 'Halyard Text:Book'; color: #222; }
+.st-cap.is-in { animation: st-cap-in 250ms cubic-bezier(0, 0, 0.3, 1); }
+@keyframes st-cap-in { from { opacity: 0; } }
+.swap-on .st-frame { outline: 2px dashed #8000ff; outline-offset: -2px; }
+@media (prefers-reduced-motion: reduce) { .st-step, .st-layer, .st-tab__l { transition: none; } .st-cap.is-in { animation: none; } }
+
+/* ── Edit assets (preview tool; not part of the Figma design) ── */
+.swap-media { position: absolute; inset: 0; z-index: 3; border-radius: inherit; overflow: hidden; background: #f4f4f4; }
+.swap-media > video, .swap-media > img { width: 100%; height: 100%; display: block; object-fit: cover; }
+.sw-layer > .swap-media, .cmp-side > .swap-media { z-index: 0; }
+.cmp-side { isolation: isolate; } /* a swapped clip stays under the handle and the DON'T / DO tags */
+.swap-on [data-swap] { outline: 2px dashed #8000ff; outline-offset: -2px; }
+.swap-ctl { position: absolute; z-index: 6; top: 8px; right: 8px; display: none; gap: 4px; }
+.swap-on .swap-ctl { display: flex; }
+.swap-ctl button, .swap-bar button { height: 28px; padding: 0 12px; border: 0; border-radius: 100px; font: 12px/1 'Halyard Text:Book', system-ui, sans-serif; cursor: pointer;
+	background: #8000ff; color: #fff; box-shadow: 0 2px 8px rgba(34, 0, 68, 0.2); }
+.swap-ctl button.alt, .swap-bar button.alt { background: #fff; color: #222; }
+.swap-ctl button:focus-visible, .swap-bar button:focus-visible { outline: 2px solid #222; outline-offset: 2px; }
+.swap-ctl .busy { background: #222; cursor: progress; }
+.swap-bar { position: fixed; z-index: 20; right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+	display: flex; align-items: center; gap: 10px; max-width: calc(100vw - 32px); padding: 8px 8px 8px 16px; border-radius: 100px; background: #222; color: #fff;
+	font: 13px/1.3 'Halyard Text:Book', system-ui, sans-serif; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18); }
+.swap-bar[hidden] { display: none; }
+.swap-msg { min-width: 0; }
+.swap-msg:empty { display: none; }   /* no message: the button sits evenly in the bar */
+.swap-bar:has(.swap-msg:empty) { padding-left: 8px; }
+
+/* trim editor */
+.trim { position: fixed; inset: 0; z-index: 30; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(17, 17, 17, 0.55); }
+.trim[hidden] { display: none; }
+.trim__card { box-sizing: border-box; width: min(880px, 100%); max-height: calc(100vh - 32px); overflow: auto; display: flex; flex-direction: column; gap: 14px; padding: 20px;
+	border-radius: 16px; background: #fff; color: #222; font: 13px/1.4 'Halyard Text:Book', system-ui, sans-serif; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.25); }
+.trim__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.trim__head b { font: 16px/1.2 'Halyard Text:Medium', system-ui, sans-serif; }
+.trim__sum, .trim__time { font: 12px/1 'DM Mono:Regular', ui-monospace, monospace; color: #666; }
+.trim__stage { display: flex; justify-content: center; border-radius: 10px; overflow: hidden; background: #f4f4f4; }
+.trim__stage video { display: block; max-width: 100%; height: min(46vh, 420px); object-fit: contain; }
+.trim__bar, .trim__foot { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.trim .sp { flex: 1; }
+.trim button { height: 32px; padding: 0 14px; border: 0; border-radius: 100px; font: 12px/1 'Halyard Text:Book', system-ui, sans-serif; cursor: pointer; background: #8000ff; color: #fff; }
+.trim button.alt { background: #f1f1f1; color: #222; }
+.trim button:disabled { opacity: 0.4; cursor: default; }
+.trim button:focus-visible { outline: 2px solid #222; outline-offset: 2px; }
+.trim__tl { position: relative; flex: none; height: 56px; border-radius: 8px; overflow: hidden; background: #222; cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; }
+.trim__tl canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.trim__segs { position: absolute; inset: 0; }
+.trim__gap { position: absolute; top: 0; bottom: 0; background: repeating-linear-gradient(135deg, rgba(17, 17, 17, 0.82) 0 6px, rgba(17, 17, 17, 0.7) 6px 12px); } /* cut: skipped */
+.trim__seg { position: absolute; top: 0; bottom: 0; box-sizing: border-box; border: 2px solid #fff; border-radius: 6px; }
+.trim__seg.on { border-color: #8000ff; box-shadow: inset 0 0 0 1px #8000ff; }
+.trim__seg .h { position: absolute; top: 0; bottom: 0; width: 10px; background: #fff; cursor: ew-resize; }
+.trim__seg .h[data-e="0"] { left: -2px; border-radius: 6px 0 0 6px; }
+.trim__seg .h[data-e="1"] { right: -2px; border-radius: 0 6px 6px 0; }
+.trim__seg.on .h { background: #8000ff; }
+.trim__seg .h::after { content: ''; position: absolute; top: 50%; left: 50%; width: 2px; height: 16px; margin: -8px 0 0 -1px; border-radius: 1px; background: rgba(0, 0, 0, 0.35); }
+.trim__seg.on .h::after { background: rgba(255, 255, 255, 0.8); }
+.trim__line { position: absolute; z-index: 3; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: #ffd400; pointer-events: none; }
+.trim__msg { margin: 0; color: #666; }
+/* crop editor: the same card; the picture on a checkerboard (where there is no picture), the frame keeps the slot's shape */
+.crop__stage { display: flex; align-items: center; justify-content: center; min-height: 160px; border-radius: 10px; overflow: hidden; background: #f4f4f4; }
+.crop__view { position: relative; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none;
+	background: repeating-conic-gradient(#e6e6e6 0 25%, #f7f7f7 0 50%) 0 0 / 16px 16px; }
+.crop__pic { position: absolute; display: block; max-width: none; pointer-events: none; }
+.crop__box { position: absolute; box-sizing: border-box; border: 1.5px solid #fff; box-shadow: 0 0 0 9999px rgba(17, 17, 17, 0.55); cursor: move; outline: none;
+	background: linear-gradient(rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.35)) 33.33% 0 / 1px 100% no-repeat, linear-gradient(rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.35)) 66.67% 0 / 1px 100% no-repeat,
+		linear-gradient(rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.35)) 0 33.33% / 100% 1px no-repeat, linear-gradient(rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.35)) 0 66.67% / 100% 1px no-repeat; }
+.crop__box:focus-visible { border-color: #8000ff; }
+.crop__box i { position: absolute; width: 16px; height: 16px; margin: -8px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.2), 0 1px 3px rgba(0, 0, 0, 0.25); }
+.crop__box i[data-c="nw"] { left: 0; top: 0; cursor: nwse-resize; }
+.crop__box i[data-c="ne"] { right: 0; top: 0; cursor: nesw-resize; }
+.crop__box i[data-c="sw"] { left: 0; bottom: 0; cursor: nesw-resize; }
+.crop__box i[data-c="se"] { right: 0; bottom: 0; cursor: nwse-resize; }
+.crop__scrub { flex: 1 1 140px; min-width: 100px; accent-color: #8000ff; }
+.crop__scrub[hidden] { display: none; }
+
+/* ── 04 · Loading: next-deimos svgPageLoader (blob turns in 3 s, stroke travels in 2 s), placed on Figma's frame ── */
+.fp-loader { position: absolute; inset: 0; pointer-events: none; }
+.fp-loader__portal { position: absolute; left: 168.8px; top: 32.3px; width: 128.5px; height: 150.8px; overflow: visible; }
+.fp-loader__blimp { position: absolute; left: 207.5px; top: 93.6px; width: 54px; height: 32.6px; }
+.fp-loader__blob { animation: fp-ldr-spin 3s linear infinite; }
+.fp-loader__dash { animation: fp-ldr-dash 2s ease-in-out infinite; }
+@keyframes fp-ldr-spin { to { transform: rotate(360deg); } }
+@keyframes fp-ldr-dash { from { stroke-dashoffset: 270; } to { stroke-dashoffset: -210; } }
+@media (prefers-reduced-motion: reduce) { .fp-loader__blob, .fp-loader__dash { animation: none; } }
+
+/* ── 02 · swap layers hold a scaled copy of the other slot, framed exactly as it is there ── */
+.sw-mirror { position: absolute; left: 0; transform-origin: 0 0; pointer-events: none; }
+.sw-mirror > * { position: relative !important; inset: auto !important; margin: 0 !important; }
+
+/* swap layers draw exactly one border, in the slot's own radius */
+.sw-layer::after { content: ''; position: absolute; inset: 0; border: 1px solid #e2e2e2; border-radius: inherit; pointer-events: none; z-index: 1; }
+/* Add a spark expanded: Keep it simple's phone (screen 297 × 599 at x 139, radius now 42.8), mirrored to sit near the bottom edge with
+   its fade at the top. Its body is the shared phone frame below. */
+.sw-phone { position: absolute; inset: 1px; overflow: hidden; border-radius: 16px; background: #f6f6f4; }
+/* Phone frame from the iconography page (style-mixed.mp4), measured: dark outline, silver band, dark line, grey band, black bezel.
+   For a 297 px screen (×0.6907 of the 430 pt original): 12.01 px each side, outer corners 54. Used by section 02's Keep it simple phone
+   (Figma body 14127:19222 around screen 14127:19227) and the Add a spark expanded phone. */
+[data-node-id="14127:19222"], .sw-phone__body { box-sizing: border-box !important; width: 321.02px !important; height: 623.02px !important; border: 0.6px solid #3b3b3b !important;
+  border-radius: 54px !important; background: #000 !important;
+  box-shadow: inset 0 0 0 1.6px #dfdfda, inset 0 0 0 2.2px #686864, inset 0 0 0 5px #adada8, 0 1.5px 4px rgba(0, 0, 0, 0.06), 0 13px 29px rgba(0, 0, 0, 0.1) !important; }
+[data-node-id="14127:19222"] { left: 126.99px !important; top: 21.99px !important; }
+.sw-phone__body { position: absolute; left: 126.99px; top: -250.01px; }
+[data-node-id="14127:19227"] { border-radius: 42.8px !important; }
+[data-node-id="14127:19222"] > .bg-black { display: none !important; }   /* Figma's black fill sat over the frame bands; the frame draws its own black */
+.sw-phone__screen { position: absolute; left: 139px; top: -238px; /* 12 px inside the frame's bottom edge */ width: 297px; height: 599px; border-radius: 42.8px; overflow: hidden; background: #fff; }
+/* the clip (824 × 1578) carries its own phone frame; its screen (x 40.5–787, y 33.5–1542) is scaled to fill this one, so only one bezel shows */
+.sw-phone__screen video { position: absolute; left: -16.11px; top: -13.33px; width: 327.84px; height: 627.82px; display: block; max-width: none; }
+.sw-phone__fade { position: absolute; left: -1px; top: 0; width: 577px; height: 100.967px; background: linear-gradient(to top, rgba(250, 250, 250, 0), #fafafa); }
+.fp-portal { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
