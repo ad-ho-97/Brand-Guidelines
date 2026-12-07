@@ -1,9 +1,18 @@
-/* Page transition — the soft gradient sweep from the Netlify site, split
-   across a real page load. The old page starts the sweep and navigates at
-   its midpoint; the new page picks the same sweep up from that point.
-   Load this synchronously in <head> so the band is up before first paint. */
+/* Page transition — the soft gradient sweep, working as a real loader across a page load.
+   1. Old page: the colour sweeps in from the left until it covers the whole screen, then the browser navigates.
+   2. New page: it is painted already covered, and stays covered until the page is ready (DOM built, fonts in).
+   3. Only then does the colour sweep on and off to the right, and the new page is what it uncovers.
+   So the page changes underneath the sweep, never after it. Load this synchronously in <head> so the cover is up before first paint.
+
+   That three-step version is now only the fallback. Where the browser supports cross-document View Transitions (Chrome, Edge,
+   Safari 18.2+), the sweep is one continuous move with no pause on full colour: the browser keeps the old page on screen until the
+   new one is ready to paint, then the old page is wiped away left to right, the new page is wiped in just behind it, and the gap
+   between the two wipes is the band of colour. */
 (function () {
-  var DUR = 1100, MID = 616;            // same timing as the Netlify site
+  var SLOW = 1; try { SLOW = +sessionStorage.getItem('pt-slow') || 1; } catch (e) {}   // debugging aid: sessionStorage['pt-slow'] = 6 plays the sweep six times slower
+  var VT = 880 * SLOW, VTW = 800 * SLOW;             // continuous sweep: total length, and how long each page's wipe takes (the gap between them is the colour band)
+  var HASVT = 'onpagereveal' in window && !!document.startViewTransition;
+  var IN = 520, OUT = 640, MAXWAIT = 2500, MINHOLD = 120;   // sweep in, sweep out, longest and shortest time held on full colour
   var KEY = 'hd-page-sweep';
   var COLORS = {
     overview:    ['#8000FF', '#B266FF'], // Purps → light Purps
@@ -18,16 +27,26 @@
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var css =
-    'html::after{content:"";position:fixed;left:0;top:-30%;height:160%;width:150vw;z-index:2147483000;' +
-    'transform:translateX(-190vw);opacity:0;pointer-events:none;' +
-    'background:linear-gradient(90deg,transparent 0%,var(--pt-l1,#8000FF) 40%,var(--pt-l2,#B266FF) 66%,transparent 100%);' +
-    'background:linear-gradient(90deg in oklab,transparent 0%,var(--pt-l1,#8000FF) 40%,var(--pt-l2,#B266FF) 66%,transparent 100%);' +
+    // a band three screens wide whose solid middle is 1.5 screens: parked at -100vw it covers the screen edge to edge
+    'html::after{content:"";position:fixed;left:0;top:-30%;height:160%;width:300vw;z-index:2147483000;' +
+    'transform:translateX(-320vw);opacity:0;pointer-events:none;' +
+    'background:linear-gradient(90deg,transparent 0%,var(--pt-l1,#8000FF) 25%,var(--pt-l2,#B266FF) 75%,transparent 100%);' +
+    'background:linear-gradient(90deg in oklab,transparent 0%,var(--pt-l1,#8000FF) 25%,var(--pt-l2,#B266FF) 75%,transparent 100%);' +
     'filter:blur(90px) saturate(1.1);visibility:hidden}' +
-    'html.pt-out::after,html.pt-in::after{visibility:visible;will-change:transform,opacity;' +
-    'animation:pt-sweep ' + DUR + 'ms cubic-bezier(.25,.1,.25,1) forwards}' +
-    'html.pt-in::after{animation-delay:-' + MID + 'ms}' +
-    '@keyframes pt-sweep{0%{transform:translateX(-190vw);opacity:0}22%{opacity:.88}50%{opacity:.98}' +
-    '78%{opacity:.88}100%{transform:translateX(150vw);opacity:0}}' +
+    'html.pt-out::after,html.pt-cover::after,html.pt-in::after{visibility:visible;will-change:transform,opacity}' +
+    'html.pt-out::after{animation:pt-sweep-in ' + IN + 'ms cubic-bezier(.3,.1,.3,1) forwards}' +          // arrives and stays
+    'html.pt-cover::after{transform:translateX(-100vw);opacity:1}' +                                       // new page: covered from its first paint
+    'html.pt-in::after{animation:pt-sweep-out ' + OUT + 'ms cubic-bezier(.6,0,.4,1) forwards}' +           // leaves, uncovering the new page
+    '@keyframes pt-sweep-in{0%{transform:translateX(-320vw);opacity:.9}100%{transform:translateX(-100vw);opacity:1}}' +
+    '@keyframes pt-sweep-out{0%{transform:translateX(-100vw);opacity:1}85%{opacity:1}100%{transform:translateX(120vw);opacity:.9}}' +
+    // continuous sweep (View Transition): colour sits behind both pages; old page is masked away, new page masked in a beat later
+    'html.pt-vt::view-transition{background:linear-gradient(90deg,var(--pt-l1,#8000FF),var(--pt-l2,#B266FF));background:linear-gradient(90deg in oklab,var(--pt-l1,#8000FF),var(--pt-l2,#B266FF))}' +
+    'html.pt-vt::view-transition-group(root){animation-duration:' + VT + 'ms}' +
+    'html.pt-vt::view-transition-old(root){mix-blend-mode:normal;animation:pt-vt-wipe ' + VTW + 'ms cubic-bezier(.6,0,.4,1) both;' +
+    '-webkit-mask:linear-gradient(90deg,transparent 0,transparent 47%,#000 53%) 100% 0/300% 100% no-repeat;mask:linear-gradient(90deg,transparent 0,transparent 47%,#000 53%) 100% 0/300% 100% no-repeat}' +
+    'html.pt-vt::view-transition-new(root){mix-blend-mode:normal;animation:pt-vt-wipe ' + VTW + 'ms cubic-bezier(.6,0,.4,1) ' + (VT - VTW) + 'ms both;' +
+    '-webkit-mask:linear-gradient(90deg,#000 0,#000 47%,transparent 53%) 100% 0/300% 100% no-repeat;mask:linear-gradient(90deg,#000 0,#000 47%,transparent 53%) 100% 0/300% 100% no-repeat}' +
+    '@keyframes pt-vt-wipe{from{-webkit-mask-position:100% 0;mask-position:100% 0}to{-webkit-mask-position:0% 0;mask-position:0% 0}}' +
     // Next-up hand-off: the visual the reader clicked flies into the next page's hero, above the sweep.
     // Cross-document View Transition, opted into only for that click (skipped for every other navigation).
     '@view-transition{navigation:auto}' +
@@ -50,6 +69,7 @@
     // the handed-over frame, laid exactly over the hero video (same fit, same blend)
     '.nu-still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;z-index:1}' +
     '.hero-media.on-surface>.nu-still{mix-blend-mode:multiply}';
+  try { css += sessionStorage.getItem('pt-dbg-css') || ''; } catch (e) {}   // debugging aid
   var style = document.createElement('style');
   style.textContent = css;
   (document.head || root).appendChild(style);
@@ -67,10 +87,29 @@
   // Arriving: finish the sweep the previous page started.
   var arrived = null;
   try { arrived = JSON.parse(sessionStorage.getItem(KEY)); sessionStorage.removeItem(KEY); } catch (e) {}
-  if (arrived && Date.now() - arrived.t < 4000 && !reduce) {
+  if (arrived && arrived.vt && Date.now() - arrived.t < 8000 && !reduce) {
     setColors(pageKey(location.pathname));
-    root.classList.add('pt-in');
-    setTimeout(function () { root.classList.remove('pt-in'); }, DUR - MID + 60);
+    root.classList.add('pt-vt');                          // this arrival plays the continuous sweep (see pagereveal below)
+    setTimeout(function () { root.classList.remove('pt-vt'); }, VT + 1500);
+  } else if (arrived && Date.now() - arrived.t < 6000 && !reduce) {
+    setColors(pageKey(location.pathname));
+    root.classList.add('pt-cover');                       // covered before anything is painted
+    var t0 = Date.now(), gone = false;
+    var uncover = function () {
+      if (gone) return; gone = true;
+      setTimeout(function () {
+        requestAnimationFrame(function () { requestAnimationFrame(function () {   // the ready page has been painted under the cover
+          root.classList.add('pt-in'); root.classList.remove('pt-cover');
+          setTimeout(function () { root.classList.remove('pt-in'); }, OUT + 80);
+        }); });
+      }, Math.max(0, MINHOLD - (Date.now() - t0)));
+    };
+    var whenBuilt = function () {
+      var f = document.fonts && document.fonts.ready;
+      if (f && f.then) { f.then(uncover); setTimeout(uncover, 700); } else uncover();
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', whenBuilt); else whenBuilt();
+    setTimeout(uncover, MAXWAIT);                          // never hold the cover on a slow page
   }
 
   // Next-up morph: arriving from a next-up click names this page's hero so the visual lands in it.
@@ -123,12 +162,15 @@
     document.addEventListener('DOMContentLoaded', function () { hook(); mo.disconnect(); });   // pages with no hero video
   }
   window.addEventListener('pagereveal', function (e) {
-    if (e.viewTransition && (reduce || !root.classList.contains('nu-arrive'))) e.viewTransition.skipTransition();
+    var sweep = root.classList.contains('pt-vt');
+    if (e.viewTransition && (reduce || !(root.classList.contains('nu-arrive') || sweep))) e.viewTransition.skipTransition();
+    else if (e.viewTransition && sweep) { root.dataset.ptSweep = 'running'; e.viewTransition.ready.catch(function () {}); e.viewTransition.finished.then(function () { root.classList.remove('pt-vt'); root.dataset.ptSweep = 'done'; }, function () { root.classList.remove('pt-vt'); root.dataset.ptSweep = 'aborted'; }); }
+    else if (sweep) root.classList.remove('pt-vt');
   });
   window.addEventListener('pageswap', function (e) {
     if (!e.viewTransition) return;
-    if (reduce || !window.__nuMorph) e.viewTransition.skipTransition();
-    else { try { sessionStorage.setItem(MORPH, String(Date.now())); } catch (err) {} }
+    if (reduce || !(window.__nuMorph || window.__ptSweep)) e.viewTransition.skipTransition();
+    else if (window.__nuMorph) { try { sessionStorage.setItem(MORPH, String(Date.now())); } catch (err) {} }
   });
 
   // Leaving: start the sweep, navigate under its peak.
@@ -143,19 +185,25 @@
     if (url.origin !== location.origin || !/^https?:$/.test(url.protocol)) return;
     if (url.pathname.replace(/\.html$/, '') === location.pathname.replace(/\.html$/, '')) return; // same page / anchors
     if (!/\/v2\//.test(url.pathname)) return;
+    if (HASVT) {                                           // continuous sweep: just navigate; the browser swaps the pages when the new one is ready
+      window.__ptSweep = true;
+      try { sessionStorage.setItem(KEY, JSON.stringify({ t: Date.now(), vt: 1 })); } catch (err) {}
+      return;
+    }
     e.preventDefault();
     setColors(pageKey(url.pathname));
-    root.classList.remove('pt-in', 'pt-out');
+    root.classList.remove('pt-in', 'pt-out', 'pt-cover');
     void root.offsetWidth;
     root.classList.add('pt-out');
-    setTimeout(function () {
+    try { var pf = document.createElement('link'); pf.rel = 'prefetch'; pf.href = url.href; document.head.appendChild(pf); } catch (err) {}   // start fetching the page while the colour comes in
+    setTimeout(function () {                               // navigate only once the screen is fully covered
       try { sessionStorage.setItem(KEY, JSON.stringify({ t: Date.now() })); } catch (err) {}
       location.href = url.href;
-    }, MID);
+    }, IN);
   });
 
   // Back/forward cache restores the page mid-sweep; clear it.
   window.addEventListener('pageshow', function (e) {
-    if (e.persisted) root.classList.remove('pt-out', 'pt-in', 'pt-hold');
+    if (e.persisted) { root.classList.remove('pt-out', 'pt-in', 'pt-cover', 'pt-hold', 'pt-vt'); window.__ptSweep = false; }
   });
 })();
