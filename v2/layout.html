@@ -1,209 +1,218 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en-GB">
 <head>
-  <meta charset="utf-8" />
-  <script src="page-transition.js?v=20261207g"></script>
-  <script src="scroll-reveal.js?v=20261130b"></script>
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Layouts · Headout brand guidelines</title>
-  <meta name="description" content="Headout layouts: the grid system, portals, the portal system, portal adaptation and portal application." />
-  <link rel="preload" href="../assets/shared/fonts/HalyardDisplay-Medium.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="../assets/shared/fonts/HalyardText-Light.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="../assets/shared/fonts/HalyardText-Book.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="foundation.css?v=20261123q" />
-  <link rel="stylesheet" href="logo-fluid-base.css?v=20261203g" />
-  <link rel="stylesheet" href="logo-fluid.css?v=20261203a" />
-  <link rel="stylesheet" href="pages.css?v=20261203o" />
-  <link rel="stylesheet" href="next-up.css?v=20261203l" />
+<meta charset="utf-8"/>
+<script src="page-transition.js?v=20261207g"></script>
+<script src="scroll-reveal.js?v=20261130b"></script>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<title>Layouts · Headout brand guidelines</title>
+<meta content="Headout layouts: the grid system, portals, the portal system, portal adaptation and portal application." name="description"/>
+<link as="font" crossorigin="" href="../assets/shared/fonts/HalyardDisplay-Medium.woff2" rel="preload" type="font/woff2"/>
+<link as="font" crossorigin="" href="../assets/shared/fonts/HalyardText-Light.woff2" rel="preload" type="font/woff2"/>
+<link as="font" crossorigin="" href="../assets/shared/fonts/HalyardText-Book.woff2" rel="preload" type="font/woff2"/>
+<link href="foundation.css?v=20261123q" rel="stylesheet"/>
+<link href="logo-fluid-base.css?v=20261203g" rel="stylesheet"/>
+<link href="logo-fluid.css?v=20261203a" rel="stylesheet"/>
+<link href="pages.css?v=20261209h" rel="stylesheet"/>
+<link href="portal-shapes.css?v=20261209b" rel="stylesheet"/>
+<link href="forward.css?v=20261208b" rel="stylesheet"/>
+<link href="next-up.css?v=20261203l" rel="stylesheet"/>
+<link href="structure.css?v=1" rel="stylesheet"/>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-
 <!-- ─── Desktop sidebar ─── -->
-<nav class="sidebar" aria-label="Brand guidelines">
-  <a class="sidebar-logo" href="/v2/overview.html" aria-label="Headout brand — Overview"><img src="../assets/shared/brand/logo-brand.svg" alt="" /></a>
-  <div class="nav-group">
-    <a class="nav-group-label" href="/v2/overview.html"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 3.5h4.5a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 0-1.5-1.5H2v-8Zm12 0H9.5A1.5 1.5 0 0 0 8 5v8a1.5 1.5 0 0 1 1.5-1.5H14v-8Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>Overview</a>
-  </div>
-  <div class="nav-group">
-    <span class="nav-group-label"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 4h2M2 8h2M2 12h2M6.5 4H14M6.5 8H14M6.5 12H14" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>Foundations</span>
-    <ul class="nav-list">
-      <li><a class="nav-item" href="/v2/logo-fluid.html">Logo</a></li>
-      <li><a class="nav-item" href="/v2/color.html">Colour</a></li>
-      <li><a class="nav-item" href="/v2/typography.html">Typography</a></li>
-      <li><a class="nav-item" href="/v2/layout.html" aria-current="page">Layout</a></li>
-      <li><a class="nav-item" href="/v2/motion.html">Motion</a></li>
-      <li><a class="nav-item" href="/v2/iconography.html">Iconography</a></li>
-      <li><a class="nav-item" href="/v2/photography.html">Photography</a></li>
-      <li><a class="nav-item" href="/v2/brand-story.html">Brand story</a></li>
-    </ul>
-  </div>
-  <div class="nav-group">
-    <span class="nav-group-label"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.2"/><path d="M5 6h6M5 8.5h6M5 11h3.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>Asset bank</span>
-    <ul class="nav-list">
-      <li><span class="nav-item is-locked" tabindex="0" aria-disabled="true" aria-describedby="lock-tip-2">Partners <svg class="lock" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M5.5 7V5.5a2.5 2.5 0 0 1 5 0V7" stroke="currentColor" stroke-width="1.2"/></svg><span class="tip" role="tooltip" id="lock-tip-2">Headout employees only · Sign in to view</span></span></li>
-      <li><span class="nav-item is-locked" tabindex="0" aria-disabled="true" aria-describedby="lock-tip-3">Employees <svg class="lock" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M5.5 7V5.5a2.5 2.5 0 0 1 5 0V7" stroke="currentColor" stroke-width="1.2"/></svg><span class="tip" role="tooltip" id="lock-tip-3">Headout employees only · Sign in to view</span></span></li>
-    </ul>
-  </div>
-</nav>
+<nav aria-label="Brand guidelines" class="sidebar">
+<a aria-label="Headout brand — Overview" class="sidebar-logo" href="/v2/overview.html"><img alt="" src="../assets/shared/brand/logo-brand.svg"/></a>
 
+
+
+ <ul class="snav">
+<li><a class="snav-page" href="/v2/logo-fluid.html">Logo</a></li>
+<li><a class="snav-page" href="/v2/color.html">Colour</a></li>
+<li><a class="snav-page" href="/v2/typography.html">Typography</a></li>
+<li><a aria-current="page" class="snav-page" href="/v2/layout.html">Layout</a>
+<ul class="snav-sub"><li><a class="snav-item" href="#bucket-1">Grid system</a></li><li><a class="snav-item" href="#bucket-2">Portals</a></li><li><a class="snav-item" href="#bucket-3">Building with portals</a></li><li><a class="snav-item" href="#bucket-4">Misuse</a></li></ul></li>
+<li><a class="snav-page" href="/v2/motion.html">Motion</a></li>
+<li><a class="snav-page" href="/v2/iconography.html">Iconography</a></li>
+<li><a class="snav-page" href="/v2/photography.html">Photography</a></li>
+<li><a class="snav-page" href="/v2/brand-story.html">Brand story</a></li>
+</ul>
+</nav>
 <!-- ─── Mobile header + pinned section bar ─── -->
 <header class="m-header">
-  <div class="m-top">
-    <a href="/v2/overview.html" aria-label="Headout brand — Overview"><img src="../assets/shared/brand/logo-brand.svg" alt="" /></a>
-    <button class="m-burger" type="button" aria-label="All guideline pages" aria-expanded="false" aria-controls="m-drawer"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
-  </div>
-  <button class="m-section" aria-expanded="false" aria-controls="m-sheet"><span class="m-section-label">Layouts</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<div class="m-top">
+<a aria-label="Headout brand — Overview" href="/v2/overview.html"><img alt="" src="../assets/shared/brand/logo-brand.svg"/></a>
+<button aria-controls="m-drawer" aria-expanded="false" aria-label="All guideline pages" class="m-burger" type="button"><svg aria-hidden="true" fill="none" height="20" viewbox="0 0 28 20" width="28"><path d="M1 5h26M1 15h26" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button>
+</div>
+<button aria-controls="m-sheet" aria-expanded="false" class="m-section"><span class="m-section-label">Layouts</span><svg aria-hidden="true" fill="none" height="16" viewbox="0 0 16 16" width="16"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg></button>
 </header>
-
 <!-- ─── Mobile overlays: pages drawer (☰) + sections swipe sheet ─── -->
-<div class="m-scrim" hidden></div>
-<nav class="m-drawer" id="m-drawer" aria-label="All guideline pages" inert>
-  <div class="m-drawer-head">
-    <a href="/v2/overview.html" aria-label="Headout brand — Overview"><img src="../assets/shared/brand/logo-brand.svg" alt="" /></a>
-    <button class="m-close" type="button" aria-label="Close menu"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
-  </div>
-  <ul class="m-list">
-    <li><a class="m-row" href="/v2/overview.html">Overview</a></li>
-    <li class="m-group">Foundations</li>
-    <li><a class="m-row" href="/v2/logo-fluid.html">Logo</a></li><li><a class="m-row" href="/v2/color.html">Colour</a></li><li><a class="m-row" href="/v2/typography.html">Typography</a></li><li><a class="m-row" href="/v2/layout.html" aria-current="page">Layout</a></li><li><a class="m-row" href="/v2/motion.html">Motion</a></li><li><a class="m-row" href="/v2/iconography.html">Iconography</a></li><li><a class="m-row" href="/v2/photography.html">Photography</a></li><li><a class="m-row" href="/v2/brand-story.html">Brand story</a></li>
-    <li class="m-group">Asset bank</li>
-    <li><button type="button" class="m-row is-locked" aria-disabled="true">Partners <svg class="lock" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M5.5 7V5.5a2.5 2.5 0 0 1 5 0V7" stroke="currentColor" stroke-width="1.2"/></svg></button></li><li><button type="button" class="m-row is-locked" aria-disabled="true">Employees <svg class="lock" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M5.5 7V5.5a2.5 2.5 0 0 1 5 0V7" stroke="currentColor" stroke-width="1.2"/></svg></button></li>
-  </ul>
-  <p class="m-toast" role="status" aria-live="polite"></p>
+<div class="m-scrim" hidden=""></div>
+<nav aria-label="All guideline pages" class="m-drawer" id="m-drawer" inert="">
+<div class="m-drawer-head">
+<a aria-label="Headout brand — Overview" href="/v2/overview.html"><img alt="" src="../assets/shared/brand/logo-brand.svg"/></a>
+<button aria-label="Close menu" class="m-close" type="button"><svg aria-hidden="true" fill="none" height="16" viewbox="0 0 16 16" width="16"><path d="m3 3 10 10M13 3 3 13" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"></path></svg></button>
+</div>
+<ul class="m-list">
+
+
+<li><a class="m-row" href="/v2/logo-fluid.html">Logo</a></li><li><a class="m-row" href="/v2/color.html">Colour</a></li><li><a class="m-row" href="/v2/typography.html">Typography</a></li><li><a aria-current="page" class="m-row" href="/v2/layout.html">Layout</a></li><li><a class="m-row" href="/v2/motion.html">Motion</a></li><li><a class="m-row" href="/v2/iconography.html">Iconography</a></li><li><a class="m-row" href="/v2/photography.html">Photography</a></li><li><a class="m-row" href="/v2/brand-story.html">Brand story</a></li>
+
+
+</ul>
+<p aria-live="polite" class="m-toast" role="status"></p>
 </nav>
-<section class="m-sheet" id="m-sheet" role="dialog" aria-modal="true" aria-label="Sections on this page" inert>
-  <div class="m-sheet-grab" aria-hidden="true"><span></span></div>
-  <div class="m-sheet-title"><span>Foundations / Layouts</span><button class="m-close" type="button" aria-label="Close sections"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div>
-  <ul class="m-list m-sheet-list"><li><a class="m-row" href="#main" aria-current="true">Overview</a></li><li><a class="m-row" href="#grid-system">Grid system</a></li><li><a class="m-row" href="#portals">Portals</a></li><li><a class="m-row" href="#portal-system">Portal system</a></li><li><a class="m-row" href="#portal-adaptation">Portal adaptation</a></li><li><a class="m-row" href="#portal-application">Portal application</a></li><li><a class="m-row" href="#layout-incorrect-usage">Incorrect usage</a></li></ul>
+<section aria-label="Sections on this page" aria-modal="true" class="m-sheet" id="m-sheet" inert="" role="dialog">
+<div aria-hidden="true" class="m-sheet-grab"><span></span></div>
+<div class="m-sheet-title"><span>Layout</span><button aria-label="Close sections" class="m-close" type="button"><svg aria-hidden="true" fill="none" height="16" viewbox="0 0 16 16" width="16"><path d="m3 3 10 10M13 3 3 13" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"></path></svg></button></div>
+<ul class="m-list m-sheet-list"><li><a aria-current="true" class="m-row" href="#main">Overview</a></li><li><a class="m-row" href="#grid-system">Grid system</a></li><li><a class="m-row" href="#portals">Portals</a></li><li><a class="m-row" href="#portal-application">Building with portals</a></li><li><a class="m-row" href="#layout-incorrect-usage">Misuse</a></li></ul>
 </section>
-
 <main class="main" id="main">
-  <div class="content">
+<div class="content bk">
+<!-- Page head -->
+<header class="pagehead">
+<h1 class="page-title">Layouts</h1>
+<div class="pagehead-copy">
+<p class="intro">Layout is where the logo, colour, type, imagery, icons and motion come together. A column grid keeps every format in order, and portals, our family of shapes, frame the experience. Arranged with care, they let one system stretch from an app banner to a billboard and still look like Headout.</p>
+</div>
+</header>
+<div class="media hero-media" style="aspect-ratio:1080/437"><video aria-label="Headout portals in motion across layouts" autoplay="" loop="" muted="" playsinline="" preload="metadata"><source src="../assets/layout/layout-hero.mp4" type="video/mp4"/></video></div>
+<!-- Grid system · Stacked (interactive) -->
+<header class="bucket" id="bucket-1"><h2 class="bucket-t">Grid system</h2></header>
+<section class="section bucket-first" data-index="Grid system" data-layout="stacked" id="grid-system">
+<div class="section-head"><div class="copy">
 
-    <!-- Page head -->
-    <header class="pagehead">
-      <h1 class="page-title">Layouts</h1>
-      <div class="pagehead-copy">
-        <p class="intro">Layout is where the logo, colour, type and imagery come together. Ours rests on two ideas: a column grid that keeps every format in order, and portals, a small family of shapes that frame the experience. Together they let one system stretch from an app banner to a billboard and still look like Headout.</p>
-      </div>
-    </header>
-    <div class="media hero-media" style="aspect-ratio:1080/437"><video autoplay loop muted playsinline preload="metadata" aria-label="Headout portals in motion across layouts"><source src="../assets/layout/layout-hero.mp4" type="video/mp4" /></video></div>
+<p class="body">Almost everything we design sits on a column grid. We use six of them, from two columns up to ten, plus a modular grid, and between them they cover most of what we make. Choose the grid by the format and how much it has to hold, then align the logo, type and images to its columns and keep the margins and gutters consistent. Switch on “See how it works” to see each grid's margins, gutters and columns.</p>
+</div></div>
+<div class="grid-demo show-anatomy" data-cols="2">
+<div class="gd-controls">
+<div aria-label="Columns" class="gd-picker" role="radiogroup">
+<span aria-hidden="true" class="gd-label">Columns</span>
+<button aria-checked="true" data-cols="2" role="radio" type="button">Two</button>
+<button aria-checked="false" data-cols="4" role="radio" type="button">Four</button>
+<button aria-checked="false" data-cols="6" role="radio" type="button">Six</button>
+<button aria-checked="false" data-cols="8" role="radio" type="button">Eight</button>
+<button aria-checked="false" data-cols="10" role="radio" type="button">Ten</button>
+<button aria-checked="false" data-cols="modular" role="radio" type="button">Modular</button>
+</div>
+<button aria-checked="true" class="switch" data-anatomy="" role="switch" type="button"><span aria-hidden="true" class="switch-track"></span>See how it works</button>
+</div>
+<div aria-label="Two-column grid: Headout Hub sign-in page" class="media gd-canvas gd-art" role="img">
+<img alt="" class="gd-img" id="gd-img" src="../assets/layout/grid-2.jpg?v=3"/>
+<svg aria-hidden="true" class="gd-overlay" id="gd-overlay" preserveaspectratio="none" viewbox="0 0 1258 722"></svg>
+</div>
+</div>
+</section>
+<!-- Portals · Stacked -->
+<header class="bucket" id="bucket-2"><h2 class="bucket-t">Portals</h2></header>
+<section class="section bucket-first" data-index="Portals" data-layout="stacked" id="portals">
+<div class="section-head"><div class="copy">
 
-    <!-- Grid system · Stacked (interactive) -->
-    <section class="section" id="grid-system" data-index="Grid system" data-layout="stacked">
-      <div class="section-head"><div class="copy">
-        <h2 class="h2">Grid system</h2>
-        <p class="body">Almost everything we design sits on a column grid. We use six of them, from two columns up to ten, plus a modular grid, and between them they cover most of what we make. Choose the grid by the format and how much it has to hold, then align the logo, type and images to its columns and keep the margins and gutters consistent. Switch on “See how it works” to see each grid's margins, gutters and columns.</p>
-      </div></div>
-      <div class="grid-demo show-anatomy" data-cols="2">
-        <div class="gd-controls">
-          <div class="gd-picker" role="radiogroup" aria-label="Columns">
-            <span class="gd-label" aria-hidden="true">Columns</span>
-            <button type="button" role="radio" aria-checked="true" data-cols="2">Two</button>
-            <button type="button" role="radio" aria-checked="false" data-cols="4">Four</button>
-            <button type="button" role="radio" aria-checked="false" data-cols="6">Six</button>
-            <button type="button" role="radio" aria-checked="false" data-cols="8">Eight</button>
-            <button type="button" role="radio" aria-checked="false" data-cols="10">Ten</button>
-            <button type="button" role="radio" aria-checked="false" data-cols="modular">Modular</button>
-          </div>
-          <button class="switch" type="button" role="switch" aria-checked="true" data-anatomy><span class="switch-track" aria-hidden="true"></span>See how it works</button>
-        </div>
-        <div class="media gd-canvas gd-art" role="img" aria-label="Two-column grid: Headout Hub sign-in page">
-          <img class="gd-img" id="gd-img" src="../assets/layout/grid-2.jpg?v=3" alt="" />
-          <svg class="gd-overlay" id="gd-overlay" viewBox="0 0 1258 722" preserveAspectRatio="none" aria-hidden="true"></svg>
-        </div>
-      </div>
-    </section>
+<p class="body">Portals are our graphic language. They are simple shapes that act as a doorway into an experience: a way to frame an image, hold a message or lead the eye. Used consistently, they make a layout recognisably ours before the logo is even read.</p>
+</div></div>
+<div class="media" style="aspect-ratio:2640/1682"><img alt="Billboard with a Headout portal framing St Peter's Basilica" loading="lazy" src="../assets/layout/portals-banner.jpg"/></div>
+</section>
+<!-- Portal system · Stacked -->
+<section class="section" data-index="Portals" data-index-of="portals" data-layout="split" id="portal-system">
+<div class="section-head"><div class="copy">
+<h2 class="h2">The six shapes</h2>
+<p class="body">Six shapes make up the system, from the simplest to the more complex. Each one opens onto an experience, and seeing them again and again is how people come to recognise Headout. Pick the shape that suits the image, on its own or alongside others when a layout holds several.</p>
+</div></div>
+<div aria-label="The six portal shapes, each framing an experience" class="media ps" id="portal-shapes" role="group" style="aspect-ratio:825/552"></div>
+</section>
+<!-- Portal application · Stacked (two usages) -->
+<section class="section" data-index="Portals" data-index-of="portals" data-layout="stacked" id="portal-adaptation">
+<div class="styles adapt-styles">
+<div class="styles-controls">
+<div class="section-head"><div class="copy">
+<h2 class="h2">Adaptation</h2>
+<p class="body">A portal can change shape to suit the format. Rotate it, stretch it or crop it, as long as it still reads as a portal.</p>
+</div></div>
+<div aria-label="Portal adaptation" aria-orientation="vertical" class="adapt-options" role="tablist">
+<button aria-controls="adapt-panel" aria-selected="true" data-rule="The shape as it is drawn. Start here: it suits most formats and needs no adjusting." data-shape="Square" data-used="Used in: social posts, app tiles, cards" role="tab" type="button">Square</button>
+<button aria-controls="adapt-panel" aria-selected="false" data-rule="Turn the shape when the subject needs the opening on another side. Rotate in quarter turns so it still sits square on the grid." data-shape="Rotated" data-used="Used in: posters, covers, social posts" role="tab" tabindex="-1" type="button">Rotated</button>
+<button aria-controls="adapt-panel" aria-selected="false" data-rule="For wide formats. Cut the shape in half and pull the halves apart: the corners and curves stay as drawn, only the straight edges grow." data-shape="Stretched horizontally" data-used="Used in: web banners, billboards, headers" role="tab" tabindex="-1" type="button">Wide</button>
+<button aria-controls="adapt-panel" aria-selected="false" data-rule="For tall formats. The same rule, top to bottom: keep the corners and curves, lengthen the straight edges." data-shape="Stretched vertically" data-used="Used in: stories, posters, phone screens" role="tab" tabindex="-1" type="button">Tall</button>
+<button aria-controls="adapt-panel" aria-selected="false" data-rule="Let the shape run off an edge when space is tight. Keep enough of it in frame that it still reads as a portal." data-shape="Cropped" data-used="Used in: tight banners, thumbnails" role="tab" tabindex="-1" type="button">Cropped</button>
+</div>
+<div aria-live="polite" class="styles-rule" id="adapt-panel" role="tabpanel">
+<p class="body adapt-rule">The shape as it is drawn. Start here: it suits most formats and needs no adjusting.</p>
+<p class="st-used adapt-used">Used in: social posts, app tiles, cards</p>
+</div>
+</div>
+<div class="media styles-preview"><img alt="Square portal in use" id="adapt-img" src="../assets/layout/adapt-square.jpg"/></div>
+</div>
+</section>
+<header class="bucket" id="bucket-3"><h2 class="bucket-t">Building with portals</h2></header>
+<section class="section bucket-first bucket-bare" data-index="Building with portals" data-layout="stacked" id="portal-application">
 
-    <!-- Portals · Stacked -->
-    <section class="section" id="portals" data-index="Portals" data-layout="stacked">
-      <div class="section-head"><div class="copy">
-        <h2 class="h2">Portals</h2>
-        <p class="body">Portals are our graphic language. They are simple shapes that act as a doorway into an experience: a way to frame an image, hold a message or lead the eye. Used consistently, they make a layout recognisably ours before the logo is even read.</p>
-      </div></div>
-      <div class="media" style="aspect-ratio:2640/1682"><img src="../assets/layout/portals-banner.jpg" alt="Billboard with a Headout portal framing St Peter's Basilica" loading="lazy" /></div>
-    </section>
+<div class="usage-list">
+<div class="usage">
+<div class="usage-copy">
+<p class="eyebrow">Usage 1</p>
+<h3 class="h3">Experience image first</h3>
+<p class="body">Our primary layout is a single experience image running edge to edge. The image does the talking, and a portal sits within it where there is room, framing the subject or holding the message. If the image is busy or space is tight, leave the portal out. The layout still works without it.</p>
+</div>
+<div aria-label="Experience image first: examples" class="media mcar ar-mcar-wide" data-auto="3500">
+<img alt="Social post with an edge-to-edge experience image" loading="lazy" src="../assets/layout/usage-experience-1.jpg"/>
+<img alt="Event screen with an edge-to-edge experience image" loading="lazy" src="../assets/layout/usage-experience-2.jpg"/>
+<video aria-label="Homepage with an edge-to-edge experience image" loop="" muted="" playsinline="" preload="metadata"><source src="../assets/layout/usage-experience-3.mp4" type="video/mp4"/></video>
+<img alt="Homepage mock with an edge-to-edge experience image" loading="lazy" src="../assets/layout/usage-experience-4.jpg"/>
+<video aria-label="Video with an edge-to-edge experience image" loop="" muted="" playsinline="" preload="metadata"><source src="../assets/layout/usage-experience-5.mp4" type="video/mp4"/></video>
+<img alt="Homepage mock with an edge-to-edge experience image, example 2" loading="lazy" src="../assets/layout/usage-experience-6.jpg"/>
+</div>
+</div>
+<div class="usage">
+<div class="usage-copy">
+<p class="eyebrow">Usage 2</p>
+<h3 class="h3">Portal as a frame</h3>
+<p class="body">Not every layout can carry a full-bleed image. Split layouts with copy on one side, product screens and compositions with several images leave no clean space for a portal inside the picture, and forcing one in hurts legibility. Here the portal becomes a mask, with the image sitting inside the shape. The aim is never to shrink the image or crop out what matters in it. The portal is there to frame the experience, so keep the subject whole and let the shape draw the eye to it.</p>
+</div>
+<div aria-label="Portal as a frame: examples" class="media mcar ar-mcar-wide" data-auto="3500">
+<video aria-label="Colour-balanced layout with images masked in portals" loop="" muted="" playsinline="" preload="metadata"><source src="../assets/layout/usage-frame-1.mp4" type="video/mp4"/></video>
+<video aria-label="Social cover with a portal-framed image" loop="" muted="" playsinline="" preload="metadata"><source src="../assets/layout/usage-frame-2.mp4" type="video/mp4"/></video>
+<video aria-label="Content-heavy layout with a portal-framed image" loop="" muted="" playsinline="" preload="metadata"><source src="../assets/layout/usage-frame-3.mp4" type="video/mp4"/></video>
+<img alt="Layout with a portal-framed image" loading="lazy" src="../assets/layout/usage-frame-4.jpg"/>
+<video aria-label="Mixed layout with portal-framed images" loop="" muted="" playsinline="" preload="metadata"><source src="../assets/layout/usage-frame-5.mp4" type="video/mp4"/></video>
+<img alt="Portal used as a frame" loading="lazy" src="../assets/layout/usage-frame-6.jpg"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Incorrect usage · Grid -->
+<header class="bucket" id="bucket-4"><h2 class="bucket-t">Misuse</h2></header>
+<section class="section bucket-first" data-index="Misuse" data-layout="grid" id="layout-incorrect-usage">
+<div class="section-head"><div class="copy">
 
-    <!-- Portal system · Stacked -->
-    <section class="section" id="portal-system" data-index="Portal system" data-layout="split">
-      <div class="section-head"><div class="copy">
-        <h2 class="h2">Portal system</h2>
-        <p class="body">The system is built from six shapes, running from the simplest to the more complex. Each one can stand alone, and together they read as one family. Use one shape per layout and let it do the framing.</p>
-      </div></div>
-      <div class="media" style="aspect-ratio:2400/1606"><video autoplay loop muted playsinline preload="metadata" aria-label="The six portal shapes, each framing an experience"><source src="../assets/layout/system.mp4" type="video/mp4" /></video></div>
-    </section>
-
-    <!-- Portal application · Stacked (two usages) -->
-    <section class="section" id="portal-application" data-index="Portal application" data-layout="stacked">
-      <div class="section-head"><div class="copy">
-        <h2 class="h2">Portal application</h2>
-        <p class="body">In practice, portals show up in two ways. Most of the time the experience image fills the layout and the portal sits within it. When an image can't run edge to edge, the portal becomes the frame that holds it.</p>
-      </div></div>
-      <div class="usage-list">
-        <div class="usage">
-          <div class="usage-copy">
-            <p class="eyebrow">Usage 1</p>
-            <h3 class="h3">Experience image first</h3>
-            <p class="body">Our primary layout is a single experience image running edge to edge. The image does the talking, and a portal sits within it where there is room, framing the subject or holding the message. If the image is busy or space is tight, leave the portal out. The layout still works without it.</p>
-          </div>
-          <div class="media mcar ar-mcar-wide" data-auto="3500" aria-label="Experience image first: examples">
-            <img src="../assets/layout/usage-experience-1.jpg" alt="Social post with an edge-to-edge experience image" loading="lazy" />
-            <img src="../assets/layout/usage-experience-2.jpg" alt="Event screen with an edge-to-edge experience image" loading="lazy" />
-            <video loop muted playsinline preload="metadata" aria-label="Homepage with an edge-to-edge experience image"><source src="../assets/layout/usage-experience-3.mp4" type="video/mp4" /></video>
-            <img src="../assets/layout/usage-experience-4.jpg" alt="Homepage mock with an edge-to-edge experience image" loading="lazy" />
-            <video loop muted playsinline preload="metadata" aria-label="Video with an edge-to-edge experience image"><source src="../assets/layout/usage-experience-5.mp4" type="video/mp4" /></video>
-            <img src="../assets/layout/usage-experience-6.jpg" alt="Homepage mock with an edge-to-edge experience image, example 2" loading="lazy" />
-          </div>
-        </div>
-        <div class="usage">
-          <div class="usage-copy">
-            <p class="eyebrow">Usage 2</p>
-            <h3 class="h3">Portal as a frame</h3>
-            <p class="body">Not every layout can carry a full-bleed image. Split layouts with copy on one side, product screens and compositions with several images leave no clean space for a portal inside the picture, and forcing one in hurts legibility. Here the portal becomes a mask, with the image sitting inside the shape. The aim is never to shrink the image or crop out what matters in it. The portal is there to frame the experience, so keep the subject whole and let the shape draw the eye to it.</p>
-          </div>
-          <div class="media mcar ar-mcar-wide" data-auto="3500" aria-label="Portal as a frame: examples">
-            <video loop muted playsinline preload="metadata" aria-label="Colour-balanced layout with images masked in portals"><source src="../assets/layout/usage-frame-1.mp4" type="video/mp4" /></video>
-            <video loop muted playsinline preload="metadata" aria-label="Social cover with a portal-framed image"><source src="../assets/layout/usage-frame-2.mp4" type="video/mp4" /></video>
-            <video loop muted playsinline preload="metadata" aria-label="Content-heavy layout with a portal-framed image"><source src="../assets/layout/usage-frame-3.mp4" type="video/mp4" /></video>
-            <img src="../assets/layout/usage-frame-4.jpg" alt="Layout with a portal-framed image" loading="lazy" />
-            <video loop muted playsinline preload="metadata" aria-label="Mixed layout with portal-framed images"><source src="../assets/layout/usage-frame-5.mp4" type="video/mp4" /></video>
-            <img src="../assets/layout/usage-frame-6.jpg" alt="Portal used as a frame" loading="lazy" />
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Incorrect usage · Grid -->
-    <section class="section" id="layout-incorrect-usage" data-index="Incorrect usage" data-layout="grid">
-      <div class="section-head"><div class="copy">
-        <h2 class="h2">Incorrect usage</h2>
-        <p class="body">Good layouts feel effortless because they follow a clear structure. When the grid slips or the portal is forced, the design loses its clarity. Avoid these.</p>
-      </div></div>
-      <div class="grid grid-tight">
-        <figure class="dont"><div class="media ar-layout-dont"><img src="../assets/layout/incorrect/random-grids.jpg" alt="A hiring ad with an irregular column grid overlaid" loading="lazy" decoding="async"></div><figcaption><span class="dont-x" aria-hidden="true"></span><span><strong>Don’t use random grids.</strong> Stick to our 2, 4, 6, 8, 10 column and A4 modular grids.</span></figcaption></figure>
-        <figure class="dont"><div class="media ar-layout-dont"><img src="../assets/layout/incorrect/force-fit-portal.jpg" alt="Category chips squeezed into small portal shapes" loading="lazy" decoding="async"></div><figcaption><span class="dont-x" aria-hidden="true"></span><span><strong>Don’t force-fit the portal.</strong> If the layout has no room for it, leave it out.</span></figcaption></figure>
-        <figure class="dont"><div class="media ar-layout-dont"><img src="../assets/layout/incorrect/portal-decoration.jpg" alt="A partner banner with a decorative portal floating over a Paris street" loading="lazy" decoding="async"></div><figcaption><span class="dont-x" aria-hidden="true"></span><span><strong>Don’t use the portal as decoration.</strong> It should frame or highlight the visual, not fill space.</span></figcaption></figure>
-        <figure class="dont"><div class="media ar-layout-dont"><img style="object-position: 50% 30%" src="../assets/layout/incorrect/crowded-layout.jpg" alt="A dense card layout with a small portal-framed image crowded by copy" loading="lazy" decoding="async"></div><figcaption><span class="dont-x" aria-hidden="true"></span><span><strong>Don’t crowd type, image and portal together.</strong> Misaligned cards and dense copy make layouts feel cluttered.</span></figcaption></figure>
-        <figure class="dont"><div class="media ar-layout-dont"><img src="../assets/layout/incorrect/low-contrast-type.jpg" alt="White headline set over a washed-out pink photo" loading="lazy" decoding="async"></div><figcaption><span class="dont-x" aria-hidden="true"></span><span><strong>Avoid placing type on low-contrast imagery.</strong> Text gets lost on busy or washed-out photos.</span></figcaption></figure>
-        <figure class="dont"><div class="media ar-layout-dont"><img src="../assets/layout/incorrect/portal-masking.jpg" alt="An event card masking the image in a portal over a blurred background" loading="lazy" decoding="async"></div><figcaption><span class="dont-x" aria-hidden="true"></span><span><strong>Choose where to use the portal for masking.</strong> In image-led layouts, the visual leads and the copy supports.</span></figcaption></figure>
-      </div>
-    </section>
-
-  </div>
+<p class="body">Good layouts feel effortless because they follow a clear structure. When the grid slips or the portal is forced, the design loses its clarity. Avoid these.</p>
+</div></div>
+<div class="grid grid-tight">
+<figure class="dont"><div class="media ar-layout-dont"><img alt="A hiring ad with an irregular column grid overlaid" decoding="async" loading="lazy" src="../assets/layout/incorrect/random-grids.jpg"/></div><figcaption><span aria-hidden="true" class="dont-x"></span><span><strong>Don’t use random grids.</strong> Stick to our 2, 4, 6, 8, 10 column and A4 modular grids.</span></figcaption></figure>
+<figure class="dont"><div class="media ar-layout-dont"><img alt="Category chips squeezed into small portal shapes" decoding="async" loading="lazy" src="../assets/layout/incorrect/force-fit-portal.jpg"/></div><figcaption><span aria-hidden="true" class="dont-x"></span><span><strong>Don’t force-fit the portal.</strong> If the layout has no room for it, leave it out.</span></figcaption></figure>
+<figure class="dont"><div class="media ar-layout-dont"><img alt="A partner banner with a decorative portal floating over a Paris street" decoding="async" loading="lazy" src="../assets/layout/incorrect/portal-decoration.jpg"/></div><figcaption><span aria-hidden="true" class="dont-x"></span><span><strong>Don’t use the portal as decoration.</strong> It should frame or highlight the visual, not fill space.</span></figcaption></figure>
+<figure class="dont"><div class="media ar-layout-dont"><img alt="A dense card layout with a small portal-framed image crowded by copy" decoding="async" loading="lazy" src="../assets/layout/incorrect/crowded-layout.jpg" style="object-position: 50% 30%"/></div><figcaption><span aria-hidden="true" class="dont-x"></span><span><strong>Don’t crowd type, image and portal together.</strong> Misaligned cards and dense copy make layouts feel cluttered.</span></figcaption></figure>
+<figure class="dont"><div class="media ar-layout-dont"><img alt="White headline set over a washed-out pink photo" decoding="async" loading="lazy" src="../assets/layout/incorrect/low-contrast-type.jpg"/></div><figcaption><span aria-hidden="true" class="dont-x"></span><span><strong>Avoid placing type on low-contrast imagery.</strong> Text gets lost on busy or washed-out photos.</span></figcaption></figure>
+<figure class="dont"><div class="media ar-layout-dont"><img alt="An event card masking the image in a portal over a blurred background" decoding="async" loading="lazy" src="../assets/layout/incorrect/portal-masking.jpg"/></div><figcaption><span aria-hidden="true" class="dont-x"></span><span><strong>Choose where to use the portal for masking.</strong> In image-led layouts, the visual leads and the copy supports.</span></figcaption></figure>
+</div>
+</section>
+</div>
 </main>
-
 <!-- ─── Section index (desktop) ─── -->
-<nav class="index" aria-label="On this page">
-  <div class="index-rail" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
-  <div class="index-pop"><a href="#grid-system">Grid system</a><a href="#portals">Portals</a><a href="#portal-system">Portal system</a><a href="#portal-adaptation">Portal adaptation</a><a href="#portal-application">Portal application</a><a href="#layout-incorrect-usage">Incorrect usage</a></div>
+<nav aria-label="On this page" class="index">
+<div aria-hidden="true" class="index-rail"><span></span><span></span><span></span><span></span></div>
+<div class="index-pop"><a href="#grid-system">Grid system</a><a href="#portals">Portals</a><a href="#portal-application">Building with portals</a><a href="#layout-incorrect-usage">Misuse</a></div>
 </nav>
-
-<script src="logo.js?v=20261130a" defer></script>
-<script src="pages.js?v=20261207a" defer></script>
-<script src="next-up.js?v=20261203f" defer></script>
-<script type="module" src="agentation.js"></script>
+<script defer="" src="logo.js?v=20261209a"></script>
+<script defer="" src="pages.js?v=20261209b"></script>
+<script defer="" src="portal-shapes.js?v=20261208d"></script>
+<script defer="" src="forward.js?v=20261208e"></script>
+<script defer="" src="next-up.js?v=20261203f"></script>
+<script src="agentation.js" type="module"></script>
 <!-- Visual Edit (dev only): loads on localhost/file only -->
 <!-- visual-edit disabled: <script>if (['localhost','127.0.0.1','0.0.0.0'].includes(location.hostname) || location.protocol === 'file:') { var ve = document.createElement('script'); ve.src = 'visual-edit.js'; document.body.appendChild(ve); }</script> -->
+
+<script defer="" src="structure.js?v=1"></script>
 </body>
 </html>

@@ -333,8 +333,11 @@
   var sectionLabel = document.querySelector('.m-section-label');
   var pageLabel = sectionLabel ? sectionLabel.textContent : '';   // page name shown above the first section
 
+  // A bucket can hold several sections: the later ones point at the bucket's first section (data-index-of), which owns the mark, link and label.
+  var heads = sections.filter(function (s) { return !s.dataset.indexOf; });
   function setActive(id) {
-    sections.forEach(function (s, i) {
+    var el = id && document.getElementById(id); if (el && el.dataset.indexOf) id = el.dataset.indexOf;
+    heads.forEach(function (s, i) {
       var on = s.id === id;
       if (railMarks[i]) railMarks[i].classList.toggle('is-active', on);
     });

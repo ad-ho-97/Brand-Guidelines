@@ -320,3 +320,62 @@
 .cb-toolbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-12); }
 .cb-label { font-size: calc(14 * var(--t)); }  /* matches the switch label */
 .cb-example > .ar-cobrand-ex { margin-top: 0; }
+
+/* ─── Logo clearspace + Icon construction, side by side ───
+   Two columns (as the Minimum size cards below them): the rule everyone needs (clearspace) on the left, how the mark is
+   built on the right. The two heads share one row and the two cards another, so copy of different lengths still lines up.
+   The cards are the same shape as the Minimum size cards. Each artwork (logo image + its SVG grid, drawn in code) is centred
+   in its card at a set width, and its dashed guides are long enough to run to the card's edges. One column on phones. */
+.logo-pair { display: grid; grid-template-columns: minmax(0, 1fr); }
+.logo-pair .pair-box { position: relative; aspect-ratio: 1902 / 2149; background: var(--surface-white); }
+.logo-pair .pair-box > .media { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); overflow: visible; isolation: auto;
+  border-radius: 0; box-shadow: none; background: none; }
+.logo-pair .pair-box > .media > svg { overflow: visible; }
+.logo-pair .pair-box > .cs-wrap { width: 118%; }   /* the logo with its clearspace zone just inside the card */
+.logo-pair .pair-box > .ic-wrap { width: 190%; }   /* the blimp's construction circle about two thirds of the card's width */
+@media (min-width: 861px) {
+  .logo-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto; column-gap: var(--space-24); padding-top: var(--section-gap); }
+  .logo-pair > .section { padding-top: 0; display: grid; grid-template-rows: subgrid; grid-row: span 2; scroll-margin-top: var(--land); }
+  .logo-pair .section-head { flex-direction: column; align-items: flex-start; justify-content: space-between; gap: var(--space-16); }
+  .logo-pair .section-head + .media { margin-top: var(--space-32); }
+}
+
+/* ─── Primary logo, drawn live ───
+   Three versions of the logo on one stage; the blimp and the wordmark are two SVGs that move between them.
+   All distances are in cqw (1% of the card's width), so it is identical at any size and always sharp.
+   h = horizontal lockup · s = stacked · b = blimp alone. The move uses the brand's standard curve. */
+.pl { container-type: inline-size; background:
+    radial-gradient(60% 90% at 12% 78%, rgb(214 190 245 / .55), transparent 70%),
+    radial-gradient(45% 80% at 92% 30%, rgb(226 208 248 / .5), transparent 70%),
+    radial-gradient(40% 60% at 48% 18%, rgb(236 224 250 / .45), transparent 70%), #efeef0; }
+.pl-stage { position: absolute; inset: 0; color: var(--purps, #8000ff); }
+@property --x { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --y { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --k { syntax: "<number>"; inherits: false; initial-value: 1; }
+.pl-stage svg { position: absolute; left: 50%; top: 50%; height: auto; fill: currentColor; overflow: visible;
+  --e: cubic-bezier(.7, 0, .3, 1);
+  transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) scale(var(--k));
+  /* x and y run on separate clocks so the blimp and the wordmark step around each other
+     instead of crossing: towards horizontal they part sideways first, then level up */
+  transition: --x 600ms var(--e), --y 700ms var(--e) 200ms, --k 900ms var(--e), opacity 450ms ease 450ms; }
+.pl-blimp { width: 7.96cqw; }
+.pl-word  { width: 24.33cqw; }
+
+.pl[data-state="h"] .pl-blimp { --x: -13.01cqw; --y: 0cqw; --k: 1; }
+.pl[data-state="h"] .pl-word  { --x: 4.82cqw;   --y: 0cqw; --k: 1; }
+
+/* towards stacked: lift apart first, then slide to centre */
+.pl[data-state="s"] .pl-stage svg { transition: --y 600ms var(--e), --x 700ms var(--e) 200ms, --k 900ms var(--e), opacity 300ms ease; }
+.pl[data-state="s"] .pl-blimp { --x: 0cqw; --y: -4.67cqw; --k: 1.4; }
+.pl[data-state="s"] .pl-word  { --x: 0cqw; --y: 4.67cqw;  --k: 1.4; }
+
+.pl[data-state="b"] .pl-blimp { --x: 0cqw; --y: 0cqw; --k: 1.4; transition: --y 800ms var(--e) 120ms, --x 800ms var(--e), --k 800ms var(--e); }
+/* blimp alone: the wordmark fades out where it stands, then (unseen) parks just right of its
+   horizontal position, so on the way back it fades in beside the blimp instead of from under it */
+.pl[data-state="b"] .pl-word  { --x: 8cqw; --y: 0cqw; --k: 1; opacity: 0; transition: opacity 260ms ease, --x 0s linear 300ms, --y 0s linear 300ms, --k 0s linear 300ms; }
+@media (prefers-reduced-motion: reduce) { .pl-stage svg { transition: none; } }
+
+/* Minimum size: the label and its spec sit above each image as live text (they used to be baked into the picture) */
+.minsize-cap { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: flex-start; gap: 0 var(--space-8); margin-bottom: var(--space-12); font-size: calc(15 * var(--t)); line-height: calc(24 * var(--t)); }
+.minsize-k { font-weight: 500; color: var(--grey-900); }
+.minsize-v { color: var(--grey-700); }

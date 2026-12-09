@@ -169,6 +169,16 @@
     background: #fff;
     box-shadow: 0 3px 1px 0 rgba(0, 0, 0, 0.2), 0 2px 2px 0 rgba(0, 0, 0, 0.14), 0 1px 5px 0 rgba(0, 0, 0, 0.12);
   }
+
+  /* Slider, labelled (after Dropbox's type sliders): a pill with a bold "B" says this one changes the weight.
+     Smoked glass, the same finish as the expand button on our carousels, so it sits on the photo instead of covering it. */
+  .slider { left: 440px; top: 92px; }
+  .pill { position: absolute; left: -12px; top: -50px; width: 44px; height: 362px; border-radius: 14px;
+    background: rgba(17, 17, 17, 0.36); border: 1px solid rgba(255, 255, 255, 0.22);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); }
+  .pill-ic { position: absolute; left: -2px; top: -40px; width: 24px; height: 24px; display: grid; place-items: center;
+    font: 700 18px/1 -apple-system, 'Helvetica Neue', Arial, sans-serif; color: #fff; pointer-events: none; user-select: none; }
+  .knob { box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3); }
 </style>
 </head>
 <body>
@@ -182,6 +192,7 @@
           <p class="coords"></p>
         </div>
         <div class="slider" role="slider" tabindex="0" aria-label="Emphasis" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" aria-valuetext="Flyer">
+          <div class="pill"></div><span class="pill-ic" aria-hidden="true">B</span>
           <div class="rail">
             <div class="track"></div>
           </div>

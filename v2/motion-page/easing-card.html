@@ -1,0 +1,829 @@
+<title>Headout Easing Card</title>
+<script>if (new URLSearchParams(location.search).has('embed')) document.documentElement.classList.add('embed'); // inside motion-figma.html: card only, Figma's start state</script>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&display=swap">
+<style>
+/* Layout: the Figma "Easing card · refined" (14036:503): controls row, then preview (596) + curve editor (356). Light only, like the brand page. */
+@font-face { font-family: 'Halyard Text'; font-weight: 300; src: url(assets/fonts/HalyardText-Light.woff2) format('woff2'); }
+@font-face { font-family: 'Halyard Text'; font-weight: 400; src: url(assets/fonts/HalyardText-Book.woff2) format('woff2'); }
+@font-face { font-family: 'Halyard Text'; font-weight: 500; src: url(assets/fonts/HalyardText-Medium.woff2) format('woff2'); }
+@font-face { font-family: 'Halyard Text'; font-weight: 600; src: url(assets/fonts/HalyardText-SemiBold.woff2) format('woff2'); }
+:root {
+  color-scheme: light;
+  --page: #ffffff; --white: #ffffff; --g100: #f8f8f8; --g150: #f0f0f0; --g300: #e2e2e2; --g400: #c4c4c4;
+  --g600: #888888; --g700: #666666; --g900: #222222; --ink: #111111;
+  --text: 'Halyard Text', 'Helvetica Neue', Arial, sans-serif;
+  --mono: 'DM Mono', ui-monospace, Menlo, monospace;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { background: var(--page); color: var(--ink); font-family: var(--text); padding-block: 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.card { max-width: 1038px; margin: 0 auto; background: var(--white); border: 1px solid var(--g300); border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 24px; }
+.controls { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.curve-opts { display: flex; align-items: center; gap: 24px; }
+.lbl { font-family: var(--mono); font-size: 11px; letter-spacing: 0.88px; text-transform: uppercase; color: var(--g600); }
+.pills { display: flex; gap: 2px; padding: 4px; border-radius: 100px; background: var(--g100); }
+.pills--white { background: var(--white); }
+.copy-wrap { display: flex; gap: 8px; }
+.pill.save[aria-pressed="true"] { background: #8000ff; color: var(--white); }   /* unsaved changes */
+.pill.save:disabled { cursor: default; }
+/* curve tabs: the dark highlight slides to the picked tab on the same timing and curve as the handles (see moveThumb) */
+.kinds { position: relative; }
+.kind-thumb { position: absolute; left: 0; top: 4px; bottom: 4px; width: 0; border-radius: 100px; background: var(--g900); pointer-events: none; }
+.kinds .pill { position: relative; z-index: 1; }
+.kinds .pill[aria-pressed="true"] { background: transparent; }
+.pill { height: 32px; padding: 0 14px; border: 0; border-radius: 100px; background: transparent; font: 300 13px/1 var(--text); color: var(--g700); cursor: pointer; white-space: nowrap; }
+.pill[aria-pressed="true"] { background: var(--g900); color: var(--white); }
+.pill:focus-visible, .knob:focus-visible { outline: 2px solid #8000ff; outline-offset: 2px; }
+.pill--dur { font-weight: 400; font-variant-numeric: tabular-nums; }
+.copy { background: var(--g150); color: var(--ink); }
+.copy[aria-pressed="true"]:not(.save) { background: var(--g900); color: var(--white); }
+.copy-wrap { border-radius: 100px; background: var(--g100); }
+
+.body { display: flex; gap: 20px; align-items: stretch; }
+/* No frame inside a frame: the scene fills the grey panel edge to edge, and the panel itself carries the 1px stroke the old inner stage had.
+   The curve panel on the right gets the same stroke (see .editor::after), so the two read as a pair. */
+.display { position: relative; flex: 1 1 596px; min-width: 0; height: 450px; padding: 0; overflow: hidden; border-radius: 20px; background: var(--g100); display: flex; flex-direction: column; justify-content: space-between; }
+.stage { position: relative; flex: 1; min-height: 0; overflow: hidden; background: transparent; }
+.display::after, .editor::after { content: ''; position: absolute; inset: 0; border: 1px solid var(--g300); border-radius: inherit; pointer-events: none; z-index: 50; }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.track { position: absolute; left: 30px; right: 30px; top: 50%; height: 2px; margin-top: -1px; background: var(--g300); }
+.track::before, .track::after { content: ''; position: absolute; top: -11px; width: 2px; height: 24px; background: var(--g400); }
+.track::before { left: -1px; } .track::after { right: -1px; }
+.dots { position: absolute; left: 0; top: 50%; margin-top: -22px; display: flex; gap: 16px; will-change: transform; }
+.dots i { width: 44px; height: 44px; border-radius: 50%; background: #444444; }
+.stage[data-mode="magic"] .track, .stage[data-mode="magic"] .dots { display: none; }
+.stage[data-mode="ui"] canvas, .stage[data-mode="phone"] canvas { visibility: hidden; }
+.phone-host { position: absolute; inset: 0; }
+.stage:not([data-mode="phone"]) .phone-host, .stage[data-mode="phone"] .track, .stage[data-mode="phone"] .dots { display: none; }
+.stage .note { position: absolute; inset: auto 16px 14px; font-size: 12px; color: var(--g600); text-align: center; }
+
+.editor { position: relative; flex: 0 0 356px; height: 450px; border-radius: 20px; background: var(--g100); overflow: hidden; }   /* long guides fade out inside the panel */
+.editor > svg { display: block; width: 356px; height: 450px; overflow: visible; touch-action: none; }
+/* Duration wheel (Karthig's reference): the chosen duration sits in the middle at full size; the others shrink and fade with distance */
+.wheel { position: absolute; left: 0; right: 0; top: 396px; height: 44px; overflow: hidden; color: var(--ink);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 22%, #000 78%, transparent); mask-image: linear-gradient(to right, transparent, #000 22%, #000 78%, transparent); }
+.wheel-track { position: absolute; top: 0; left: 50%; height: 100%; display: flex; transition: transform var(--wd, 300ms) var(--we, cubic-bezier(0, 0, .3, 1)); }
+.wheel button { flex: none; width: 80px; height: 100%; border: 0; border-radius: 12px; background: none; color: inherit; font: var(--ww, 400) var(--ws, 16px)/1 var(--wf, var(--text)); font-variant-numeric: tabular-nums; cursor: pointer;
+  transition: transform var(--wd, 300ms) var(--we, cubic-bezier(0, 0, .3, 1)), opacity var(--wd, 300ms) var(--we, cubic-bezier(0, 0, .3, 1)); }
+.wheel button:focus-visible { outline: 2px solid #8000ff; outline-offset: -6px; }
+/* Top of the curve panel: drops in once a handle leaves the Headout curve or the duration leaves the Headout duration */
+.nudge { position: absolute; left: 50%; top: 12px; transform: translate(-50%, 0); }
+.nudge { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px 0 14px; border-radius: 100px; background: var(--white); font: 300 13px/1 var(--text); color: var(--g700); white-space: nowrap;
+  opacity: 0; visibility: hidden; transform: translate(-50%, -16px); transition: opacity 150ms cubic-bezier(.7, 0, 1, 1), transform 150ms cubic-bezier(.7, 0, 1, 1), visibility 0s 150ms; }
+.nudge.on { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition: opacity 250ms cubic-bezier(0, 0, .3, 1) 100ms, transform 250ms cubic-bezier(0, 0, .3, 1) 100ms; }
+.nudge svg { flex: none; color: var(--ink); }
+.nudge button { padding: 4px 0; border: 0; background: none; font: 400 13px/1 var(--text); color: var(--ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.nudge button:focus-visible { outline: 2px solid #8000ff; outline-offset: 2px; border-radius: 4px; }
+@media (prefers-reduced-motion: reduce) { .nudge, .nudge.on { transform: translate(-50%, 0); } .wheel-track, .wheel button { transition: none; } }
+/* opens the Graph style panel */
+.gs-open { position: absolute; top: 12px; right: 12px; width: 32px; height: 32px; display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; color: var(--g600); cursor: pointer; }
+.gs-open:hover, .gs-open[aria-expanded="true"] { background: rgba(128, 128, 128, .14); color: var(--ink); }
+.gs-open:focus-visible { outline: 2px solid #8000ff; outline-offset: 2px; }
+.knob { cursor: grab; outline: none; }
+.knob.drag { cursor: grabbing; }
+.knob .hit { fill: transparent; }
+.tag-t { font: 500 14px var(--text); fill: #000000; }
+#svg [data-g] { transition: opacity .15s; }
+#svg .lo { opacity: .12; }   /* hovering a Graph style group fades everything else in the graph */
+
+/* Graph style panel: one card per part of the graph, back to front; every card lists shape, then stroke, then colour */
+.tune.gs { display: block; }
+.gs-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+.gs-head h3 { margin: 0; font-weight: 400; }
+.gs-head p { margin: 4px 0 0; font-size: 13px; color: var(--g700); }
+.gs-acts { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.gs-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.gc { display: flex; flex-direction: column; gap: 12px; min-width: 0; padding: 16px; border-radius: 16px; background: var(--white); border: 1px solid transparent; transition: border-color .15s; }
+.gc:hover, .gc:focus-within { border-color: var(--g300); }
+.gc header { display: flex; align-items: baseline; gap: 8px; }
+.gc h4 { margin: 0; font: 500 14px var(--text); color: var(--ink); }
+.gc header .lbl { margin-left: auto; }
+.gc .hint { margin: -8px 0 2px; font-size: 12px; color: var(--g600); }
+.gc .tr .pills { background: var(--g100); }
+.gc .pill { height: 28px; padding: 0 10px; font-size: 12px; }
+.tr.tr--c { grid-template-columns: 1fr auto auto; }
+.tr input[type="color"] { width: 28px; height: 28px; padding: 0; border: 1px solid var(--g300); border-radius: 8px; background: none; cursor: pointer; }
+.tr input[type="color"]::-webkit-color-swatch-wrapper { padding: 2px; } .tr input[type="color"]::-webkit-color-swatch { border: 0; border-radius: 5px; }
+@media (max-width: 1000px) { .gs-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 620px) { .gs-grid { grid-template-columns: 1fr; } }
+
+.embed body { margin: 0; padding: 0; background: transparent; }
+.embed .cap, .embed .tune:not(.gs) { display: none; }
+.cap { max-width: 1038px; margin: 16px auto 0; font-size: 13px; line-height: 1.5; color: var(--g700); }
+.cap b { font-weight: 500; color: var(--ink); }
+
+.tune { max-width: 1038px; margin: 24px auto 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 32px; padding: 24px 32px; border-radius: 24px; background: var(--g100); }
+.tg { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.tg h3 { margin: 0 0 2px; font-weight: 400; }
+.tg--end { grid-column: 1 / -1; flex-direction: row; justify-content: flex-end; }
+.tr { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 6px 12px; font-size: 13px; color: var(--g700); }
+.tr .pills { background: var(--white); justify-self: end; }
+.tr output { font-variant-numeric: tabular-nums; color: var(--ink); font-size: 12px; }
+.tr input[type="range"] { grid-column: 1 / -1; width: 100%; margin: 0; accent-color: var(--g900); }
+@media (max-width: 1000px) { .tune { grid-template-columns: 1fr; padding: 20px; } }
+
+@media (max-width: 1000px) {
+  .body { flex-direction: column; align-items: center; }
+  .display { width: 100%; flex-basis: auto; height: 420px; }
+  .editor { flex: none; }   /* stacked: width and height come from Phone layout (applyLayout) */
+  .editor > svg { width: 100%; height: 100%; }
+}
+.curve-first .editor { order: -1; }   /* set only while stacked */
+@media (max-width: 520px) {
+  .card { padding: 20px 16px; }
+  .curve-opts { gap: 12px; }
+  .display { height: 340px; }
+  .pill { padding: 0 10px; }
+}
+/* The page is read-only: no Save and no graph settings button, only Copy settings. Values already saved for everyone still load. */
+#gs-save, #gs-open { display: none !important; }
+</style>
+
+<main class="card" id="ease">
+  <div class="controls">
+    <div class="curve-opts">
+      <span class="lbl" id="curve-lbl">Curve</span>
+      <div class="pills kinds" id="kinds" role="group" aria-labelledby="curve-lbl"><i class="kind-thumb" aria-hidden="true"></i>
+        <button type="button" class="pill" id="k-standard" data-kind="standard">Standard</button>
+        <button type="button" class="pill" id="k-enter" data-kind="enter">Enter</button>
+        <button type="button" class="pill" id="k-exit" data-kind="exit">Exit</button>
+        <button type="button" class="pill" id="k-magic" data-kind="magic">Magic</button>
+      </div>
+    </div>
+    <div class="copy-wrap"><button type="button" class="pill copy save" id="gs-save" hidden>Saved</button><button type="button" class="pill copy" id="copy">Copy settings</button></div>
+  </div>
+
+  <div class="body">
+    <div class="display">
+      <div class="stage" id="stage" data-mode="magic">
+        <canvas id="gl" aria-label="Headout blimp turning a full circle on the selected curve" role="img"></canvas>
+        <div class="track"></div>
+        <div class="dots" id="dots"><i></i><i></i><i></i></div>
+        <div class="phone-host" id="phone"></div>
+      </div>
+    </div>
+
+    <div class="editor">
+      <svg viewBox="0 0 356 450" id="svg" role="group" aria-label="Curve editor: drag the two handles, or focus one and use the arrow keys">
+        <rect id="box" data-g="box" stroke-linejoin="round" />
+        <g id="guides" data-g="guides" fill="none"></g>
+        <path id="ref" data-g="curve" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+        <path id="curve" data-g="curve" fill="none" stroke-linejoin="round" />
+        <line class="hl" data-g="arms" />
+        <line class="hl" data-g="arms" />
+        <rect class="anchor" data-g="anchors" pointer-events="none" />
+        <rect class="anchor" data-g="anchors" pointer-events="none" />
+        <g data-g="label" pointer-events="none"><path id="tag" /><text id="val" class="tag-t" dominant-baseline="central"></text></g>
+        <g class="knob" data-g="knobs" tabindex="0" role="slider" aria-label="First handle"><circle class="hit" /><rect class="kb" /></g>
+        <g class="knob" data-g="knobs" tabindex="0" role="slider" aria-label="Second handle"><circle class="hit" /><rect class="kb" /></g>
+      </svg>
+      <div class="nudge" id="nudge" role="status">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2 13C7 13 8 3 14 3"/><circle cx="2" cy="13" r="1.3" fill="currentColor" stroke="none"/><circle cx="14" cy="3" r="1.3" fill="currentColor" stroke="none"/></svg>
+        <span id="nudge-t">Exploring your own curve</span><button type="button" id="reset">Reset</button>
+      </div>
+      <div class="wheel" id="durs" role="radiogroup" aria-label="Duration"><div class="wheel-track"></div></div>
+      <button type="button" class="gs-open" id="gs-open" aria-expanded="false" aria-controls="gs" aria-label="Customize the graph" title="Customize the graph">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3 5h7M14 5h1M3 13h1M8 13h7"/><circle cx="12" cy="5" r="2"/><circle cx="6" cy="13" r="2"/></svg>
+      </button>
+    </div>
+  </div>
+</main>
+<p class="cap" id="cap"></p>
+<section class="tune gs" id="gs" aria-labelledby="gs-title" hidden></section>
+<section class="tune" id="tune" aria-label="Blimp controls"></section>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="blimp-src/blimp-model-kit.js"></script>
+<script src="easing-card-phone.js?v=exit-open-1"></script>
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s);
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+
+  // Headout tokens. Magic is the brand moment, so it gets brand-length timings (the Rive turn runs 1333 ms).
+  const PRESET = {
+    standard: { functional: [0.7, 0, 0.3, 1], expressive: [0.7, -0.3, 0.3, 1.3] },
+    enter: { functional: [0, 0, 0.3, 1], expressive: [0, 0, 0.3, 1.3] },
+    exit: { functional: [0.7, 0, 1, 1], expressive: [0.7, -0.3, 1, 1] },
+    magic: { functional: [0.7, 0, 0.3, 1], expressive: [0.7, -0.3, 0.3, 1.3] },
+  };
+  // durations on the wheel, per behaviour: UI tokens for enter/exit, a calmer range for the scroll, brand-length for Magic
+  const OWN_DUR = { standard: 800, enter: 300, exit: 200, magic: 1600 };   // the Headout duration of each behaviour; anything else is off-brand
+  const DURS = { standard: [300, 500, 800, 1200], enter: [200, 300, 500, 600], exit: [200, 300, 500, 600], magic: [1000, 1300, 1600, 2000, 2400] };
+  const st = document.documentElement.classList.contains('embed')
+    ? { kind: 'standard', feel: 'functional', base: 'functional', curve: [...PRESET.standard.functional], dur: 800 } // the motion page opens on a calm scroll
+    : { kind: 'magic', feel: 'expressive', base: 'expressive', curve: [...PRESET.magic.expressive], dur: 1600 }; // base: the preset Reset goes back to
+  const isMagic = () => st.kind === 'magic';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // cubic-bezier(x1, y1, x2, y2) as a function of time 0..1 (same maths as CSS: solve x for t, return y)
+  function bezier([x1, y1, x2, y2]) {
+    const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx;
+    const cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+    const X = (t) => ((ax * t + bx) * t + cx) * t, DX = (t) => (3 * ax * t + 2 * bx) * t + cx;
+    return (x) => {
+      if (x <= 0) return 0; if (x >= 1) return 1;
+      let t = x;
+      for (let i = 0; i < 8; i++) { const e = X(t) - x, d = DX(t); if (Math.abs(e) < 1e-6) break; if (Math.abs(d) < 1e-6) break; t -= e / d; }
+      if (t < 0 || t > 1 || Math.abs(X(t) - x) > 1e-4) { let lo = 0, hi = 1; for (let i = 0; i < 40; i++) { t = (lo + hi) / 2; if (X(t) < x) lo = t; else hi = t; } }
+      return ((ay * t + by) * t + cy) * t;
+    };
+  }
+  console.assert(Math.abs(bezier([0.42, 0, 0.58, 1])(0.5) - 0.5) < 1e-4 && Math.abs(bezier([0, 0, 1, 1])(0.3) - 0.3) < 1e-4, 'bezier self-check');
+
+  // ---------- graph style: how every part of the curve editor looks. The panel below the card edits it (standalone page only). ----------
+  // Lines are 'none' | 'solid' | 'dashed' | 'dotted'; sizes in px of the 356 x 450 editor; roundness 0 = square, 100 = circle.
+  const GS_PRESETS = {
+    minimal: { h: 170,
+      box: { r: 10, fill: 'none', fillColor: '#ffffff', line: 'none', w: 1, color: '#e2e2e2', panel: '#f8f8f8' },
+      guides: { line: 'solid', mid: 'on', ext: 56, fade: 'on', diag: 'none', w: 1, color: '#dddddd' },
+      curve: { line: 'solid', w: 3, color: '#222222' }, ghost: { on: 'on', w: 2, color: '#d6d6d6' },
+      arms: { line: 'solid', w: 1.5, color: '#222222' },
+      anchors: { size: 12, round: 30, fill: '#222222', sw: 0, stroke: '#222222' },
+      knobs: { size: 16, round: 30, fill: '#222222', sw: 0, stroke: '#222222' },
+      label: { mode: 'below', align: 'end', font: 'sans', weight: '400', style: 'normal', size: 13, track: 0, opacity: 70, color: '#222222', bg: '#f0f0f0', edge: 'bottom', format: 'plain', rev: 2 },
+      wheel: { font: 'sans', weight: '400', size: 16 } },
+    purple: { h: 170,
+      box: { r: 10, fill: 'none', fillColor: '#ffffff', line: 'none', w: 1, color: '#e2e2e2', panel: '#f8f8f8' },
+      guides: { line: 'solid', mid: 'on', ext: 56, fade: 'on', diag: 'none', w: 1, color: '#e3d6f5' },
+      curve: { line: 'solid', w: 3, color: '#8000ff' }, ghost: { on: 'on', w: 2, color: '#ddd0f0' },
+      arms: { line: 'solid', w: 1.5, color: '#8000ff' },
+      anchors: { size: 12, round: 30, fill: '#8000ff', sw: 0, stroke: '#8000ff' },
+      knobs: { size: 16, round: 30, fill: '#8000ff', sw: 0, stroke: '#8000ff' },
+      label: { mode: 'below', align: 'end', font: 'sans', weight: '400', style: 'normal', size: 13, track: 0, opacity: 85, color: '#8000ff', bg: '#f0f0f0', edge: 'bottom', format: 'plain', rev: 2 },
+      wheel: { font: 'sans', weight: '400', size: 16 } },
+    dark: { h: 170,   // the reference screenshot: dark panel, one blue for everything
+      box: { r: 10, fill: 'none', fillColor: '#ffffff', line: 'none', w: 1, color: '#e2e2e2', panel: '#1d1b1b' },
+      guides: { line: 'solid', mid: 'on', ext: 56, fade: 'on', diag: 'none', w: 1, color: '#3e4f7d' },
+      curve: { line: 'solid', w: 2.5, color: '#6f9cff' }, ghost: { on: 'on', w: 2, color: '#3a3a44' },
+      arms: { line: 'solid', w: 1.5, color: '#6f9cff' },
+      anchors: { size: 16, round: 30, fill: '#6f9cff', sw: 0, stroke: '#6f9cff' },
+      knobs: { size: 16, round: 30, fill: '#6f9cff', sw: 0, stroke: '#6f9cff' },
+      label: { mode: 'below', align: 'end', font: 'sans', weight: '500', style: 'normal', size: 13, track: 0, opacity: 100, color: '#6f9cff', bg: '#2a2a2a', edge: 'bottom', format: 'plain', rev: 2 },
+      wheel: { font: 'sans', weight: '400', size: 16 } },
+    previous: { h: 190.4,   // the Figma card 14036:503 look, before the minimal pass
+      box: { r: 10, fill: 'color', fillColor: '#ffffff', line: 'solid', w: 1.25, color: '#e2e2e2', panel: '#f8f8f8' },
+      guides: { line: 'none', mid: 'off', ext: 0, fade: 'on', diag: 'dashed', w: 1.25, color: '#e2e2e2' },
+      curve: { line: 'dashed', w: 3, color: '#222222' }, ghost: { on: 'on', w: 2, color: '#bdbdbd' },
+      arms: { line: 'solid', w: 1.25, color: '#444444' },
+      anchors: { size: 0, round: 100, fill: '#222222', sw: 0, stroke: '#222222' },
+      knobs: { size: 13.5, round: 100, fill: '#ffffff', sw: 2.5, stroke: '#222222' },
+      label: { mode: 'tag', align: 'start', font: 'sans', weight: '500', style: 'normal', size: 14, track: 0, opacity: 100, color: '#000000', bg: '#f0f0f0', edge: 'bottom', format: 'plain', rev: 2 },
+      wheel: { font: 'sans', weight: '400', size: 16 } },
+  };
+  const GS_KEY = 'ho-easing-graph-style', embed = document.documentElement.classList.contains('embed');
+  let gs = structuredClone(GS_PRESETS.minimal);
+  const mergeGS = (saved) => { if (saved?.box) Object.keys(gs).forEach((k) => (gs[k] = typeof gs[k] === 'object' ? { ...gs[k], ...saved[k] } : saved[k] ?? gs[k])); if (saved?.box && saved.label?.rev !== 2) gs.label.font = 'sans'; };   // saves from before rev 2 had the Values in DM Mono; Halyard Text now, and a font picked and saved from here on is kept
+  try { mergeGS(JSON.parse(localStorage.getItem(GS_KEY))); } catch {}
+  // the touch circle that shows where a scene is interactive (drawn by easing-card-phone.js): diameter in px on screen, opacity in %
+  const touch = { size: 28, opacity: 15, color: '#000000', stroke: 1.5, strokeColor: '#ffffff' };   // stroke: ring width in px on screen
+  // when the card stacks (phones): which panel comes first, and the curve panel's size in px (width is capped to the screen)
+  const layout = { order: 'curve', w: 356, h: 320 };
+  // the Enter scene (easing-card-phone.js reads it every frame): page and sheet lifts in screen pt, wait / tap / clear in ms, backdrop in %
+  const ENT = { pageLift: [0, 80, 1, ' pt', 24], sheetLift: [0, 80, 1, ' pt', 24], dim: [0, 90, 1, '%', 60], lead: [450, 2000, 50, ' ms', 700], wait: [0, 300, 10, ' ms', 0], clear: [0, 300, 10, ' ms', 150] };
+  const ent = Object.fromEntries(Object.entries(ENT).map(([k, r]) => [k, r[4]]));
+
+  // ---------- curve editor: box 280.8 wide at x 37.6, centred on y 212 (pills above, values and durations below); height from the style ----------
+  const svg = $('#svg'), knobs = [...svg.querySelectorAll('.knob')], hls = [...svg.querySelectorAll('.hl')], anchors = [...svg.querySelectorAll('.anchor')];
+  let PW = 356, PH = 450, BW = 280.8, BC = 212, fitH = Infinity;   // panel size and graph box; applyLayout changes them when the card stacks
+  const BX = 37.6, GH = () => Math.min(gs.h, fitH), BT = () => BC - GH() / 2;   // at 170 high, a 1.3 overshoot still clears the pills and a −0.3 dip clears the values
+  const PX = (u) => BX + u * BW, PY = (v) => BT() + GH() - v * GH();
+  const dash = (line, w) => (line === 'dashed' ? `${Math.max(4, w * 2.4)} ${Math.max(3, w * 1.7)}` : line === 'dotted' ? `0 ${Math.max(3, w * 2.4)}` : '');
+  const attrs = (el, o) => Object.entries(o).forEach(([k, v]) => (v === '' || v == null ? el.removeAttribute(k) : el.setAttribute(k, v)));
+  const stroke = (el, line, w, color) => attrs(el, { stroke: line === 'none' ? 'none' : color, 'stroke-width': w, 'stroke-dasharray': dash(line, w), 'stroke-linecap': line === 'dotted' ? 'round' : 'butt' });
+  const shape = (el, o) => attrs(el, { x: -o.size / 2, y: -o.size / 2, width: o.size, height: o.size, rx: (o.size / 2) * (o.round / 100), fill: o.fill, stroke: o.sw ? o.stroke : 'none', 'stroke-width': o.sw });
+
+  // the static look of the graph; draw() places the moving parts
+  function styleGraph() {
+    const b = gs.box, g = gs.guides, top = BT(), bot = top + GH();
+    svg.parentElement.style.background = b.panel;
+    attrs($('#box'), { x: BX, y: top, width: BW, height: GH(), rx: b.r, fill: b.fill === 'none' ? 'none' : b.fillColor });
+    stroke($('#box'), b.line, b.w, b.color);
+    const e = g.ext, eh = Math.min(e, BX - 2), L = [];   // [x1, y1, x2, y2, line style, reach past the box]; sideways only as far as the panel
+    [0, 1].forEach((u) => L.push([PX(u), top - e, PX(u), bot + e, g.line, e]));
+    [0, ...(g.mid === 'on' ? [0.5] : []), 1].forEach((v) => L.push([BX - eh, PY(v), BX + BW + eh, PY(v), g.line, eh]));
+    L.push([PX(0), PY(0), PX(1), PY(1), g.diag, 0]);
+    const lines = L.filter((l) => l[4] !== 'none');
+    // Fade out: past the box each line dissolves from its colour to nothing (so into any background), along its own length
+    const fades = g.fade === 'on' && e > 0;
+    const grad = ([x1, y1, x2, y2, , r], i) => {
+      const f = r / Math.hypot(x2 - x1, y2 - y1), st = (o, a) => `<stop offset="${o}" stop-color="${g.color}" stop-opacity="${a}"/>`;
+      return `<linearGradient id="gf${i}" gradientUnits="userSpaceOnUse" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}">${st(0, 0)}${st(f * 0.5, 0.45)}${st(f, 1)}${st(1 - f, 1)}${st(1 - f * 0.5, 0.45)}${st(1, 0)}</linearGradient>`;
+    };
+    $('#guides').innerHTML = (fades ? `<defs>${lines.map((l, i) => (l[5] ? grad(l, i) : '')).join('')}</defs>` : '')
+      + lines.map(([x1, y1, x2, y2]) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" />`).join('');
+    $('#guides').querySelectorAll('line').forEach((el, i) => { stroke(el, lines[i][4], g.w, g.color); if (fades && lines[i][5] && lines[i][4] !== 'none') el.setAttribute('stroke', `url(#gf${i})`); });
+    stroke($('#curve'), gs.curve.line, gs.curve.w, gs.curve.color);
+    stroke($('#ref'), gs.ghost.on === 'on' ? 'solid' : 'none', gs.ghost.w, gs.ghost.color);
+    hls.forEach((l) => stroke(l, gs.arms.line, gs.arms.w, gs.arms.color));
+    anchors.forEach((a, i) => { shape(a, gs.anchors); a.setAttribute('transform', `translate(${PX(i)} ${PY(i)})`); a.style.display = gs.anchors.size ? '' : 'none'; });
+    knobs.forEach((k) => { shape(k.querySelector('.kb'), gs.knobs); k.querySelector('.hit').setAttribute('r', Math.max(18, gs.knobs.size / 2 + 6)); }); // 36 px touch target at least
+    const R = BX + BW, tw = 126.4, th = 40, r2 = Math.min(b.r, th / 2);
+    attrs($('#tag'), { d: `M${R} ${bot - th}V${bot - r2}a${r2} ${r2} 0 0 1 -${r2} ${r2}H${R - tw}V${bot - th + 10}a10 10 0 0 1 10 -10Z`, fill: gs.label.bg });
+    $('#tag').style.display = gs.label.mode === 'tag' ? '' : 'none';
+    const lb = gs.label, ax = { start: BX, middle: BX + BW / 2, end: BX + BW }[lb.align];
+    const inset = lb.edge === 'inside' ? 8 : 0, ty = { bottom: bot + 22, top: top - 22, inside: bot - 14 }[lb.edge] ?? bot + 22;   // Edge: under the graph, above it, or inside its bottom edge; Align picks the corner
+    attrs($('#val'), lb.mode === 'tag' ? { x: R - tw / 2, y: bot - th / 2, 'text-anchor': 'middle' } : { x: ax + (lb.align === 'start' ? inset : lb.align === 'end' ? -inset : 0), y: ty, 'text-anchor': lb.align });
+    Object.assign($('#val').style, { fill: lb.color, display: lb.mode === 'none' ? 'none' : '', opacity: lb.opacity / 100, fontFamily: lb.font === 'mono' ? 'var(--mono)' : 'var(--text)',
+      fontWeight: lb.weight, fontStyle: lb.style, fontSize: lb.size + 'px', letterSpacing: lb.track + 'px' });
+    $('#durs').style.color = gs.label.color;   // the duration wheel reads in the Values colour
+    const wh = gs.wheel, dst = $('#durs').style;
+    dst.setProperty('--wf', wh.font === 'mono' ? 'var(--mono)' : 'var(--text)'); dst.setProperty('--ww', wh.weight); dst.setProperty('--ws', wh.size + 'px');
+  }
+  const Y0 = -0.5, Y1 = 1.5;
+  const pathOf = ([x1, y1, x2, y2]) => `M${PX(0)} ${PY(0)}C${PX(x1)} ${PY(y1)} ${PX(x2)} ${PY(y2)} ${PX(1)} ${PY(1)}`;
+  const num = (n) => { const s = String(Math.round(n * 100) / 100).replace(/^(-?)0\./, '$1.'); return s.replace('-', '−'); };
+  // the values under the graph: 0.7, 0, 0.3, 1. Two decimals at most, no trailing zeros; a third decimal only when the handle really sits there
+  const plain = (n) => { const r = Math.round(n * 100) / 100; return String(Math.abs(n - r) > 0.0005 ? Math.round(n * 1000) / 1000 : r); };
+  const css = (c) => `cubic-bezier(${c.map((n) => Math.round(n * 100) / 100).join(', ')})`;
+
+  // Switching tabs, the handles glide to the new curve instead of snapping: vis / visRef are the curves on screen meanwhile.
+  let vis = null, visRef = null;
+  function paintCurve() {
+    const c = vis || st.curve; // the faint curve is the Headout curve: hidden under yours until you move a handle
+    $('#curve').setAttribute('d', pathOf(c));
+    $('#ref').setAttribute('d', pathOf(visRef || PRESET[st.kind][st.base]));
+    [[0, 0, c[0], c[1]], [1, 1, c[2], c[3]]].forEach(([ax, ay, hx, hy], i) => {
+      Object.entries({ x1: PX(ax), y1: PY(ay), x2: PX(hx), y2: PY(hy) }).forEach(([k, v]) => hls[i].setAttribute(k, v));
+      knobs[i].setAttribute('transform', `translate(${PX(hx)} ${PY(hy)})`);
+      knobs[i].setAttribute('aria-valuetext', `time ${num(hx)}, progress ${num(hy)}`);
+    });
+    const cv = st.curve;   // the numbers show the picked curve right away; only the drawing glides
+    $('#val').textContent = gs.label.mode === 'below' ? (gs.label.format === 'css' ? `cubic-bezier(${cv.map(plain).join(', ')})` : cv.map(plain).join(', ')) : `(${cv.map(num).join(', ')})`;
+  }
+  function draw() {
+    paintCurve();
+    const offCurve = !st.feel, offDur = st.dur !== OWN_DUR[st.kind];   // the pop-up drops in for a changed curve and/or a changed duration
+    $('#nudge-t').textContent = offCurve ? 'Exploring your own curve' : 'This is not our thing.';
+    $('#nudge').classList.toggle('on', offCurve || offDur);
+    document.querySelectorAll('[data-kind]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.kind === st.kind));
+    moveThumb();
+    const durs = DURS[st.kind], box = $('#durs'), track = box.firstElementChild;
+    if (box.dataset.set !== String(durs)) {
+      box.dataset.set = String(durs);
+      track.innerHTML = durs.map((d) => `<button type="button" role="radio" id="d-${d}" data-dur="${d}">${d} ms</button>`).join('');
+    }
+    const at = durs.reduce((b, d, i) => (Math.abs(d - st.dur) < Math.abs(durs[b] - st.dur) ? i : b), 0);   // nearest, for durations set by the blimp panel slider
+    track.style.transform = `translateX(${-(at + 0.5) * 80}px)`;   // 80 = one button
+    track.querySelectorAll('[data-dur]').forEach((b, i) => {
+      const d = Math.abs(i - at);
+      b.setAttribute('aria-checked', d === 0); b.tabIndex = d === 0 ? 0 : -1;
+      b.style.opacity = [1, 0.4, 0.16, 0.06][Math.min(d, 3)]; b.style.transform = d ? 'scale(.82)' : 'none';
+    });
+    $('#stage').dataset.mode = isMagic() ? 'magic' : phone.has(st.kind) ? 'phone' : 'ui';
+    phone.show(st.kind);
+    $('#cap').innerHTML = CAPS[st.kind] || (isMagic()
+      ? '<b>Magic.</b> The blimp flies one loop and turns a full 360° on the curve above: the handles set how slowly it starts, how fast it whips round and how far it swings past before it settles. The orbit, the drop in size at the far side and the lean are taken from the turn in ho_hp_logo_anim.riv.'
+      : '<b>' + st.kind[0].toUpperCase() + st.kind.slice(1) + '.</b> The dots travel the curve at the chosen duration. Drag a handle and it plays again when you let go.');
+  }
+
+  document.querySelectorAll('[data-kind]').forEach((b) => b.addEventListener('click', () => {
+    const was = isMagic(), from = [...(vis || st.curve)], refFrom = [...(visRef || PRESET[st.kind][st.base])];
+    st.kind = b.dataset.kind; st.feel = st.base = st.kind === 'magic' ? 'expressive' : 'functional';
+    st.curve = [...PRESET[st.kind][st.feel]];
+    st.dur = OWN_DUR[st.kind]; // the code's own durations: modal/sheet enter 300, modal exit 200
+    morph(from, refFrom); draw(); play();
+    take.t0 += startDelay[st.kind] || 0;   // the demo waits this long after the scene arrives (Start delay setting)
+  }));
+  // Everything that animates when you switch tabs has its own timing box in the settings panel: Animate on/off, duration and
+  // cubic-bezier(in, 0, 1 − out, 1) from Ease in / Ease out %. Off (or duration 0) = it jumps straight to the new state.
+  const TIMING_KEY = 'ho-easing-timing-v5';   // v5: phone <-> MacBook moves like Standard <-> Enter (on, same timing)
+  const T = {
+    handles: { on: true, ms: 900, in: 0, out: 75 },    // the curve handles gliding to the next curve (ease-in 0: they move on the click)
+    tabs: { on: true, ms: 900, in: 75, out: 75 },      // the tab highlight sliding to the picked tab
+    wheel: { on: true, ms: 300, in: 0, out: 70 },      // the duration wheel scrolling to the next tab's duration
+    phone: { on: true, ms: 1200, in: 75, out: 75 },    // the phone travelling between Standard and Enter framings
+    device: { on: true, ms: 1200, in: 75, out: 75, leave: 30, arrive: 30 },   // phone <-> MacBook (Standard / Enter <-> Exit): the same camera move and match cut as Standard <-> Enter; off = jump
+  };
+  const takeT = (src) => { if (src) Object.keys(T).forEach((k) => Object.keys(T[k]).forEach((f) => { const v = src[k]?.[f]; if (typeof v === typeof T[k][f] && (typeof v !== 'number' || (v >= 0 && v <= (f === 'ms' ? 3000 : 100)))) T[k][f] = v; })); };
+  try { const v5 = localStorage.getItem(TIMING_KEY); if (v5) takeT(JSON.parse(v5)); else { const old = JSON.parse(localStorage.getItem('ho-easing-timing-v4') || localStorage.getItem('ho-easing-timing-v3')); if (old) delete old.device; takeT(old); } } catch {}
+  const saveT = () => { try { localStorage.setItem(TIMING_KEY, JSON.stringify(T)); } catch {} };
+  const msOf = (t) => (t.on && !reduce ? t.ms : 0);
+  const cssEase = (t) => `cubic-bezier(${t.in / 100}, 0, ${1 - t.out / 100}, 1)`;
+  let morphRaf = 0;
+  // Start delay: after you switch to a tab and its scene has arrived, how long the demo holds on its first frame before playing
+  const DELAY_KEY = 'ho-easing-start-delay';
+  const startDelay = { standard: 300, enter: 300, exit: 300, magic: 600 };
+  try { const d = JSON.parse(localStorage.getItem(DELAY_KEY)); if (d) Object.keys(startDelay).forEach((k) => { if (Number.isFinite(d[k])) startDelay[k] = d[k]; }); } catch {}
+  const saveDelay = () => { try { localStorage.setItem(DELAY_KEY, JSON.stringify(startDelay)); } catch {} };
+  // the tab highlight slides from the old tab to the new one, with the text colour crossing over, on the handles' timing
+  let thumbKind = null;
+  function moveThumb() {
+    const th = $('.kind-thumb'), btn = $('#k-' + st.kind), to = { transform: `translateX(${btn.offsetLeft}px)`, width: btn.offsetWidth + 'px' };
+    const first = thumbKind === null || !btn.offsetWidth;
+    if (thumbKind === st.kind && !first) return;
+    thumbKind = st.kind;
+    const from = { transform: getComputedStyle(th).transform, width: getComputedStyle(th).width };
+    Object.assign(th.style, to);
+    const ms = first ? 0 : msOf(T.tabs);   // the first placement, Animate off and reduced motion jump
+    const easing = ms ? cssEase(T.tabs) : '';
+    if (ms) th.animate([from, to], { duration: ms, easing });
+    document.querySelectorAll('#kinds .pill').forEach((b) => (b.style.transition = ms ? `color ${ms}ms ${easing}` : ''));
+  }
+  addEventListener('resize', () => { thumbKind = null; moveThumb(); });
+  document.fonts?.ready.then(() => { thumbKind = null; moveThumb(); });   // tab widths change once Halyard loads
+
+  function morph(from, refFrom) {
+    cancelAnimationFrame(morphRaf);
+    vis = visRef = null;
+    const ms = msOf(T.handles);
+    if (!ms) return;
+    const t0 = performance.now(), to = st.curve, refTo = PRESET[st.kind][st.base];
+    const lerp = (a, b, e) => a + (b - a) * e, ease = bezier([T.handles.in / 100, 0, 1 - T.handles.out / 100, 1]);
+    const step = () => {
+      // performance.now(), not the frame's timestamp: inside the motion page's iframe Chrome stamps frames on the parent page's
+      // clock (here ~1.3 s off), which held the handles still for that long after the click
+      const u = clamp((performance.now() - t0) / ms), e = ease(u);
+      vis = from.map((v, i) => lerp(v, to[i], e));
+      visRef = refFrom.map((v, i) => lerp(v, refTo[i], e));
+      if (u >= 1 || st.curve !== to) vis = visRef = null; // done, or a handle was grabbed / another tab picked
+      paintCurve();
+      if (vis) morphRaf = requestAnimationFrame(step);
+    };
+    vis = from; visRef = refFrom; morphRaf = requestAnimationFrame(step);
+  }
+  $('#reset').addEventListener('click', () => { const from = [...(vis || st.curve)]; st.feel = st.base; st.dur = OWN_DUR[st.kind]; st.curve = [...PRESET[st.kind][st.base]]; morph(from, [...PRESET[st.kind][st.base]]); draw(); play(); });
+  $('#durs').addEventListener('click', (e) => { const b = e.target.closest('[data-dur]'); if (!b) return; st.dur = Number(b.dataset.dur); draw(); play(); });
+  $('#durs').addEventListener('keydown', (e) => {   // radio group: arrows step through the durations
+    const durs = DURS[st.kind], step = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[e.key];
+    if (!step) return;
+    e.preventDefault(); st.dur = durs[clamp(durs.indexOf(st.dur) + step, 0, durs.length - 1)]; draw(); play(); $('#d-' + st.dur).focus();
+  });
+
+  const setHandle = (i, x, y) => { if (vis) { st.curve = [...vis]; cancelAnimationFrame(morphRaf); vis = visRef = null; } st.curve[i * 2] = clamp(x); st.curve[i * 2 + 1] = clamp(y, Y0, Y1); st.feel = ''; draw(); };
+  knobs.forEach((k, i) => {
+    k.addEventListener('pointerdown', (e) => { e.preventDefault(); k.setPointerCapture(e.pointerId); k.classList.add('drag'); k.focus({ preventScroll: true }); });
+    k.addEventListener('pointermove', (e) => {
+      if (!k.classList.contains('drag')) return;
+      const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+      setHandle(i, (p.x - BX) / BW, (BT() + GH() - p.y) / GH());
+    });
+    const up = () => { if (k.classList.contains('drag')) { k.classList.remove('drag'); play(); } };
+    k.addEventListener('pointerup', up); k.addEventListener('pointercancel', up);
+    k.addEventListener('keydown', (e) => {
+      const d = e.shiftKey ? 0.1 : 0.01, mv = { ArrowLeft: [-d, 0], ArrowRight: [d, 0], ArrowUp: [0, d], ArrowDown: [0, -d] }[e.key];
+      if (!mv) return;
+      e.preventDefault(); setHandle(i, st.curve[i * 2] + mv[0], st.curve[i * 2 + 1] + mv[1]); play();
+    });
+  });
+
+  $('#copy').addEventListener('click', async (e) => {
+    const b = e.currentTarget, text = `transition-timing-function: ${css(st.curve)};\ntransition-duration: ${st.dur}ms;`;
+    try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; b.setAttribute('aria-pressed', 'true'); }   // copied: the button turns black
+    catch { getSelection().selectAllChildren($('#val')); b.textContent = 'Press ⌘C to copy'; } // clipboard blocked: select the values instead
+    setTimeout(() => { b.textContent = 'Copy settings'; b.removeAttribute('aria-pressed'); }, 1600);
+  });
+
+  // ---------- tuning panel (below the card). Defaults are the Rive numbers. ----------
+  const DEF = { shade: 'flat', body: 'purps', soft: 0, size: 0.266, hold: 1500, speed: 1, lateral: 0.42, far: 63 / 137, lean: 6.4, swing: 0.3, wobble: 2.8, hover: 0.02 };
+  const cfg = { ...DEF };
+  const SEGS = { body: [['purps', 'Purple'], ['white', 'White']] };
+  // [key, label, min, max, step, format]
+  const SLIDERS = {
+    look: [['size', 'Blimp size', 0.2, 0.6, 0.01, (v) => Math.round(v * 100) + '% of box']],
+    timing: [['dur', 'Duration', 100, 3000, 50, (v) => v + ' ms'], ['hold', 'Pause between loops', 0, 4000, 100, (v) => v + ' ms'], ['speed', 'Playback speed', 0.1, 2, 0.05, (v) => v.toFixed(2) + '×']],
+    motion: [['lateral', 'Loop width', 0, 1.2, 0.01, (v) => v.toFixed(2) + ' blimp'], ['far', 'Size at far side', 0.2, 1, 0.01, (v) => Math.round(v * 100) + '%'], ['lean', 'Lean into speed', 0, 15, 0.1, (v) => v.toFixed(1) + '°'], ['swing', 'Swing past centre', 0, 1, 0.01, (v) => Math.round(v * 100) + '%'], ['wobble', 'Settle wobble', 1, 6, 0.1, (v) => v.toFixed(1) + ' Hz'], ['hover', 'Hover bob', 0, 0.08, 0.001, (v) => (v * 100).toFixed(1) + '%']],
+  };
+  const tune = $('#tune');
+  tune.innerHTML = [['look', 'Look'], ['timing', 'Timing'], ['motion', 'Motion']].map(([g, title]) => `<div class="tg"><h3 class="lbl">${title}</h3>${
+    g === 'look' ? Object.entries(SEGS).map(([k, opts]) => `<div class="tr"><span>Body</span><div class="pills" role="group" aria-label="${k}">${opts.map(([v, l]) => `<button type="button" class="pill" id="t-${k}-${v}" data-seg="${k}" data-v="${v}">${l}</button>`).join('')}</div></div>`).join('') : ''
+  }${SLIDERS[g].map(([k, l, a, b, s]) => `<label class="tr" for="t-${k}"><span>${l}</span><output id="o-${k}"></output><input type="range" id="t-${k}" data-k="${k}" min="${a}" max="${b}" step="${s}"></label>`).join('')}</div>`).join('')
+    + '<div class="tg tg--end"><button type="button" class="pill copy" id="t-reset">Reset to Rive values</button></div>';
+  const FMT = Object.fromEntries(Object.values(SLIDERS).flat().map(([k, , , , , f]) => [k, f]));
+  function syncTune() {
+    tune.querySelectorAll('[data-seg]').forEach((b) => b.setAttribute('aria-pressed', cfg[b.dataset.seg] === b.dataset.v));
+    tune.querySelectorAll('input[data-k]').forEach((i) => { const k = i.dataset.k, v = k === 'dur' ? st.dur : cfg[k]; i.value = v; $('#o-' + k).textContent = FMT[k](Number(v)); });
+    G?.kit.setLook({ shade: cfg.shade, body: cfg.body, soft: cfg.soft });
+  }
+  tune.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-seg]');
+    if (b) { cfg[b.dataset.seg] = b.dataset.v; syncTune(); }
+    if (e.target.id === 't-reset') { Object.assign(cfg, DEF); if (isMagic()) st.dur = 1600; draw(); syncTune(); resize(); play(); }
+  });
+  tune.addEventListener('input', (e) => {
+    const k = e.target.dataset.k; if (!k) return;
+    const v = Number(e.target.value);
+    if (k === 'dur') { st.dur = v; draw(); } else cfg[k] = v;
+    $('#o-' + k).textContent = FMT[k](v);
+    if (k === 'size') resize();
+    if (dotsAnim) dotsAnim.playbackRate = cfg.speed;
+  });
+  tune.addEventListener('change', (e) => { if (e.target.dataset.k === 'dur') play(); });
+
+  // ---------- Graph style panel. Groups run back to front, like layers: Graph, Guides, Curve, Handle lines, End points, Handles,
+  // Values. Inside each group the order is always shape -> stroke -> colour, so the same control sits in the same place. ----------
+  const LINES = [['none', 'None'], ['solid', 'Solid'], ['dashed', 'Dash'], ['dotted', 'Dot']];
+  const ONOFF = [['off', 'Off'], ['on', 'On']];
+  const px = (v) => +v.toFixed(2) + ' px', pc = (v) => Math.round(v) + '%';
+  const dot = (g) => [['range', g + '.size', 'Size', 0, 32, 0.5, px], ['range', g + '.round', 'Roundness', 0, 100, 1, pc], ['color', g + '.fill', 'Fill'],
+    ['range', g + '.sw', 'Stroke width', 0, 5, 0.25, px], ['color', g + '.stroke', 'Stroke colour']];
+  const GROUPS = [
+    ['box', 'Graph', 'The box the curve sits in', [['range', 'h', 'Height', 100, 280, 1, px], ['range', 'box.r', 'Corner radius', 0, 24, 1, px],
+      ['seg', 'box.fill', 'Fill', [['none', 'None'], ['color', 'Colour']]], ['color', 'box.fillColor', 'Fill colour'],
+      ['seg', 'box.line', 'Border', LINES], ['range', 'box.w', 'Border width', 0.5, 4, 0.25, px], ['color', 'box.color', 'Border colour'], ['color', 'box.panel', 'Background']]],
+    ['guides', 'Guides', 'Lines at the start, middle and end', [['seg', 'guides.line', 'Lines', LINES], ['seg', 'guides.mid', 'Halfway line', ONOFF],
+      ['seg', 'guides.diag', 'Linear diagonal', LINES], ['range', 'guides.ext', 'Reach past the box', 0, 160, 1, px], ['seg', 'guides.fade', 'Fade out', ONOFF], ['range', 'guides.w', 'Width', 0.5, 3, 0.25, px], ['color', 'guides.color', 'Colour']]],
+    ['curve', 'Curve', 'The motion itself, and the Headout curve behind it once you edit', [['seg', 'curve.line', 'Line', LINES.slice(1)], ['range', 'curve.w', 'Width', 1, 8, 0.25, px], ['color', 'curve.color', 'Colour'],
+      ['seg', 'ghost.on', 'Headout curve', ONOFF], ['range', 'ghost.w', 'Headout curve width', 1, 6, 0.25, px], ['color', 'ghost.color', 'Headout curve colour']]],
+    ['arms', 'Handle lines', 'From each end point to its handle', [['seg', 'arms.line', 'Line', LINES], ['range', 'arms.w', 'Width', 0.5, 4, 0.25, px], ['color', 'arms.color', 'Colour']]],
+    ['anchors', 'End points', 'Where the curve starts and ends. Fixed.', dot('anchors')],
+    ['knobs', 'Handles', 'The two you drag', dot('knobs')],
+    ['label', 'Values', 'The curve numbers and the duration wheel under them (it uses the same colour). Edge and Align pick where the numbers sit: below, above or inside the graph, at its left, middle or right.', [['seg', 'label.mode', 'Show', [['below', 'Text'], ['tag', 'Tag'], ['none', 'Off']]],
+      ['seg', 'label.edge', 'Edge', [['bottom', 'Below'], ['top', 'Above'], ['inside', 'Inside']]], ['seg', 'label.align', 'Align', [['start', 'Left'], ['middle', 'Centre'], ['end', 'Right']]],
+      ['seg', 'label.format', 'Format', [['plain', 'Numbers'], ['css', 'cubic-bezier']]], ['seg', 'label.font', 'Font', [['sans', 'Halyard Text'], ['mono', 'DM Mono']]],
+      ['seg', 'label.weight', 'Weight', [['300', 'Light'], ['400', 'Regular'], ['500', 'Medium']]], ['seg', 'label.style', 'Style', [['normal', 'Upright'], ['italic', 'Italic']]],
+      ['range', 'label.size', 'Size', 8, 20, 0.5, px], ['range', 'label.track', 'Letter spacing', -1, 3, 0.1, px], ['range', 'label.opacity', 'Opacity', 0, 100, 1, pc],
+      ['color', 'label.color', 'Text colour'], ['color', 'label.bg', 'Tag colour'],
+      ['seg', 'wheel.font', 'Duration font', [['sans', 'Halyard Text'], ['mono', 'DM Mono']]], ['seg', 'wheel.weight', 'Duration weight', [['300', 'Light'], ['400', 'Regular'], ['500', 'Medium']]],
+      ['range', 'wheel.size', 'Duration size', 10, 24, 0.5, px]]],
+  ];
+  const get = (k) => k.split('.').reduce((o, p) => o[p], gs);
+  const put = (k, v) => { const ks = k.split('.'), last = ks.pop(); ks.reduce((o, p) => o[p], gs)[last] = v; };
+  const id = (k) => 'g-' + k.replace('.', '-');
+  const gsEl = $('#gs');
+  gsEl.innerHTML = `<div class="gs-head"><div><h3 class="lbl" id="gs-title">Graph style</h3><p>Hover a group to see its part in the graph. Your changes stay in this browser.</p></div>
+    <div class="gs-acts"><div class="pills" role="group" aria-label="Start from">${[['minimal', 'Minimal'], ['purple', 'Purple'], ['dark', 'Dark'], ['previous', 'Previous']].map(([v, l]) => `<button type="button" class="pill" data-preset="${v}">${l}</button>`).join('')}</div>
+    <button type="button" class="pill copy" id="gs-copy">Copy style</button></div></div><div class="gs-grid">${GROUPS.map(([g, title, hint, rows], n) =>
+    `<section class="gc" data-for="${g}" role="group" aria-labelledby="gt-${g}"><header><h4 id="gt-${g}">${title}</h4><span class="lbl">${String(n + 1).padStart(2, '0')}</span></header><p class="hint">${hint}</p>${rows.map(([t, k, l, a, b, s]) =>
+      t === 'seg' ? `<div class="tr"><span id="${id(k)}-l">${l}</span><div class="pills" role="group" aria-labelledby="${id(k)}-l">${a.map(([v, vl]) => `<button type="button" class="pill" data-gk="${k}" data-v="${v}">${vl}</button>`).join('')}</div></div>`
+      : t === 'color' ? `<label class="tr tr--c" for="${id(k)}"><span>${l}</span><output id="${id(k)}-o"></output><input type="color" id="${id(k)}" data-gk="${k}"></label>`
+      : `<label class="tr" for="${id(k)}"><span>${l}</span><output id="${id(k)}-o"></output><input type="range" id="${id(k)}" data-gk="${k}" min="${a}" max="${b}" step="${s}"></label>`).join('')}</section>`).join('')}</div>`;
+  // Timing boxes: one per thing that animates on a tab switch
+  const BOXES = [
+    ['handles', 'Curve handles', 'The handles gliding to the next curve when you switch tabs or reset. Ease in 0 starts them moving on the click; a high ease in creeps at first and reads as a delay.'],
+    ['tabs', 'Tab highlight', 'The dark highlight sliding to the tab you pick.'],
+    ['wheel', 'Duration wheel', 'The ms values scrolling to the next tab’s duration.'],
+  ];
+  gsEl.querySelector('.gs-grid').insertAdjacentHTML('beforeend', BOXES.map(([k, title, hint], n) => `<section class="gc" data-for="" role="group" aria-labelledby="gt-${k}"><header><h4 id="gt-${k}">${title}</h4><span class="lbl">${String(GROUPS.length + 1 + n).padStart(2, '0')}</span></header>
+    <p class="hint">${hint} Off: it jumps straight to the new state.</p>
+    <div class="tr"><span id="tm-${k}-l">Animate</span><div class="pills" role="group" aria-labelledby="tm-${k}-l"><button type="button" class="pill" data-tm="${k}" data-on="1">On</button><button type="button" class="pill" data-tm="${k}" data-on="0">Off</button></div></div>
+    ${[['ms', 'Duration', 0, 3000, 50], ['in', 'Ease in', 0, 100, 1], ['out', 'Ease out', 0, 100, 1], ...(k === 'device' ? [['leave', 'Leaving device moves', 0, 100, 1], ['arrive', 'New device starts from', 0, 100, 1]] : [])].map(([f, l, a, b, st]) => `<label class="tr" for="tm-${k}-${f}"><span>${l}</span><output id="tm-${k}-${f}-o"></output><input type="range" id="tm-${k}-${f}" data-tm="${k}" data-f="${f}" min="${a}" max="${b}" step="${st}"></label>`).join('')}</section>`).join(''));
+  function syncT() {
+    BOXES.forEach(([k]) => {
+      const t = T[k];
+      gsEl.querySelectorAll(`button[data-tm="${k}"]`).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.on === '1' === t.on)));
+      ['ms', 'in', 'out', 'leave', 'arrive'].filter((f) => f in t).forEach((f) => { const i = $(`#tm-${k}-${f}`); i.value = t[f]; i.disabled = !t.on; i.parentElement.style.opacity = t.on ? '' : 0.45; $(`#tm-${k}-${f}-o`).textContent = t[f] + (f === 'ms' ? ' ms' : f === 'leave' || f === 'arrive' ? ' px' : '%'); });
+    });
+    const w = $('#durs').style, wm = msOf(T.wheel);
+    w.setProperty('--wd', wm + 'ms'); w.setProperty('--we', cssEase(T.wheel));
+  }
+  syncT();
+  gsEl.querySelectorAll('button[data-tm]').forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); T[b.dataset.tm].on = b.dataset.on === '1'; syncT(); saveT(); markDirty(b.dataset.tm); }));
+  gsEl.querySelectorAll('input[data-tm]').forEach((i) => i.addEventListener('input', (e) => { e.stopPropagation(); T[i.dataset.tm][i.dataset.f] = Number(i.value); syncT(); saveT(); markDirty(i.dataset.tm); }));
+  // Start delay section
+  const KINDS = [['standard', 'Standard'], ['enter', 'Enter'], ['exit', 'Exit'], ['magic', 'Magic']];
+  gsEl.querySelector('.gs-grid').insertAdjacentHTML('beforeend', `<section class="gc" data-for="" role="group" aria-labelledby="gt-delay"><header><h4 id="gt-delay">Start delay</h4><span class="lbl">${String(GROUPS.length + BOXES.length + 1).padStart(2, '0')}</span></header>
+    <p class="hint">After you switch to a tab and its scene has arrived, how long it holds still before the demo plays. Switch tabs to try it.</p>
+    ${KINDS.map(([k, l]) => `<label class="tr" for="sd-${k}"><span>${l}</span><output id="sd-${k}-o"></output><input type="range" id="sd-${k}" min="0" max="3000" step="50"></label>`).join('')}</section>`);
+  const syncDelay = () => KINDS.forEach(([k]) => { $('#sd-' + k).value = startDelay[k]; $('#sd-' + k + '-o').textContent = startDelay[k] + ' ms'; });
+  syncDelay();
+  KINDS.forEach(([k]) => $('#sd-' + k).addEventListener('input', (e) => { e.stopPropagation(); startDelay[k] = Number(e.target.value); syncDelay(); saveDelay(); markDirty('delay'); }));
+  // Touch circle: the dot that plays each demo's tap or drag (size in px on screen, opacity in %)
+  gsEl.querySelector('.gs-grid').insertAdjacentHTML('beforeend', `<section class="gc" data-for="" role="group" aria-labelledby="gt-touch"><header><h4 id="gt-touch">Touch circle</h4><span class="lbl">${String(GROUPS.length + BOXES.length + 2).padStart(2, '0')}</span></header>
+    <p class="hint">The light dot that shows where the demo taps or drags, so viewers see what they can touch. Opacity 0 hides it.</p>
+    <label class="tr" for="tc-size"><span>Size</span><output id="tc-size-o"></output><input type="range" id="tc-size" min="8" max="80" step="1"></label>
+    <label class="tr" for="tc-opacity"><span>Opacity</span><output id="tc-opacity-o"></output><input type="range" id="tc-opacity" min="0" max="100" step="1"></label>
+    <label class="tr tr--c" for="tc-color"><span>Fill colour</span><output id="tc-color-o"></output><input type="color" id="tc-color"></label>
+    <label class="tr" for="tc-stroke"><span>Stroke width</span><output id="tc-stroke-o"></output><input type="range" id="tc-stroke" min="0" max="6" step="0.25"></label>
+    <label class="tr tr--c" for="tc-strokeColor"><span>Stroke colour</span><output id="tc-strokeColor-o"></output><input type="color" id="tc-strokeColor"></label></section>`);
+  const TC = [['size', ' px'], ['opacity', '%'], ['color', ''], ['stroke', ' px'], ['strokeColor', '']];
+  const syncTouch = () => TC.forEach(([k, u]) => { $('#tc-' + k).value = touch[k]; $('#tc-' + k + '-o').textContent = touch[k] + u; });
+  syncTouch();
+  document.addEventListener('easing:settings', syncTouch);
+  TC.forEach(([k]) => $('#tc-' + k).addEventListener('input', (e) => { e.stopPropagation(); touch[k] = e.target.type === 'color' ? e.target.value : Number(e.target.value); syncTouch(); markDirty('touch'); }));
+  // Phone layout: order of the two panels and the curve panel's size, only while the card is stacked
+  gsEl.querySelector('.gs-grid').insertAdjacentHTML('beforeend', `<section class="gc" data-for="" role="group" aria-labelledby="gt-layout"><header><h4 id="gt-layout">Phone layout</h4><span class="lbl">${String(GROUPS.length + BOXES.length + 3).padStart(2, '0')}</span></header>
+    <p class="hint">When the card stacks (phones, narrow windows): which panel comes first, and the size of the curve panel. The graph shrinks to fit a shorter panel.</p>
+    <div class="tr"><span id="ly-order-l">Order</span><div class="pills" role="group" aria-labelledby="ly-order-l"><button type="button" class="pill" data-ly="curve">Curve first</button><button type="button" class="pill" data-ly="anim">Animation first</button></div></div>
+    <label class="tr" for="ly-w"><span>Curve width</span><output id="ly-w-o"></output><input type="range" id="ly-w" min="200" max="356" step="1"></label>
+    <label class="tr" for="ly-h"><span>Curve height</span><output id="ly-h-o"></output><input type="range" id="ly-h" min="240" max="450" step="1"></label></section>`);
+  // Enter scene: the page and the sheet are separate parts, each placed on its own; the sheet moves on the curve and duration above
+  gsEl.querySelector('.gs-grid').insertAdjacentHTML('beforeend', `<section class="gc" data-for="" role="group" aria-labelledby="gt-ent"><header><h4 id="gt-ent">Enter scene</h4><span class="lbl">${String(GROUPS.length + BOXES.length + 4).padStart(2, '0')}</span></header>
+    <p class="hint">The page and the sheet are separate parts. The sheet always starts hidden under the phone's bottom edge and its white always reaches the edge; it moves on the curve and duration above.</p>
+    ${[['pageLift', 'Page lift off the bottom'], ['sheetLift', 'Sheet content above the bottom'], ['dim', 'Backdrop darkness'], ['lead', 'Tap lands at'], ['wait', 'Sheet waits after the tap'], ['clear', 'Last sheet clears in']]
+      .map(([k, l]) => `<label class="tr" for="es-${k}"><span>${l}</span><output id="es-${k}-o"></output><input type="range" id="es-${k}" min="${ENT[k][0]}" max="${ENT[k][1]}" step="${ENT[k][2]}"></label>`).join('')}</section>`);
+  const syncEnt = () => Object.keys(ENT).forEach((k) => { $('#es-' + k).value = ent[k]; $('#es-' + k + '-o').textContent = ent[k] + ENT[k][3]; });
+  syncEnt();
+  document.addEventListener('easing:settings', syncEnt);
+  Object.keys(ENT).forEach((k) => {
+    $('#es-' + k).addEventListener('input', (e) => { e.stopPropagation(); ent[k] = Number(e.target.value); syncEnt(); markDirty('ent'); });
+    if (k === 'lead' || k === 'wait') $('#es-' + k).addEventListener('change', () => st.kind === 'enter' && play());   // timing: replay once, on release
+  });
+  const stacked = matchMedia('(max-width: 1000px)'), bodyEl = $('.body');
+  function applyLayout() {
+    const on = stacked.matches, room = Math.floor(bodyEl.clientWidth);
+    bodyEl.classList.toggle('curve-first', on && layout.order === 'curve');
+    PW = on ? Math.max(200, Math.min(layout.w, room)) : 356; PH = on ? layout.h : 450;
+    Object.assign(svg.parentElement.style, on ? { width: PW + 'px', height: PH + 'px' } : { width: '', height: '' });
+    svg.setAttribute('viewBox', `0 0 ${PW} ${PH}`);
+    $('#durs').style.top = PH - 54 + 'px';   // the duration wheel sits on the panel's bottom edge
+    BW = PW - 2 * BX;
+    // desktop keeps the Figma placement; stacked, the box centres between the top pill and the wheel, leaving room for a 1.3 overshoot and a −0.3 dip
+    [BC, fitH] = on ? [PH / 2 + 1, (PH - 126) / 1.6] : [212, Infinity];
+    gsEl.querySelectorAll('[data-ly]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.ly === layout.order)));
+    $('#ly-w').max = Math.max(200, Math.min(356, room)); $('#ly-w').value = PW; $('#ly-w-o').textContent = PW + ' px';
+    $('#ly-h').value = layout.h; $('#ly-h-o').textContent = layout.h + ' px';
+    styleGraph(); draw();
+  }
+  stacked.addEventListener('change', applyLayout);
+  let roomW = 0;
+  new ResizeObserver(() => { if (bodyEl.clientWidth !== roomW) { roomW = bodyEl.clientWidth; applyLayout(); } }).observe(bodyEl);
+  gsEl.querySelectorAll('[data-ly]').forEach((b) => b.addEventListener('click', (e) => { e.stopPropagation(); layout.order = b.dataset.ly; applyLayout(); markDirty('layout'); }));
+  ['w', 'h'].forEach((k) => $('#ly-' + k).addEventListener('input', (e) => { e.stopPropagation(); layout[k] = Number(e.target.value); applyLayout(); markDirty('layout'); }));
+  const GFMT = Object.fromEntries(GROUPS.flatMap((g) => g[3]).filter((r) => r[0] === 'range').map((r) => [r[1], r[6]]));
+  function syncGS() {
+    gsEl.querySelectorAll('button[data-gk]').forEach((b) => b.setAttribute('aria-pressed', get(b.dataset.gk) === b.dataset.v));
+    gsEl.querySelectorAll('input[data-gk]').forEach((i) => { const k = i.dataset.gk, v = get(k); i.value = v; $('#' + id(k) + '-o').textContent = GFMT[k] ? GFMT[k](Number(v)) : v; });
+    gsEl.querySelectorAll('[data-preset]').forEach((b) => b.setAttribute('aria-pressed', JSON.stringify(GS_PRESETS[b.dataset.preset]) === JSON.stringify(gs)));
+    styleGraph(); draw();
+    try { localStorage.setItem(GS_KEY, JSON.stringify(gs)); } catch {}
+  }
+  gsEl.addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-gk]'), pr = e.target.closest('[data-preset]');
+    if (b) { put(b.dataset.gk, b.dataset.v); syncGS(); markDirty('gs'); }
+    if (pr) { gs = structuredClone(GS_PRESETS[pr.dataset.preset]); syncGS(); markDirty('gs'); }
+  });
+  gsEl.addEventListener('input', (e) => { const k = e.target.dataset.gk; if (!k) return; put(k, e.target.type === 'range' ? Number(e.target.value) : e.target.value); syncGS(); markDirty('gs'); });
+  $('#gs-copy').addEventListener('click', async (e) => {
+    const b = e.currentTarget;
+    try { await navigator.clipboard.writeText(JSON.stringify(gs)); b.textContent = 'Copied'; } catch { b.textContent = 'Copy blocked'; }
+    setTimeout(() => (b.textContent = 'Copy style'), 1600);
+  });
+  // ---------- Save for everyone (top bar, next to Copy settings). On the Vercel site the panel's settings live in the site's shared
+  // store and load for every viewer, after any refresh, in any browser. Each section (graph style, each timing box, start delay,
+  // touch circle) is saved on its own, so saving yours never overwrites a section someone else changed. Elsewhere: this browser only. ----------
+  const SHARED = location.hostname.endsWith('.vercel.app'), saveBtn = $('#gs-save');
+  const SECTIONS = { gs: () => gs, ...Object.fromEntries(Object.keys(T).map((k) => [k, () => T[k]])), touch: () => touch, layout: () => layout, delay: () => startDelay, ent: () => ent };
+  const dirty = new Set();
+  saveBtn.hidden = !SHARED;
+  const showSave = (t) => { saveBtn.textContent = t || (dirty.size ? 'Save for everyone' : 'Saved'); saveBtn.setAttribute('aria-pressed', String(dirty.size > 0)); saveBtn.disabled = !dirty.size; };
+  showSave();
+  function markDirty(sec) { dirty.add(sec); showSave(); }
+  saveBtn.addEventListener('click', async () => {
+    const secs = [...dirty];
+    saveBtn.disabled = true; saveBtn.textContent = 'Saving…';
+    try {
+      for (const sec of secs) {
+        const r = await fetch('/api/state', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ op: 'set', c: 'settings', id: 'easing-' + sec, data: { v: SECTIONS[sec]() } }) });
+        if (!r.ok) throw new Error(r.status);
+        dirty.delete(sec);
+      }
+      showSave('Saved for everyone'); setTimeout(() => showSave(), 1800);
+    } catch { saveBtn.disabled = false; saveBtn.textContent = "Couldn't save. Try again"; }
+  });
+  (async () => {
+    if (!SHARED) return;
+    try {
+      const all = (await (await fetch('state.json')).json()).settings || {};
+      const old = all.easing || {};   // the first save format: one bundle
+      const got = (sec, legacy) => (dirty.has(sec) ? undefined : all['easing-' + sec]?.v ?? legacy);   // never undo what you already changed
+      const g = got('gs', old.gs); if (g) mergeGS(g);
+      takeT(Object.fromEntries(Object.keys(T).map((k) => [k, got(k)])));
+      const sd = got('delay');
+      if (sd) Object.keys(startDelay).forEach((k) => { if (Number.isFinite(sd[k]) && sd[k] >= 0 && sd[k] <= 3000) startDelay[k] = sd[k]; });
+      syncDelay();
+      const tc = got('touch', old.touch);
+      if (tc) Object.keys(touch).forEach((k) => { const v = tc[k]; if (typeof touch[k] === 'number' ? Number.isFinite(v) && v >= 0 : /^#[0-9a-f]{6}$/i.test(v)) touch[k] = v; });
+      const ly = got('layout');
+      if (ly) { if (ly.order === 'curve' || ly.order === 'anim') layout.order = ly.order; if (ly.w >= 200 && ly.w <= 356) layout.w = ly.w; if (ly.h >= 240 && ly.h <= 450) layout.h = ly.h; }
+      const es = got('ent');
+      if (es) Object.keys(ENT).forEach((k) => { const v = es[k]; if (Number.isFinite(v) && v >= ENT[k][0] && v <= ENT[k][1]) ent[k] = v; });
+      applyLayout(); syncT(); syncGS(); document.dispatchEvent(new Event('easing:settings'));   // the touch circle's sliders show the loaded values
+    } catch {}
+  })();
+
+  // the sliders button opens the panel. Inside the motion page the card asks its frame to grow to fit, and back to 580 when closed.
+  const fitFrame = () => { if (embed && parent !== window) parent.postMessage({ easingHeight: gsEl.hidden ? null : document.documentElement.scrollHeight }, '*'); };
+  new ResizeObserver(fitFrame).observe(document.documentElement);
+  const openGS = (on) => { gsEl.hidden = !on; $('#gs-open').setAttribute('aria-expanded', on); fitFrame(); };
+  $('#gs-open').addEventListener('click', () => openGS(gsEl.hidden));
+  if (!embed) openGS(true);
+  // hover or focus a group: everything else in the graph fades, so you can see which part it styles
+  const spot = (g) => svg.querySelectorAll('[data-g]').forEach((el) => el.classList.toggle('lo', !!g && el.dataset.g !== g));
+  gsEl.querySelectorAll('.gc').forEach((c) => {
+    c.addEventListener('pointerenter', () => spot(c.dataset.for)); c.addEventListener('pointerleave', () => spot(null));
+    c.addEventListener('focusin', () => spot(c.dataset.for)); c.addEventListener('focusout', () => spot(null));
+  });
+
+  // ---------- playback: one take, a hold, then again (on a clock that runs at the playback speed) ----------
+  let dotsAnim = null, vt = 0;
+  const CAPS = {
+    standard: '<b>Standard.</b> The home screen rows from the app, from your recording. The demo swipes glide on the curve and duration above. Your own finger gets the app’s real iOS physics: a flick slows by ×0.998 every millisecond (measured 0.99785 from the recording), a row pulled past its end stretches with iOS’s rubber band (0.55), and it springs back with ω = 10.8 rad/s. Drag either row yourself; it behaves the same way.',
+    enter: '<b>Enter.</b> Read more on an experience page opens the Highlights from guests sheet. Both are built from the site’s own code (espeon’s AI summary card and Swipesheet, eevee tokens), not from the recording. The sheet rises from under the bottom edge and the backdrop darkens to 60% black with it; on the site that runs 300 ms on functional.enter (0, 0, .3, 1), the curve and duration above. Move the page and the sheet with Enter scene in the settings. Tap Read more to play it again.',
+    exit: '<b>Exit.</b> Closing the photo gallery on a Headout experience page, taken from the live site: the gallery starts open, then the pointer clicks the close button. As on the site, the gallery slides out through the bottom edge of the window (translateY 0 → 100vh, no fade, no scale) with its 90% black backdrop staying until it has left; the site runs it in 500 ms on (.7, 0, .3, 1). Here it follows the curve and duration above. Click the close button to close it again.',
+  };
+  const take = { t0: 0, ease: bezier(st.curve), dur: st.dur };
+  // no device move between Standard / Enter / Exit (Karthig): always a straight cut to the next scene
+  const phone = window.PhoneScenes ? PhoneScenes.create($('#phone'), { now: () => vt, ease: () => bezier(st.curve), dur: () => st.dur, replay: () => play(), touch: () => touch, ent: () => ent, move: (phones) => { const t = phones ? T.phone : T.device; return { ms: 0, in: t.in, out: t.out, leave: t.leave, arrive: t.arrive }; } })
+    : { has: () => false, show() {}, play() {}, frame() {}, extra: () => 0, busy: () => false };
+  function play() {
+    take.t0 = vt; take.ease = bezier(st.curve); take.dur = st.dur;
+    if (phone.has(st.kind)) phone.play(take);
+    const dur = $('#t-dur'); if (dur) dur.value = st.dur, $('#o-dur').textContent = FMT.dur(st.dur);
+    if (!isMagic() && !phone.has(st.kind)) {
+      const stage = $('#stage'), dots = $('#dots'), from = 30, to = stage.clientWidth - 30 - dots.offsetWidth;
+      dotsAnim?.cancel();
+      dotsAnim = dots.animate([{ transform: `translateX(${from}px)` }, { transform: `translateX(${to}px)` }], { duration: st.dur, easing: css(st.curve), fill: 'forwards' });
+      dotsAnim.playbackRate = cfg.speed;
+    }
+  }
+
+  // ---------- Magic: the Rive turn (ho_hp_logo_anim.riv, Artboard 4 "Timeline 1"), rebuilt in 3D ----------
+  // In Rive the blimp plays its 360° turn (nested "linear", 0 -> 100% over frames 26-106) while the artboard moves it on a loop:
+  //   x  -6 -> +17 -> +2.5 -> -18 -> +9.6 -> 0   (right, far, left, then a swing past centre and back)
+  //   scale 137% -> 63% -> 137%                 (the far side of the loop, 46% of the near size)
+  //   tilt -6° -> -12° -> +5° -> 0° -> -6°       (leans back before the turn, into it at speed, nods as it settles)
+  // That is an orbit: the blimp flies a circle around a point behind it, its nose along the circle, so position, depth and
+  // heading all come from one angle. Here the angle is 360° x the curve, so the curve alone sets the timing; the lean and the
+  // swing past centre are springs fed by that motion (follow-through), so they grow when the curve stops hard.
+  const RIVE = { rest: 6 };
+  let G = null;
+  try {
+    const T = window.THREE;
+    const cv = $('#gl'), renderer = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
+    renderer.setClearColor(0xffffff, 0);
+    const scene = new T.Scene(), camera = new T.PerspectiveCamera(30, 1, 0.1, 500);
+    const kit = makeBlimpKit(T), L = kit.length;
+    const tilt = new T.Group(), body = kit.build();
+    tilt.add(body); scene.add(tilt);
+    G = { T, renderer, scene, camera, tilt, body, L, d0: 10, kit };
+  } catch (e) { console.warn(e); $('#stage').insertAdjacentHTML('beforeend', '<p class="note">The 3D blimp needs WebGL, which this browser has turned off.</p>'); }
+
+  function resize() {
+    if (!G) return;
+    const s = $('#stage'), w = Math.max(1, s.clientWidth), h = Math.max(1, s.clientHeight), a = w / h;
+    G.renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1)); G.renderer.setSize(w, h, false);
+    G.camera.aspect = a; G.camera.updateProjectionMatrix();
+    const fill = (a < 1.2 ? 1.3 : 1) * cfg.size; // blimp length as a share of the box width at rest
+    G.d0 = G.L / (fill * 2 * Math.tan((G.camera.fov * Math.PI) / 360) * a);
+    G.camera.position.set(0, 0, G.d0); G.camera.lookAt(0, 0, 0);
+  }
+  new ResizeObserver(resize).observe($('#stage'));
+
+  // damped spring step (semi-implicit Euler, sub-stepped so it stays stable at low frame rates)
+  const spring = (s, goal, hz, zeta, dt) => {
+    const w = 2 * Math.PI * hz, n = Math.ceil(dt / 0.004), h = dt / n;
+    for (let i = 0; i < n; i++) { s.v += (-w * w * (s.x - goal) - 2 * zeta * w * s.v) * h; s.x += s.v * h; }
+  };
+  const lean = { x: 0, v: 0 }, swing = { x: 0, v: 0 };
+  let last = performance.now(), prevVX = 0;
+
+  function frame(real) {
+    requestAnimationFrame(frame);
+    const dt = Math.max(0, Math.min(0.05, (real - last) / 1000)) * cfg.speed; last = real;   // the first frame in an iframe can read negative (see morph)
+    vt += dt * 1000;
+    if (!reduce && vt - take.t0 > take.dur + phone.extra() + cfg.hold && !phone.busy(vt)) play();
+    if (!isMagic()) { phone.frame(vt, take); return; }
+    if (!G) return;
+    const now = vt;
+    const D = take.dur / 1000, u = (now - take.t0) / 1000 / D, E = take.ease;
+    const p = u <= 0 ? 0 : u >= 1 ? 1 : E(u);
+    const h = 1e-3, speed = u > 0 && u < 1 ? (E(Math.min(1, u + h)) - E(Math.max(0, u - h))) / (Math.min(1, u + h) - Math.max(0, u - h)) : 0; // dp/du
+
+    // the orbit
+    const th = p * Math.PI * 2, c = (1 - Math.cos(th)) / 2, L = G.L, d0 = G.d0;
+    const depth = d0 * (1 / cfg.far - 1), lat = cfg.lateral * L * (1 + depth / (2 * d0)); // so the screen numbers match Rive's
+    const x = lat * Math.sin(th), z = -depth * c, yDip = -0.05 * L * c;
+
+    // follow-through: the swing past centre comes from the change in sideways speed; the lean follows the speed of the turn
+    const vX = lat * Math.cos(th) * 2 * Math.PI * speed / D;
+    swing.v -= cfg.swing * (vX - prevVX); prevVX = vX;
+    spring(swing, 0, cfg.wobble * 0.93, 0.4, dt);
+    const leanGoal = 22 * Math.tanh((cfg.lean * speed) / 22);
+    spring(lean, leanGoal, cfg.wobble, 0.42, dt);
+
+    const t = now / 1000, hover = cfg.hover * L * Math.sin(t * 2 * Math.PI * 0.55);
+    G.tilt.position.set(x + swing.x, yDip + hover, z);
+    G.body.rotation.y = th;
+    G.tilt.rotation.z = ((RIVE.rest - lean.x + 0.35 * Math.sin(t * 2 * Math.PI)) * Math.PI) / 180; // screen-plane tilt, as in Rive
+    G.renderer.render(G.scene, G.camera);
+  }
+
+  applyLayout(); syncGS(); resize(); syncTune(); play(); requestAnimationFrame(frame);
+})();
+</script>
+
+<style>
+/* Nudge: the next curve's label steps forward, the way our button labels do on rollover, to say "try this one too". */
+#kinds .pill .ndg { display: inline-block; }
+@keyframes nudge-go { 0% { opacity: 1; transform: none; } 42% { opacity: 0; transform: translateX(.45em) skewX(-16deg); } 43% { opacity: 0; transform: translateX(-.45em) skewX(-16deg); } 100% { opacity: 1; transform: none; } }
+#kinds .pill .ndg.is-go { animation: nudge-go 520ms cubic-bezier(.3, 0, .2, 1) both; }
+</style>
+<script>
+(function () {
+  var kinds = document.getElementById('kinds'); if (!kinds || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var pills = [].slice.call(kinds.querySelectorAll('.pill')), tried = {}, inView = false, timer = 0;
+  pills.forEach(function (b) { var s = document.createElement('span'); s.className = 'ndg'; s.textContent = b.textContent; b.textContent = ''; b.appendChild(s);
+    s.addEventListener('animationend', function () { s.classList.remove('is-go'); }); });
+  function cur() { return pills.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; })[0] || pills[0]; }
+  function nudge() { timer = 0; tried[cur().dataset.kind] = 1;
+    if (Object.keys(tried).length >= pills.length) return;                    // every curve has been looked at: stop asking
+    if (inView && !document.hidden) { var n = pills[(pills.indexOf(cur()) + 1) % pills.length]; n.firstChild.classList.add('is-go'); }
+    timer = setTimeout(nudge, 4500); }
+  function arm(ms) { clearTimeout(timer); timer = setTimeout(nudge, ms); }
+  kinds.addEventListener('click', function () { arm(3500); });
+  new IntersectionObserver(function (es) { inView = es[0].isIntersecting; if (inView && !timer) arm(2200); }, { threshold: 0.6 }).observe(kinds);
+})();
+</script>

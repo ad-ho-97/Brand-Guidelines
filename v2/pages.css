@@ -185,7 +185,7 @@
 .purpose-card .h3 { margin-top: var(--space-16); }
 .purpose-card .body { margin-top: var(--space-4); }
 @media (max-width: 1100px) { .grid-4 { grid-template-columns: 1fr 1fr; row-gap: var(--space-32); } }
-@media (max-width: 860px) { .grid-4 { grid-template-columns: 1fr; } }   /* phones: one card per row */
+@media (max-width: 860px) { .grid-4 { grid-template-columns: 1fr; row-gap: var(--space-48); } .purpose-card .h3 { margin-top: var(--space-12); } }   /* phones: one card per row; each caption sits close under its own picture, with a clearly bigger gap before the next card */
 
 /* ─── Typography: specimen cards + live type embeds ─── */
 .ar-specimen { aspect-ratio: 2145 / 1367; }
@@ -529,6 +529,8 @@
 /* ─── Typography: Type setting specimen, built in HTML ───
    Spec column beside each sample on wide containers; stacked on narrow ones. */
 .ts { container-type: inline-size; background: var(--surface-white, #fff); }
+/* the same soft pink and blue glows as the app tile panel on the Logo page (.glow lives in logo-fluid.css), behind the specimen */
+.ts { position: relative; isolation: isolate; overflow: hidden; }
 /* Layout follows the Figma frame at 1254px (64px inset, 324px spec column, 149px gap, 12px row inset, 51px between rows)
    and eases down with the box;
    type never scales — samples and specs render at their true sizes */
@@ -600,4 +602,88 @@
   .kinds .styles-controls { gap: var(--space-16); }
   .kinds .styles-tabs button { flex: 0 0 auto; }   /* five pills wrap at their own width instead of squeezing into one row */
   .grid.grid-rules { row-gap: var(--space-32); }
+}
+
+/* Layout › Portal adaptation: the same pattern as Iconography › Icon styles (tabs and rule on the left, example on the right) */
+/* the heading and copy sit in the left column, above the buttons, beside the picture (like the section above it) */
+.styles.adapt-styles { margin-top: 0; align-items: flex-start; }
+.adapt-styles .section-head { display: block; }
+.adapt-styles .adapt-options { align-items: stretch; width: max-content; }
+.adapt-styles .adapt-options button { font-size: calc(14 * var(--t)); background: var(--surface-white); text-align: center; }
+.adapt-styles .adapt-options button[aria-selected="true"] { background: var(--grey-900); border-color: var(--grey-900); color: #fff; }
+.adapt-styles .styles-preview { aspect-ratio: 2400 / 2308; }      /* the adaptation pictures are near-square; shown whole, not cropped */
+.adapt-styles .styles-preview > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 860px) {
+  .adapt-styles .adapt-options { flex-direction: row; flex-wrap: wrap; width: auto; }
+  .adapt-styles .adapt-options button { min-height: 44px; font-size: 15px; flex: 1 1 30%; }   /* five short labels: three across, then two, each row filling the width */
+}
+
+/* ─── Typography › Our typeface: live specimen cards. Hover a weight or a style at the foot of a card and the sample changes. ─── */
+@font-face { font-family: 'Halyard Display Specimen'; font-weight: 200; font-style: normal; font-display: swap; src: url('../assets/shared/fonts/specimen/halyard-display-200.woff2') format('woff2'); }
+@font-face { font-family: 'Halyard Display Specimen'; font-weight: 200; font-style: italic; font-display: swap; src: url('../assets/shared/fonts/specimen/halyard-display-200i.woff2') format('woff2'); }
+@font-face { font-family: 'Halyard Display Specimen'; font-weight: 300; font-style: normal; font-display: swap; src: url('../assets/shared/fonts/specimen/halyard-display-300.woff2') format('woff2'); }
+@font-face { font-family: 'Halyard Display Specimen'; font-weight: 300; font-style: italic; font-display: swap; src: url('../assets/shared/fonts/specimen/halyard-display-300i.woff2') format('woff2'); }
+@font-face { font-family: 'Halyard Display Specimen'; font-weight: 350; font-style: normal; font-display: swap; src: url('../assets/shared/fonts/specimen/halyard-display-350.woff2') format('woff2'); }
+@font-face { font-family: 'Halyard Display Specimen'; font-weight: 350; font-style: italic; font-display: swap; src: url('../assets/shared/fonts/specimen/halyard-display-350i.woff2') format('woff2'); }
+@font-face { font-family: 'Halyard Display Specimen'; font-weight: 400; font-style: normal; font-display: swap; src: url('../assets/shared/fonts/specimen/halyard-display-400.woff2') format('woff2'); }
+@font-face { font-family: 'Halyard Display Specimen'; font-weight: 400; font-style: italic; font-display: swap; src: url('../assets/shared/fonts/specimen/halyard-display-400i.woff2') format('woff2'); }
+@font-face { font-family: 'Halyard Display Specimen'; font-weight: 500; font-style: normal; font-display: swap; src: url('../assets/shared/fonts/specimen/halyard-display-500.woff2') format('woff2'); }
+@font-face { font-family: 'Halyard Display Specimen'; font-weight: 500; font-style: italic; font-display: swap; src: url('../assets/shared/fonts/specimen/halyard-display-500i.woff2') format('woff2'); }
+@font-face { font-family: 'Halyard Display Specimen'; font-weight: 600; font-style: normal; font-display: swap; src: url('../assets/shared/fonts/specimen/halyard-display-600.woff2') format('woff2'); }
+@font-face { font-family: 'Halyard Display Specimen'; font-weight: 600; font-style: italic; font-display: swap; src: url('../assets/shared/fonts/specimen/halyard-display-600i.woff2') format('woff2'); }
+@font-face { font-family: 'Halyard Display Specimen'; font-weight: 700; font-style: normal; font-display: swap; src: url('../assets/shared/fonts/specimen/halyard-display-700.woff2') format('woff2'); }
+@font-face { font-family: 'Halyard Display Specimen'; font-weight: 700; font-style: italic; font-display: swap; src: url('../assets/shared/fonts/specimen/halyard-display-700i.woff2') format('woff2'); }
+@font-face { font-family: 'Halyard Display Specimen'; font-weight: 900; font-style: normal; font-display: swap; src: url('../assets/shared/fonts/specimen/halyard-display-900.woff2') format('woff2'); }
+@font-face { font-family: 'Halyard Display Specimen'; font-weight: 900; font-style: italic; font-display: swap; src: url('../assets/shared/fonts/specimen/halyard-display-900i.woff2') format('woff2'); }
+@font-face { font-family: 'Halyard Text Specimen'; font-weight: 200; font-style: normal; font-display: swap; src: url('../assets/shared/fonts/specimen/halyard-text-200.woff2') format('woff2'); }
+@font-face { font-family: 'Halyard Text Specimen'; font-weight: 200; font-style: italic; font-display: swap; src: url('../assets/shared/fonts/specimen/halyard-text-200i.woff2') format('woff2'); }
+@font-face { font-family: 'Halyard Text Specimen'; font-weight: 300; font-style: normal; font-display: swap; src: url('../assets/shared/fonts/specimen/halyard-text-300.woff2') format('woff2'); }
+@font-face { font-family: 'Halyard Text Specimen'; font-weight: 300; font-style: italic; font-display: swap; src: url('../assets/shared/fonts/specimen/halyard-text-300i.woff2') format('woff2'); }
+@font-face { font-family: 'Halyard Text Specimen'; font-weight: 350; font-style: normal; font-display: swap; src: url('../assets/shared/fonts/specimen/halyard-text-350.woff2') format('woff2'); }
+@font-face { font-family: 'Halyard Text Specimen'; font-weight: 350; font-style: italic; font-display: swap; src: url('../assets/shared/fonts/specimen/halyard-text-350i.woff2') format('woff2'); }
+@font-face { font-family: 'Halyard Text Specimen'; font-weight: 400; font-style: normal; font-display: swap; src: url('../assets/shared/fonts/specimen/halyard-text-400.woff2') format('woff2'); }
+@font-face { font-family: 'Halyard Text Specimen'; font-weight: 400; font-style: italic; font-display: swap; src: url('../assets/shared/fonts/specimen/halyard-text-400i.woff2') format('woff2'); }
+@font-face { font-family: 'Halyard Text Specimen'; font-weight: 500; font-style: normal; font-display: swap; src: url('../assets/shared/fonts/specimen/halyard-text-500.woff2') format('woff2'); }
+@font-face { font-family: 'Halyard Text Specimen'; font-weight: 500; font-style: italic; font-display: swap; src: url('../assets/shared/fonts/specimen/halyard-text-500i.woff2') format('woff2'); }
+@font-face { font-family: 'Halyard Text Specimen'; font-weight: 600; font-style: normal; font-display: swap; src: url('../assets/shared/fonts/specimen/halyard-text-600.woff2') format('woff2'); }
+@font-face { font-family: 'Halyard Text Specimen'; font-weight: 600; font-style: italic; font-display: swap; src: url('../assets/shared/fonts/specimen/halyard-text-600i.woff2') format('woff2'); }
+@font-face { font-family: 'Halyard Text Specimen'; font-weight: 700; font-style: normal; font-display: swap; src: url('../assets/shared/fonts/specimen/halyard-text-700.woff2') format('woff2'); }
+@font-face { font-family: 'Halyard Text Specimen'; font-weight: 700; font-style: italic; font-display: swap; src: url('../assets/shared/fonts/specimen/halyard-text-700i.woff2') format('woff2'); }
+@font-face { font-family: 'Halyard Text Specimen'; font-weight: 900; font-style: normal; font-display: swap; src: url('../assets/shared/fonts/specimen/halyard-text-900.woff2') format('woff2'); }
+@font-face { font-family: 'Halyard Text Specimen'; font-weight: 900; font-style: italic; font-display: swap; src: url('../assets/shared/fonts/specimen/halyard-text-900i.woff2') format('woff2'); }
+.spec { container-type: inline-size; color: #fff; background: #000; }
+.spec-text { background: #6f6fe6 url('../assets/typography/type-gradient-purple.jpg') center / cover no-repeat; }
+.spec > * { position: absolute; margin: 0; left: 6.3cqw; right: 6.3cqw; }
+.spec-label, .spec-cap { font: 500 1.95cqw/1 'Halyard Text', sans-serif; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+.spec-label { top: 7.1cqw; }
+.spec-sample { top: 12.2cqw; font-weight: var(--w, 500); font-style: var(--s, normal); }
+.spec-display .spec-sample { font-family: 'Halyard Display Specimen', 'Halyard Display', sans-serif; font-size: 8cqw; line-height: 1.09; letter-spacing: -.005em; right: 5cqw; top: 11.6cqw; }
+.spec-text .spec-sample { font-family: 'Halyard Text Specimen', 'Halyard Text', sans-serif; font-size: 2.62cqw; line-height: 1.7; top: 12.6cqw; }
+.spec-foot { bottom: 5.4cqw; display: flex; justify-content: space-between; align-items: center; gap: 2cqw; }
+.spec-ctl { display: flex; align-items: center; gap: 2.2cqw; min-width: 0; }
+.spec-cap { min-width: 14.5cqw; } .spec-ctl.is-r .spec-cap { min-width: 9.5cqw; text-align: right; }
+.spec-set { display: flex; align-items: center; gap: .3cqw; }
+.spec-set button { font-family: inherit; font-size: 2.5cqw; line-height: 1; color: #fff; background: none; border: 0; border-radius: 1cqw; padding: 1.1cqw .9cqw; min-width: 24px; min-height: 24px; cursor: pointer; opacity: .45;
+  transition: opacity 150ms ease, background-color 150ms ease; }
+.spec-display .spec-set button { font-family: 'Halyard Display Specimen', 'Halyard Display', sans-serif; }
+.spec-text .spec-set button { font-family: 'Halyard Text Specimen', 'Halyard Text', sans-serif; }
+.spec-set button[aria-pressed="true"] { opacity: 1; background: rgb(255 255 255 / .16); }
+@media (hover: hover) { .spec-set button:hover { opacity: 1; } }
+.spec-set button:focus-visible { outline: 2px solid #fff; outline-offset: 1px; opacity: 1; }
+
+
+/* Phone: a tab's picture comes straight after the tabs, and its rule reads underneath as the caption
+   (Icon styles, The five kinds, Portal adaptation). The controls block dissolves so its parts can be ordered around the picture. */
+@media (max-width: 860px) {
+  .styles > .styles-controls { display: contents; }
+  .styles > .styles-controls > .section-head { order: 0; }
+  .styles > .styles-controls > .styles-tabs, .styles > .styles-controls > .adapt-options { order: 1; }
+  .styles > .styles-preview { order: 2; }
+  .styles > .styles-controls > .styles-rule { order: 3; }
+}
+
+/* Phone: stacked cards on Photography. A clearly bigger gap between cards than between a picture and its own caption. */
+@media (max-width: 860px) {
+  #what-all-five-follow .grid { row-gap: var(--space-48); }
+  #not-headout .grid { row-gap: var(--space-40); }
 }

@@ -1,0 +1,210 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Portal Motif</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root { --ink:#1B1128; --ink-2:rgba(27,17,40,.66); --line:rgba(27,17,40,.12); --accent:#8000FF; }
+* { box-sizing:border-box; }
+html, body { margin:0; height:100%; background:#FBF9FF; color:var(--ink); font:400 13px/1.4 ui-sans-serif, system-ui, -apple-system, sans-serif; -webkit-font-smoothing:antialiased; }
+.stage { position:relative; width:100%; height:100%; overflow:hidden; background:#9cc9e6; }
+.world { position:absolute; inset:0; transform-origin:0 0; }
+@font-face { font-family:'HT Book'; font-display:block; src:url('assets/fonts/HalyardText-Book.woff2') format('woff2'); }
+@font-face { font-family:'HT Medium'; font-display:block; src:url('assets/fonts/HalyardText-Medium.woff2') format('woff2'); }
+@font-face { font-family:'HD SemiBold'; font-display:block; src:url('assets/fonts/HalyardDisplay-SemiBold.woff2') format('woff2'); }
+@font-face { font-family:'HD Medium'; font-display:block; src:url('assets/fonts/HalyardDisplay-Medium.woff2') format('woff2'); }
+/* The key visual is the Figma frame 'newsroom golden gate' (Social Media Posts 2025, 4469:234), 1600×1214, drawn at its own pixel size
+   and scaled to cover the stage. Everything below is positioned with the Figma frame's own coordinates. */
+.plate { position:absolute; left:0; top:0; width:1600px; height:1214px; transform-origin:0 0; }
+.plate > img { position:absolute; display:block; max-width:none; user-select:none; -webkit-user-drag:none; }
+.type { position:absolute; inset:0; pointer-events:none; color:#470E0E; }
+.type p { position:absolute; margin:0; white-space:nowrap; }
+.type .kick { left:86.5px; top:259.2px; font:43.728px/normal 'HT Medium', sans-serif; letter-spacing:-.4373px; }
+.type .head { left:86px; top:337px; font:125.507px/130.955px 'HD SemiBold', sans-serif; }
+/* location caption and its dark corner shade: part of the picture, always on (not animated) */
+.type .shade { position:absolute; left:357.3px; bottom:0; width:1242.4px; height:396.6px; background:linear-gradient(-15.49deg, rgba(0,0,0,.5) 11.654%, rgba(0,0,0,0) 35.84%); }
+.type .cap { left:auto; right:53.6px; top:1093.2px; width:449.1px; height:70.8px; display:flex; flex-direction:column; justify-content:center; text-align:right; white-space:normal; font:23.332px/1.2 'HT Book', sans-serif; color:#fff; text-shadow:0 2.5px 3.333px rgba(0,0,0,.26); }
+.type .w { display:inline-block; will-change:transform, opacity, filter; }
+body.scene-type .panel { left:auto; right:12px; }   /* the text sits on the left in the type scene */
+body:not(.scene-type) .tune { display:none; }   /* the picture is a still: the settings only cover the text */
+body:not(.embed) { height:auto; padding:24px 16px; }
+body:not(.embed) .stage { max-width:960px; height:auto; aspect-ratio:3/2; margin:0 auto; border-radius:16px; }
+
+/* tweak panel: opens over the left of the stage, away from the portal (it sits on the tower, right of centre) */
+.tune { position:absolute; top:12px; z-index:2; height:34px; border:0; border-radius:999px; background:rgba(255,255,255,.92); color:var(--ink); cursor:pointer; display:grid; place-items:center; box-shadow:0 1px 3px rgba(0,0,0,.2); }
+.tune { right:12px; width:34px; }
+.tune[aria-expanded=true] { background:var(--ink); color:#fff; }
+.panel { position:absolute; top:54px; left:12px; bottom:12px; z-index:2; width:min(310px, calc(100% - 24px)); overflow:auto; padding:12px 14px; border-radius:12px; background:rgba(255,255,255,.95); box-shadow:0 8px 28px rgba(0,0,0,.25); }
+.panel h2 { margin:12px 0 4px; font-size:10px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); }
+.panel h2:first-child { margin-top:0; }
+.row { display:grid; grid-template-columns:82px 1fr 50px; align-items:center; gap:8px; padding:2px 0; }
+.row label { color:var(--ink-2); }
+.row output { text-align:right; font-variant-numeric:tabular-nums; }
+.row select { grid-column:2 / 4; font:inherit; padding:3px; border:1px solid var(--line); border-radius:6px; background:#fff; }
+.ease { display:grid; grid-template-columns:82px 1fr 92px 26px; align-items:center; gap:6px; padding:3px 0 6px; }
+.ease label { color:var(--ink-2); }
+.ease select, .ease input { min-width:0; font:inherit; font-size:11px; padding:3px; border:1px solid var(--line); border-radius:6px; background:#fff; }
+.ease svg { width:26px; height:26px; border-radius:4px; background:#f3eefa; }
+input[type=range] { width:100%; accent-color:var(--accent); }
+.btns { display:flex; gap:6px; margin-top:12px; }
+.btns button { flex:1; border:1px solid var(--line); background:#fff; padding:6px; border-radius:8px; font:inherit; cursor:pointer; }
+</style>
+
+<div class="stage" id="stage">
+  <div class="world" id="world">
+  <div class="plate" id="plate">
+    <img src="assets/portal-ripple/frame/photo.webp" width="1600" height="1214" style="left:0;top:0" alt="">
+    <img src="assets/portal-ripple/frame/rings.webp" width="969" height="1026" style="left:631px;top:189px" alt="">   <!-- the portal: a still, exactly as in the frame -->
+    <img src="assets/portal-ripple/frame/bridge.webp" width="1600" height="1214" style="left:0;top:0" alt="">
+    <img src="assets/portal-ripple/frame/bridge-low.webp" width="1019" height="443" style="left:581.85px;top:745.2px" alt="">
+  <div class="type" id="type" role="img" aria-label="Headout completes 2nd ESOP buyback. San Francisco, Home to Louis Kelso, Inventor of ESOPs">
+    <div class="shade"></div>
+    <p class="cap">San Francisco,<br>Home to Louis Kelso, Inventor of ESOPs</p>
+    <p class="kick"><span class="w">Headout</span> <span class="w">completes</span></p>
+    <p class="head"><span class="w">2nd</span> <span class="w">ESOP</span><br><span class="w">buyback</span></p>
+  </div>
+  </div>
+  </div>
+  <button class="tune" id="tune" aria-label="Tweak the portal" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
+  <div class="panel" id="panel" hidden></div>
+</div>
+
+<script>
+/* Key visual for the brand 'Text' stage: the Figma frame as a still picture (photo, portal, bridge), with the headline words animating over it.
+   The words use the 'heads out' button-label motion (see the button label motion spec). Nothing in the picture itself moves. */
+const $ = id => document.getElementById(id);
+
+// ---------- easing ----------
+function bezier(x1, y1, x2, y2) {
+  const c = (t, a, b) => 3 * a * t * (1 - t) ** 2 + 3 * b * t * t * (1 - t) + t ** 3;
+  return p => { if (p <= 0) return 0; if (p >= 1) return 1; let lo = 0, hi = 1, t = p; for (let i = 0; i < 28; i++) { t = (lo + hi) / 2; c(t, x1, x2) < p ? lo = t : hi = t; } return c(t, y1, y2); };
+}
+const PRESETS = {
+  'Ripple': [.3, 0, .5, 1], 'Portal (25% / 100%)': [.25, 0, 0, 1], 'Headout': [.7, 0, .3, 1], 'Ease out': [0, 0, .58, 1],
+  'Ease in': [.42, 0, 1, 1], 'Ease in-out': [.42, 0, .58, 1], 'Linear': [0, 0, 1, 1],
+};
+const DEFAULTS = {
+  // Type in video: on the Type pill each word plays heads-out, one stagger apart; going back to Portal plays its exit half
+  tSpeed:100, delay:300, inStagger:70, outStagger:50,
+  // heads-out (button label motion spec): each word leaves right (0.45em, skew -16deg, fade), jumps to the left, slides back to rest. 520ms per word, 70ms apart.
+  inDur:520, inEase:[.3, 0, .2, 1], travel:.45, skew:16,
+};
+// Type pill controls: one easing per direction drives every property (position, opacity, blur) of that direction
+const TSPEC = [
+  ['Type · Timing'], ['tSpeed', 'Speed', 10, 300, 1, '%'], ['delay', 'Start after', 0, 3000, 10, 'ms'],
+  ['Type · Stagger (per word)'], ['inStagger', 'Entry stagger', 0, 600, 5, 'ms'], ['outStagger', 'Exit stagger', 0, 600, 5, 'ms'],
+  ['Type · Heads out (per word)'], ['inDur', 'Duration', 100, 2000, 10, 'ms'], ['travel', 'Travel', 0, 1.5, .05, 'em'], ['skew', 'Lean', 0, 40, 1, '°'], ['ease:inEase'],
+];
+const KEY = 'portal-ggb-v8';
+let S = JSON.parse(JSON.stringify(DEFAULTS));
+try { Object.assign(S, JSON.parse(localStorage.getItem(KEY)) || {}); } catch {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
+let E = {};
+const buildEases = () => { E.inEase = bezier(...S.inEase); };
+buildEases();
+
+// ---------- type in video ----------
+// Portal pill: no text, only the portal. Type pill: each word plays the heads-out motion (spec: button label motion) one stagger apart; back to Portal, the words leave right.
+// 'in' runs start → rest with the entry easing, 'out' runs rest → end with the exit easing; t0 is each word's own start
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const typeEl = $('type'), plate = $('plate'), stage = $('stage');
+const words = [...typeEl.querySelectorAll('.w')].map(el => ({ el, mode: 'out', t0: -1e9 }));
+const wordsIn = at => words.forEach((w, i) => { w.mode = 'in'; w.t0 = at + i * S.inStagger; });   // picking Type again replays it
+const wordsOut = at => words.forEach((w, i) => { if (w.mode !== 'out') { w.mode = 'out'; w.t0 = at + i * S.outStagger; } });
+let scene = 'portal';
+function setScene(name) {
+  const tc = tfrozen ?? tclock;
+  scene = name; document.body.classList.toggle('scene-type', name === 'type');
+  if (name === 'type') wordsIn(tc + S.delay); else wordsOut(tc);
+}
+function renderType(tc) {
+  // heads-out (spec): 0-42% leave right, 42-43% jump unseen to the left, 43-100% slide back. The Type pill shows the entry part
+  // (a word starts out of sight); leaving for the Portal pill plays the exit part.
+  words.forEach(w => {
+    const em = parseFloat(getComputedStyle(w.el).fontSize) * S.travel;
+    let x = 0, sk = 0, o = 1, gone = false;
+    if (w.mode === 'in') {
+      // Plain until picked: a word is hidden until its own start, then only the entry part plays (slides in from the left,
+      // straightens, fades in), so nothing is on screen before the click. Reduced motion: words just appear at rest.
+      const p = (tc - w.t0) / (S.inDur * .57);
+      if (RM) { /* rest */ }
+      else if (p <= 0) { o = 0; gone = true; }
+      else if (p < 1) { const e = E.inEase(p); x = -em * (1 - e); sk = -S.skew * (1 - e); o = e; }
+    } else {
+      const q = Math.max(0, (tc - w.t0) / (S.inDur * .42)), e = E.inEase(Math.min(1, q));
+      x = em * e; sk = -S.skew * e; o = 1 - e; gone = q >= 1;
+    }
+    w.el.style.visibility = gone ? 'hidden' : '';   // fully gone on the Portal pill
+    w.el.style.transform = `translateX(${x.toFixed(2)}px) skewX(${sk.toFixed(2)}deg)`; w.el.style.opacity = o.toFixed(3); w.el.style.filter = '';
+  });
+  // The frame covers the stage (same size as in the design, centred sideways); the text and caption are inside it, so they stay put on the picture
+  const W = stage.clientWidth, H = stage.clientHeight;
+  if (!W || !H) return;
+  const k = Math.max(W / 1600, H / 1214);
+  plate.style.transform = `translate(${(W - 1600 * k) / 2}px, ${H - 1214 * k}px) scale(${k})`;   // pinned to the bottom: when the stage is wider than the frame, the spare sky at the top is what gets trimmed
+}
+
+// ---------- clock (rAF time only: inside the motion page iframe, rAF and performance.now drift apart) ----------
+let last = null, tclock = 0, tfrozen = null;
+function tick(now) {
+  requestAnimationFrame(tick);
+  if (!stage.clientWidth) { last = null; return; }   // hidden pill
+  if (last !== null) tclock += Math.min(100, now - last) * S.tSpeed / 100;
+  last = now;
+  renderType(tfrozen ?? tclock);
+}
+
+// ---------- tweak panel ----------
+const panel = $('panel');
+const curveSvg = c => `<svg viewBox="-.1 -.35 1.2 1.7"><path d="M0 1C${c[0]} ${1 - c[1]} ${c[2]} ${1 - c[3]} 1 0" fill="none" stroke="#8000FF" stroke-width=".08"/></svg>`;
+const presetName = c => Object.keys(PRESETS).find(n => PRESETS[n].join() === c.join()) || 'Custom';
+const rowsHtml = spec => spec.map(s => {
+  if (s.length === 1 && s[0].startsWith('ease:')) {
+    const k = s[0].slice(5);
+    return `<div class="ease" data-ease="${k}"><label>Easing</label><select>${Object.keys(PRESETS).map(n => `<option>${n}</option>`).join('')}<option>Custom</option></select><input aria-label="cubic-bezier x1, y1, x2, y2" spellcheck="false"><span></span></div>`;
+  }
+  if (s[0] === 'mode') return `<div class="row"><label for="k-mode">Rings</label><select id="k-mode"><option value="bands">Touching (like the key visual)</option><option value="lines">Lines (uses Width)</option></select></div>`;
+  if (s.length === 1) return `<h2>${s[0]}</h2>`;
+  return `<div class="row"><label for="k-${s[0]}">${s[1]}</label><input type="range" id="k-${s[0]}" min="${s[2]}" max="${s[3]}" step="${s[4]}"><output></output></div>`;
+}).join('');
+panel.innerHTML = `<div data-scene="type">${rowsHtml(TSPEC)}</div>`
+  + '<div class="btns"><button id="reset">Reset</button><button id="copy">Copy</button></div>';
+function syncPanel() {
+  TSPEC.forEach(s => { if (s.length > 1) { const el = $('k-' + s[0]); el.value = S[s[0]]; el.nextElementSibling.textContent = S[s[0]] + s[5]; } });
+  panel.querySelectorAll('.ease').forEach(row => {
+    const c = S[row.dataset.ease];
+    row.querySelector('select').value = presetName(c);
+    if (document.activeElement !== row.querySelector('input')) row.querySelector('input').value = c.join(', ');
+    row.querySelector('span').innerHTML = curveSvg(c);
+  });
+}
+panel.addEventListener('input', e => {
+  const row = e.target.closest('.ease');
+  if (row) {
+    const k = row.dataset.ease;
+    if (e.target.tagName === 'SELECT') { if (PRESETS[e.target.value]) S[k] = [...PRESETS[e.target.value]]; }
+    else {
+      const v = e.target.value.split(',').map(Number);
+      if (v.length !== 4 || v.some(Number.isNaN) || v[0] < 0 || v[0] > 1 || v[2] < 0 || v[2] > 1) return;   // x must stay in 0–1
+      S[k] = v;
+    }
+    buildEases();
+  } else S[e.target.id.slice(2)] = +e.target.value;
+  syncPanel(); save();
+});
+$('reset').onclick = () => { S = JSON.parse(JSON.stringify(DEFAULTS)); buildEases(); syncPanel(); save(); };
+$('copy').onclick = async () => {
+  const txt = JSON.stringify(S);
+  try { await navigator.clipboard.writeText(txt); $('copy').textContent = 'Copied'; } catch { prompt('Settings', txt); }
+  setTimeout(() => $('copy').textContent = 'Copy', 1200);
+};
+$('tune').onclick = () => { panel.hidden = !panel.hidden; $('tune').setAttribute('aria-expanded', !panel.hidden); };
+
+const q = new URLSearchParams(location.search);
+if (q.has('embed')) document.body.classList.add('embed');
+window.Portal = { typeAt(ms) { tfrozen = ms; }, scene: setScene };   // frame review: Portal.typeAt(2000)
+// the motion page's Type pill sends {portalScene:'type'}, the Portal pill {portalScene:'portal'}
+addEventListener('message', e => { if (e.data && (e.data.portalScene === 'type' || e.data.portalScene === 'portal')) setScene(e.data.portalScene); });
+syncPanel();
+if (q.get('scene') === 'type') setScene('type');
+requestAnimationFrame(tick);
+</script>

@@ -591,6 +591,9 @@
     function pick(i, focus) {
       tabs.forEach(function (t, k) { t.setAttribute('aria-selected', String(k === i)); t.tabIndex = k === i ? 0 : -1; });
       if (name) name.textContent = tabs[i].dataset.shape;
+      var rule = document.querySelector('.adapt-rule'), used = document.querySelector('.adapt-used');   // the rule beside the tabs, as on Icon styles
+      if (rule && tabs[i].dataset.rule) rule.textContent = tabs[i].dataset.rule;
+      if (used && tabs[i].dataset.used) used.textContent = tabs[i].dataset.used;
       if (img) { img.src = '../assets/layout/adapt-' + FILES[i] + '.jpg'; img.alt = tabs[i].dataset.shape + ' portal in use'; }
       if (focus) tabs[i].focus();
     }
@@ -602,6 +605,18 @@
         else if (d) { e.preventDefault(); pick((i + d + tabs.length) % tabs.length, true); }
       });
     });
+    // The five adaptations play through on their own, one every few seconds, and start again after the last.
+    // Only while the section is on screen, never with reduced motion; choosing one yourself restarts the wait from there,
+    // and it holds still while the pointer or keyboard focus is on the buttons.
+    if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) && 'IntersectionObserver' in window) {
+      var HOLD = 4000, seen = false, held = false, timer = 0, box = opts.closest('.styles') || opts;
+      var cur = function () { for (var k = 0; k < tabs.length; k++) if (tabs[k].getAttribute('aria-selected') === 'true') return k; return 0; };
+      var arm = function () { clearTimeout(timer); timer = setTimeout(function () { if (seen && !held && !document.hidden) pick((cur() + 1) % tabs.length); arm(); }, HOLD); };
+      new IntersectionObserver(function (es) { seen = es[0].isIntersecting; if (seen) arm(); else clearTimeout(timer); }, { threshold: 0.4 }).observe(box);
+      opts.addEventListener('click', arm);
+      opts.addEventListener('pointerenter', function () { held = true; }); opts.addEventListener('pointerleave', function () { held = false; arm(); });
+      opts.addEventListener('focusin', function () { held = true; }); opts.addEventListener('focusout', function () { held = false; arm(); });
+    }
   }
 })();
 

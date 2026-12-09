@@ -1,0 +1,22 @@
+<svg width="200" height="205" viewBox="0 0 200 205" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="200" height="205" fill="#fff2f8"/>
+<g filter="url(#filter0_i_14884_4474)" style="mix-blend-mode:color-burn">
+<path d="M133.105 0H66.6541C59.1251 0 51.9147 3.03544 46.6561 8.41877L7.94554 48.0472C2.85149 53.2621 0 60.2601 0 67.5469V138.358C0 145.737 2.9238 152.815 8.13231 158.047L46.6864 196.771C51.931 202.038 59.061 205 66.4977 205H134.702C142.265 205 149.506 201.937 154.769 196.511L192.123 158C197.175 152.791 200 145.823 200 138.571V67.5888C200 60.2771 197.129 53.2573 192.004 48.0378L153.053 8.36749C147.798 3.01545 140.609 0 133.105 0Z" fill="url(#paint0_radial_14884_4474)"/>
+</g>
+<defs>
+<filter id="filter0_i_14884_4474" x="0" y="0" width="200" height="209" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="4"/>
+<feGaussianBlur stdDeviation="27"/>
+<feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.45 0"/>
+<feBlend mode="normal" in2="shape" result="effect1_innerShadow_14884_4474"/>
+</filter>
+<radialGradient id="paint0_radial_14884_4474" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(106.366 102.5) rotate(97.6743) scale(103.426 145.723)">
+<stop stop-color="#D9D9D9"/>
+<stop offset="1" stop-color="#222222"/>
+</radialGradient>
+</defs>
+</svg>

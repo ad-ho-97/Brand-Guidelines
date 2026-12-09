@@ -4,10 +4,11 @@
   var root = document.documentElement;
   function ready(fn) { if (document.readyState !== 'loading') fn(); else document.addEventListener('DOMContentLoaded', fn); }
   ready(function () {
+    if (window.__homeAlt) return;   // a local experiment has taken the page over (home-test.js)
     var REEL = ['reel'];   // one reel: the 50 sharpest shots from the nine city films, unfiltered, split-screen shots left out
     var SECS = [
       { n: 'Logo',        d: 'The blimp and wordmark',         h: '/v2/logo-fluid.html',  scene: 'logo',                 g: 'linear-gradient(135deg,#5a00c2,#8000ff 50%,#b266ff)' },
-      { n: 'Colour',      d: 'Purps and the supporting palette', h: '/v2/color.html',     v: '../assets/color/color-hero.mp4',               g: 'linear-gradient(135deg,#cc0062,#ff007a 50%,#ff66af)' },
+      { n: 'Colour',      d: 'Purps and the supporting palette', h: '/v2/color.html',     scene: 'colour',               g: 'linear-gradient(135deg,#cc0062,#ff007a 50%,#ff66af)' },
       { n: 'Typography',  d: 'Halyard Display and Text',       h: '/v2/typography.html',  scene: 'type', g: 'linear-gradient(135deg,#0b3bb8,#1355f0 45%,#00c4eb)' },
       { n: 'Layout',      d: 'Grids and portals',              h: '/v2/layout.html',      scene: 'layout',             g: 'linear-gradient(135deg,#0a8f4d,#15d676 55%,#d2f260)', ink: '#04361d' },
       { n: 'Motion',      d: 'How the brand moves',            h: '/v2/motion.html',      v: '../assets/logo/logo-animation.mp4',            g: 'linear-gradient(135deg,#ff7a3d,#ffbc00 60%,#ffe900)', ink: '#4a2a00' },
@@ -26,19 +27,86 @@
     }
     // Layered still scenes. data-sx / data-sy = how far a layer travels at the screen edge, in px on a 1251-wide frame.
     function scene(k) {
-      // Each scene is drawn on an artboard the size of its Figma frame. The edge-to-edge frames (1509 × 864) are scaled to cover the
-      // screen and simply cropped by the card's window as it opens; nothing is enlarged beyond that. data-sx / data-sy = how far a
-      // layer travels at the screen edge, in artboard px.
-      if (k === 'logo') return '<div class="ov2-px" data-scene="logo"><div class="ov2-art" data-w="1509" data-h="864" data-fit="cover" style="width:1509px;height:864px;margin:-432px 0 0 -754.5px"><img src="../assets/overview/parallax/logo-sky.jpg" alt="" data-sx="0" data-sy="5" style="left:0.0px;top:-81.0px;width:1509.0px;height:1026.5px;object-fit:cover;" /><img src="../assets/overview/parallax/logo-parthenon.webp" alt="" data-sx="-20" data-sy="-6" style="left:-199.0px;top:120.0px;width:1811.0px;height:1232.4px;" /><img src="../assets/overview/logo-headout-white.svg" alt="" data-sx="-42" data-sy="-10" style="left:585.0px;top:408.0px;width:338.0px;height:47.5px;" /></div></div>';
-      if (k === 'icons') return '<div class="ov2-px" data-scene="icons"><div class="ov2-art" data-w="1509" data-h="864" data-fit="cover" style="width:1509px;height:864px;margin:-432px 0 0 -754.5px"><b class="sh" data-sx="10" data-sy="7" style="left:269.2px;top:299.6px;width:123.6px;height:123.6px;border-radius:26.6px;"></b><b class="sh" data-sx="10" data-sy="7" style="left:480.7px;top:299.6px;width:123.6px;height:123.6px;border-radius:26.6px;"></b><b class="sh" data-sx="10" data-sy="7" style="left:692.1px;top:299.6px;width:123.6px;height:123.6px;border-radius:26.6px;"></b><b class="sh" data-sx="10" data-sy="7" style="left:903.6px;top:299.6px;width:123.6px;height:123.6px;border-radius:26.6px;"></b><b class="sh" data-sx="10" data-sy="7" style="left:1115.0px;top:299.6px;width:123.6px;height:123.6px;border-radius:26.6px;"></b><b class="sh" data-sx="10" data-sy="7" style="left:269.2px;top:456.8px;width:123.6px;height:123.6px;border-radius:26.6px;"></b><b class="sh" data-sx="10" data-sy="7" style="left:480.7px;top:456.8px;width:123.6px;height:123.6px;border-radius:26.6px;"></b><b class="sh" data-sx="10" data-sy="7" style="left:692.1px;top:456.8px;width:123.6px;height:123.6px;border-radius:26.6px;"></b><b class="sh" data-sx="10" data-sy="7" style="left:903.6px;top:456.8px;width:123.6px;height:123.6px;border-radius:26.6px;"></b><b class="sh" data-sx="10" data-sy="7" style="left:1115.0px;top:456.8px;width:123.6px;height:123.6px;border-radius:26.6px;"></b><img src="../assets/overview/parallax/icon-tile-01.svg" alt="" data-sx="-14" data-sy="-9" style="left:264.4px;top:291.5px;width:123.7px;height:123.7px;" /><img src="../assets/overview/parallax/icon-tile-02.svg" alt="" data-sx="-14" data-sy="-9" style="left:478.2px;top:291.5px;width:123.7px;height:123.7px;" /><img src="../assets/overview/parallax/icon-tile-03.svg" alt="" data-sx="-14" data-sy="-9" style="left:692.1px;top:291.5px;width:123.7px;height:123.7px;" /><img src="../assets/overview/parallax/icon-tile-04.svg" alt="" data-sx="-14" data-sy="-9" style="left:905.9px;top:291.5px;width:123.7px;height:123.7px;" /><img src="../assets/overview/parallax/icon-tile-05.svg" alt="" data-sx="-14" data-sy="-9" style="left:1119.8px;top:291.5px;width:123.7px;height:123.7px;" /><img src="../assets/overview/parallax/icon-tile-06.svg" alt="" data-sx="-14" data-sy="-9" style="left:264.4px;top:449.9px;width:123.7px;height:123.7px;" /><img src="../assets/overview/parallax/icon-tile-07.svg" alt="" data-sx="-14" data-sy="-9" style="left:478.2px;top:449.9px;width:123.7px;height:123.7px;" /><img src="../assets/overview/parallax/icon-tile-08.svg" alt="" data-sx="-14" data-sy="-9" style="left:692.1px;top:449.9px;width:123.7px;height:123.7px;" /><img src="../assets/overview/parallax/icon-tile-09.svg" alt="" data-sx="-14" data-sy="-9" style="left:905.9px;top:449.9px;width:123.7px;height:123.7px;" /><img src="../assets/overview/parallax/icon-tile-10.svg" alt="" data-sx="-14" data-sy="-9" style="left:1119.8px;top:449.9px;width:123.7px;height:123.7px;" /></div></div>';
-      if (k === 'layout') return '<div class="ov2-px" data-scene="layout"><div class="ov2-art" data-w="1509" data-h="864" data-fit="cover" style="width:1509px;height:864px;margin:-432px 0 0 -754.5px"><div class="pn" data-sx="7" data-sy="2" style="left:154.0px;top:233.8px;width:390.0px;height:394.9px;border-width:1.2px"><i style="left:25.3px;top:21.8px;width:76.1px;height:345.5px;"></i><i style="left:112.3px;top:21.8px;width:76.1px;height:345.5px;"></i><i style="left:199.2px;top:21.8px;width:76.1px;height:345.5px;"></i><i style="left:286.2px;top:21.8px;width:76.1px;height:345.5px;"></i><div class="pm" data-sx="-16" data-sy="-5" style="left:25.3px;top:198.6px;width:336.9px;height:451.4px;clip-path:polygon(0 100%,0 10.65%,50% 0,100% 10.65%,100% 100%)"><img src="../assets/overview/parallax/layout-aurora.jpg" alt="" data-sx="-11" data-sy="0" style="left:-139.4px;top:-54.5px;width:536.6px;height:249.5px;--sc:1.07" /></div></div><div class="pn" data-sx="7" data-sy="2" style="left:560.0px;top:233.8px;width:137.5px;height:262.9px;border-width:1.2px"><i style="left:4.8px;top:15.7px;width:27.7px;height:239.9px;"></i><i style="left:37.3px;top:15.7px;width:27.7px;height:239.9px;"></i><i style="left:69.9px;top:15.7px;width:27.7px;height:239.9px;"></i><i style="left:102.4px;top:15.7px;width:27.7px;height:239.9px;"></i><div class="pm" data-sx="-16" data-sy="-5" style="left:13.9px;top:25.0px;width:107.7px;height:314.0px;clip-path:polygon(0 6.4%,51.5% 0,100% 6.5%,100% 100%,0 100%)"><img src="../assets/overview/parallax/layout-portrait.jpg" alt="" data-sx="-11" data-sy="-2" style="left:-127.1px;top:0.0px;width:379.2px;height:237.0px;--sc:1.07" /></div></div><div class="pn" data-sx="7" data-sy="2" style="left:713.4px;top:233.8px;width:484.7px;height:260.4px;border-width:1.2px"><i style="left:27.7px;top:26.6px;width:42.8px;height:205.0px;"></i><i style="left:82.6px;top:26.6px;width:42.8px;height:205.0px;"></i><i style="left:137.4px;top:26.6px;width:42.8px;height:205.0px;"></i><i style="left:192.3px;top:26.6px;width:42.8px;height:205.0px;"></i><i style="left:247.2px;top:26.6px;width:42.8px;height:205.0px;"></i><i style="left:302.0px;top:26.6px;width:42.8px;height:205.0px;"></i><i style="left:356.9px;top:26.6px;width:42.8px;height:205.0px;"></i><i style="left:411.8px;top:26.6px;width:42.8px;height:205.0px;"></i><div class="pm" data-sx="-16" data-sy="-5" style="left:204.9px;top:26.6px;width:326.7px;height:205.0px;clip-path:polygon(85.36% 0,100% 50.5%,85.18% 100%,14.62% 100%,0 50.5%,14.76% 0)"><img src="../assets/overview/parallax/layout-city.jpg" alt="" data-sx="-11" data-sy="-3" style="left:-242.3px;top:-36.8px;width:548.5px;height:294.6px;--sc:1.07" /></div></div><div class="pn" data-sx="7" data-sy="2" style="left:1210.5px;top:233.8px;width:146.5px;height:260.4px;border-width:1.2px"><i style="left:12.1px;top:16.9px;width:26.4px;height:229.1px;"></i><i style="left:43.3px;top:16.9px;width:26.4px;height:229.1px;"></i><i style="left:74.5px;top:16.9px;width:26.4px;height:229.1px;"></i><i style="left:105.7px;top:16.9px;width:26.4px;height:229.1px;"></i><div class="pm" data-sx="-16" data-sy="-5" style="left:13.0px;top:-59.0px;width:118.1px;height:216.6px;clip-path:path(\'M33.39 0L85.55 0C92.87 0 98.8 5.93 98.8 13.24L98.8 10.76C98.8 14.72 102.01 17.93 105.97 17.93L104.87 17.93C112.18 17.93 118.12 23.86 118.12 31.18L118.12 185.46C118.12 192.77 112.18 198.7 104.87 198.7L105.97 198.7C102.01 198.7 98.8 201.91 98.8 205.88L98.8 203.39C98.8 210.71 92.87 216.64 85.55 216.64L33.39 216.64C26.07 216.64 20.14 210.71 20.14 203.39L20.14 205.88C20.14 201.91 16.93 198.7 12.97 198.7L13.24 198.7C5.93 198.7 0 192.77 0 185.46L0 31.18C0 23.86 5.93 17.93 13.24 17.93L12.97 17.93C16.93 17.93 20.14 14.72 20.14 10.76L20.14 13.24C20.14 5.93 26.07 0 33.39 0Z\')"><img src="../assets/overview/parallax/layout-story.jpg" alt="" data-sx="-11" data-sy="0" style="left:-149.7px;top:57.6px;width:346.3px;height:216.4px;--sc:1.07" /></div></div><div class="pn" data-sx="7" data-sy="2" style="left:557.6px;top:510.0px;width:798.2px;height:119.4px;border-width:1.2px"><i style="left:19.9px;top:19.9px;width:68.0px;height:77.2px;"></i><i style="left:96.3px;top:19.9px;width:68.0px;height:77.2px;"></i><i style="left:172.8px;top:19.9px;width:68.0px;height:77.2px;"></i><i style="left:249.2px;top:19.9px;width:68.0px;height:77.2px;"></i><i style="left:325.7px;top:19.9px;width:68.0px;height:77.2px;"></i><i style="left:402.1px;top:19.9px;width:68.0px;height:77.2px;"></i><i style="left:478.6px;top:19.9px;width:68.0px;height:77.2px;"></i><i style="left:555.0px;top:19.9px;width:68.0px;height:77.2px;"></i><i style="left:631.5px;top:19.9px;width:68.0px;height:77.2px;"></i><i style="left:707.9px;top:19.9px;width:68.0px;height:77.2px;"></i><div class="pm" data-sx="-16" data-sy="-5" style="left:172.7px;top:19.3px;width:450.4px;height:133.6px;clip-path:polygon(5.97% 0,94% 0,100% 21.2%,100% 79.2%,94.2% 100%,5.97% 100%,0 79.2%,0 21.2%)"><img src="../assets/overview/parallax/layout-stage.jpg" alt="" data-sx="-11" data-sy="0" style="left:-67.5px;top:-1.5px;width:711.4px;height:129.5px;--sc:1.07" /></div></div></div></div>';
-      if (k === 'photo') return '<div class="ov2-px" data-scene="photo"><div class="ov2-art" data-w="1509" data-h="864" data-fit="cover" style="width:1509px;height:864px;margin:-432px 0 0 -754.5px"><img src="../assets/overview/parallax/photo-1.jpg" alt="" data-sx="0" data-sy="4" style="left:0.0px;top:-27.0px;width:1509.0px;height:1006.1px;" /><img src="../assets/overview/parallax/photo-2.webp" alt="" data-sx="-10" data-sy="-3" style="left:0.0px;top:-27.0px;width:1509.0px;height:1006.1px;" /><img src="../assets/overview/parallax/photo-3.webp" alt="" data-sx="-26" data-sy="-6" style="left:0.0px;top:-27.0px;width:1509.0px;height:1006.1px;" /></div></div>';
-      // Typography (Figma 14733:56256): the word with a black copy 25px below it. The copies in between make it a solid block; on rollover
-      // the far end of the block swings away from the cursor while the face (fill + outline, always together) leans toward it.
-      var P = '../assets/overview/parallax/', N = 18, h = '', F = [14, 6], B = [-28, -12];
-      var im = function (src, sx, sy, by, cls) { return '<img' + (cls ? ' class="' + cls + '"' : '') + ' src="' + P + src + '" data-sx="' + sx + '" data-sy="' + sy + '" alt="" draggable="false" style="left:249px;top:270px;width:1010.4px;--by:' + by + 'px" />'; };
-      for (var i = 0; i < N; i++) { var t = i / N; h += im('type-fill.svg', (B[0] + (F[0] - B[0]) * t).toFixed(2), (B[1] + (F[1] - B[1]) * t).toFixed(2), (25 * (1 - t)).toFixed(2), 'l-side'); }
-      return '<div class="ov2-px" data-scene="type"><div class="ov2-art" data-w="1509" data-h="864" data-fit="cover" style="width:1509px;height:864px;margin:-432px 0 0 -754.5px">' + h + im('type-fill.svg', F[0], F[1], 0) + im('type-outline.svg', F[0], F[1], 0) + '</div></div>';
+      // Each scene is drawn on an artboard the size of its Figma frame (section 14858:4291): 1509 × 864 for wide screens and a
+      // separate tall one for phones. The artboard is scaled as one piece to cover the screen. data-sx / data-sy = how far a layer
+      // travels at the screen edge, in artboard px. Scenes whose layers run edge to edge are shown 4% over-size (cropped evenly on
+      // all sides), which is the room those layers need to slide without showing an edge.
+      var P = '../assets/overview/parallax/', phone = window.matchMedia && matchMedia('(max-width: 860px)').matches;
+      function f(n) { return (+n).toFixed(1) + 'px'; }
+      function box(x, y, w, h) { return 'left:' + f(x) + ';top:' + f(y) + ';width:' + f(w) + ';height:' + f(h) + ';'; }
+      function mv(sx, sy) { return ' data-sx="' + sx + '" data-sy="' + sy + '"'; }
+      // one artboard; m = the phone version. Only the one that suits this screen loads its pictures straight away.
+      function art(w, h, m, over, html) {
+        return '<div class="ov2-art ' + (m ? 'is-m' : 'is-d') + '" data-w="' + w + '" data-h="' + h + '" data-fit="cover" data-over="' + (over || 1) + '" style="width:' + w + 'px;height:' + h + 'px;margin:' + (-h / 2) + 'px 0 0 ' + (-w / 2) + 'px">' +
+          (m === phone ? html : html.replace(/<img /g, '<img loading="lazy" ')) + '</div>';
+      }
+      function pic(src, x, y, w, h, sx, sy, fit) { return '<img src="' + P + src + '" alt="" draggable="false"' + mv(sx, sy) + ' style="' + box(x, y, w, h) + (fit ? 'object-fit:cover;' : '') + '" />'; }
+      // a window at (x, y, w, h) onto a picture placed at (ix, iy, iw, ih); flip mirrors the picture, clip cuts the window to a shape
+      function win(src, x, y, w, h, ix, iy, iw, ih, sx, sy, flip, clip) {
+        return '<div class="cw"' + mv(sx, sy) + ' style="' + box(x, y, w, h) + (clip ? 'clip-path:path(\'' + clip + '\');' : '') + '"><img src="' + P + src + '" alt="" draggable="false" style="' + box(ix - x, iy - y, iw, ih) + (flip ? 'transform:scaleX(-1);' : '') + '" /></div>';
+      }
+      function wrap(name, html) { return '<div class="ov2-px" data-scene="' + name + '">' + html + '</div>'; }
+
+      if (k === 'logo') return wrap('logo',
+        art(1509, 864, false, 1, '<img src="../assets/overview/parallax/logo-sky.jpg" alt="" data-sx="0" data-sy="5" style="left:0.0px;top:-81.0px;width:1509.0px;height:1026.5px;object-fit:cover;" /><img src="../assets/overview/parallax/logo-parthenon.webp" alt="" data-sx="-20" data-sy="-6" style="left:-199.0px;top:120.0px;width:1811.0px;height:1232.4px;" /><img src="../assets/overview/logo-headout-white.svg" alt="" data-sx="-42" data-sy="-10" style="left:585.0px;top:408.0px;width:338.0px;height:47.5px;" />') +
+        art(497, 963, true, 1,
+          pic('logo-sky.jpg', -250.5, 0, 1443.6, 982, 0, 0, true) +
+          pic('logo-parthenon.webp', -197, 284.5, 1139.9, 775.7, 0, 0) +
+          '<img src="../assets/overview/logo-headout-white.svg" alt="" data-sx="0" data-sy="0" style="' + box(113.3, 462.5, 270.4, 38) + '" />'));
+
+      if (k === 'icons') return wrap('icons', art(1509, 864, false, 1, '<b class="sh" data-sx="10" data-sy="7" style="left:269.2px;top:299.6px;width:123.6px;height:123.6px;border-radius:26.6px;"></b><b class="sh" data-sx="10" data-sy="7" style="left:480.7px;top:299.6px;width:123.6px;height:123.6px;border-radius:26.6px;"></b><b class="sh" data-sx="10" data-sy="7" style="left:692.1px;top:299.6px;width:123.6px;height:123.6px;border-radius:26.6px;"></b><b class="sh" data-sx="10" data-sy="7" style="left:903.6px;top:299.6px;width:123.6px;height:123.6px;border-radius:26.6px;"></b><b class="sh" data-sx="10" data-sy="7" style="left:1115.0px;top:299.6px;width:123.6px;height:123.6px;border-radius:26.6px;"></b><b class="sh" data-sx="10" data-sy="7" style="left:269.2px;top:456.8px;width:123.6px;height:123.6px;border-radius:26.6px;"></b><b class="sh" data-sx="10" data-sy="7" style="left:480.7px;top:456.8px;width:123.6px;height:123.6px;border-radius:26.6px;"></b><b class="sh" data-sx="10" data-sy="7" style="left:692.1px;top:456.8px;width:123.6px;height:123.6px;border-radius:26.6px;"></b><b class="sh" data-sx="10" data-sy="7" style="left:903.6px;top:456.8px;width:123.6px;height:123.6px;border-radius:26.6px;"></b><b class="sh" data-sx="10" data-sy="7" style="left:1115.0px;top:456.8px;width:123.6px;height:123.6px;border-radius:26.6px;"></b><img src="../assets/overview/parallax/icon-tile-01.svg" alt="" data-sx="-14" data-sy="-9" style="left:264.4px;top:291.5px;width:123.7px;height:123.7px;" /><img src="../assets/overview/parallax/icon-tile-02.svg" alt="" data-sx="-14" data-sy="-9" style="left:478.2px;top:291.5px;width:123.7px;height:123.7px;" /><img src="../assets/overview/parallax/icon-tile-03.svg" alt="" data-sx="-14" data-sy="-9" style="left:692.1px;top:291.5px;width:123.7px;height:123.7px;" /><img src="../assets/overview/parallax/icon-tile-04.svg" alt="" data-sx="-14" data-sy="-9" style="left:905.9px;top:291.5px;width:123.7px;height:123.7px;" /><img src="../assets/overview/parallax/icon-tile-05.svg" alt="" data-sx="-14" data-sy="-9" style="left:1119.8px;top:291.5px;width:123.7px;height:123.7px;" /><img src="../assets/overview/parallax/icon-tile-06.svg" alt="" data-sx="-14" data-sy="-9" style="left:264.4px;top:449.9px;width:123.7px;height:123.7px;" /><img src="../assets/overview/parallax/icon-tile-07.svg" alt="" data-sx="-14" data-sy="-9" style="left:478.2px;top:449.9px;width:123.7px;height:123.7px;" /><img src="../assets/overview/parallax/icon-tile-08.svg" alt="" data-sx="-14" data-sy="-9" style="left:692.1px;top:449.9px;width:123.7px;height:123.7px;" /><img src="../assets/overview/parallax/icon-tile-09.svg" alt="" data-sx="-14" data-sy="-9" style="left:905.9px;top:449.9px;width:123.7px;height:123.7px;" /><img src="../assets/overview/parallax/icon-tile-10.svg" alt="" data-sx="-14" data-sy="-9" style="left:1119.8px;top:449.9px;width:123.7px;height:123.7px;" />'));
+
+      // Typography: a notification on glass, in Halyard, over the courtyard
+      if (k === 'type') {
+        var note = function (x, y, w, sx, sy) { return '<div class="tl"' + mv(sx, sy) + ' style="left:' + f(x) + ';top:' + f(y) + ';--s:' + (w / 708).toFixed(4) + '">' +
+          '<img src="' + P + 'type-app-icon.svg" alt="" /><p><b>Headout</b><span>15% off on your next experience</span></p></div>'; };
+        return wrap('type',
+          art(1509, 864, false, 1.04, pic('type-court.jpg', 0, -71, 1509, 1006.1, -10, -3, true) + note(400.5, 353.5, 708, 24, 7)) +
+          art(497, 963, true, 1, pic('type-court.jpg', -503.7, -20, 1504.3, 1003, 0, 0, true) + note(53, 438, 391, 0, 0)));
+      }
+
+      // Layout: the portal outline over the dunes
+      if (k === 'layout') return wrap('layout',
+        art(1509, 864, false, 1.04, pic('layout-desert.webp', -85, 0, 1594, 1062.8, -8, -2, true) + pic('layout-portal.svg', 259.5, 141.2, 991, 723, 24, 6)) +
+        art(477, 857, true, 1, pic('layout-desert-m.webp', -128, -119, 692, 976.5, 0, 0, true) + pic('layout-portal-m.svg', 30.9, 225.2, 416.2, 467.7, 0, 0)));
+
+      // Photography: sky, mountains, and the hikers on their ridge, as three planes
+      if (k === 'photo') return wrap('photo',
+        art(1509, 864, false, 1.04,
+          win('photo-sky.jpg', 0, -80.3, 1509, 902.9, 0, -80.3, 1509, 1012.4, -4, 0) +
+          win('photo-mountains.webp', 0, 226, 1509, 646, 0, -100.1, 1509, 1012.4, -12, -2) +
+          win('photo-hikers.webp', 0, 436, 1509, 464, 0, 51.7, 1508.8, 848.7, -28, -5)) +
+        art(497, 963, true, 1,
+          win('photo-sky.jpg', -437, 0, 1263.1, 755.7, -437, 0, 1263.1, 847.4, 0, 0) +
+          win('photo-mountains.webp', -305, 360.8, 999, 427.7, -305, 144.9, 999, 670.2, 0, 0) +
+          pic('photo-rocks-m.webp', -295, 277, 1022, 685.7, 0, 0, true)));
+
+      // Colour: a blue banner with its portal cut out, St Peter's showing through it, the garden's trees in front
+      if (k === 'colour') {
+        var copy = function (x, y, hx, hy, hw, hs, lines, lw, lh, tx, ty, tw, ts, bx, by, bw, bh, bs, br) {
+          return '<img src="../assets/overview/logo-headout-white.svg" alt="" style="' + box(x, y, lw, lh) + '" />' +
+            '<h4 style="left:' + f(hx) + ';top:' + f(hy) + ';width:' + f(hw) + ';font-size:' + f(hs) + '">' + lines + '</h4>' +
+            '<p style="left:' + f(tx) + ';top:' + f(ty) + ';width:' + f(tw) + ';font-size:' + f(ts) + '">From guided tours to dome access</p>' +
+            '<b style="' + box(bx, by, bw, bh) + 'font-size:' + f(bs) + ';border-radius:' + f(br) + '">Book now</b>'; };
+        var RD = [42, -35, 1722, 936.2], RM = [-474.1, 317.1, 1231.8, 669.7];   // where the Rome photograph sits on each artboard (mirrored)
+        return wrap('colour',
+          art(1509, 864, false, 1.04,
+            pic('colour-sky.webp', 0, -81.6, 1509, 1026.5, 0, 0, true) +
+            win('colour-rome.webp', RD[0], RD[1], RD[2], RD[3], RD[0], RD[1], RD[2], RD[3], -8, -2, true) +
+            '<div class="pc"' + mv(-24, -6) + ' style="' + box(234, 237, 1041, 391) + '"><img src="' + P + 'colour-card.svg" alt="" style="left:0;top:0;width:1041px;height:391px" />' +
+              copy(50.8, 47.1, 50.8, 81.6, 500, 54.529, 'Rome’s iconic<br>basilica, made simple', 129, 18.15, 50.8, 293.7, 192.4, 20.452, 270.5, 294.6, 129.9, 47.8, 21.739, 8.7) + '</div>' +
+            win('colour-rome.webp', 931, 172, 356, 411, RD[0], RD[1], RD[2], RD[3], -8, -2, true) +
+            win('colour-rome.webp', 1215.5, 524, 82, 92.5, RD[0], RD[1], RD[2], RD[3], -8, -2, true, 'M 6.5 60 C 6.8 60.7 7.7 62 8.5 62 C 8.5 62.8 8.7 64.5 9.5 64.5 C 10 65 11.2 66 12 66 C 11.8 66.8 11.9 68.6 13.5 69 C 13.7 69.8 14.3 71.5 15.5 71.5 C 15.8 71.8 16.6 72.5 17 72.5 C 17.5 72.5 18 74.5 19.5 74.5 C 20.2 75.2 21.8 76.4 23 76 C 23.2 76.7 23.9 78 25.5 78 C 26.2 78 27.6 77.8 28 77 C 28.3 77.8 29.2 79.4 30 79 C 31 79.2 33.1 79.2 33.5 78 C 34 76.5 35.5 76 36 75.5 C 36.5 75 38.5 74.5 38 73 C 38.8 73 40.5 72.7 40.5 71.5 C 41.5 71.2 43.5 70.2 43.5 69 C 43.5 67.8 42.5 67.2 42 67 C 42.3 66.5 42.8 65.3 42 64.5 L 44 63 C 46.8 66.3 53.7 73.1 58.5 73.5 C 64.5 74 66 77 69 81 C 71.4 84.2 78.7 90 82 92.5 L 82 0 L 0 2.5 L 6.5 60 Z') +
+            win('colour-trees.webp', -33, 358, 555, 506, -32.8, 357.8, 1112.9, 626.3, -36, -8) +
+            win('colour-trees.webp', 437, 497, 132, 506, 214.1, 496.8, 1112.9, 626.3, -36, -8)) +
+          art(497, 963, true, 0.77,   // phone pictures are cropped to 4:5 (even top and bottom); at 0.77 the whole banner card stays inside
+            pic('colour-sky.webp', -313, -1.1, 1457, 991.1, 0, 0, true) +
+            win('colour-rome.webp', -80, 320.7, 660, 667.3, RM[0], RM[1], RM[2], RM[3], 0, 0, true) +
+            '<div class="pc"' + mv(0, 0) + ' style="' + box(65, 97, 367, 769) + '"><img src="' + P + 'colour-card-m.svg" alt="" style="left:0;top:0;width:367px;height:769px" />' +
+              copy(26, 55, 26, 82.8, 324, 53.71, 'Rome’s iconic basilica, made simple', 104.1, 14.65, 26, 276.8, 160, 16.503, 26, 328.4, 104.9, 38.6, 17.541, 7) + '</div>' +
+            win('colour-rome.webp', 199.8, 295.2, 380.2, 288.3, RM[0], RM[1], RM[2], RM[3], 0, 0, true) +
+            win('colour-rome.webp', 397, 607, 78.6, 284, RM[0], RM[1], RM[2], RM[3], 0, 0, true, 'M 0.1 277.5 C -0.1 276.5 -0 274.5 1.6 274.5 C 1.9 274.2 2.8 273.5 3.6 273.5 C 3.4 272.3 3.4 269.9 4.6 269.5 C 4.6 268.8 4.9 267.5 6.1 267.5 C 6.2 266.5 6.9 264.5 8.1 264.5 C 7.9 263.7 7.9 262 9.1 262 C 8.7 261.2 8.2 259.3 8.6 258.5 C 8.4 257.8 8.3 256.3 9.1 255.5 C 9.1 254.7 9.3 252.9 10.1 252.5 C 10.1 252 10.4 251 11.6 251 C 11.7 250.2 12.3 248.5 13.1 248.5 C 12.6 248.2 11.6 247.3 11.6 246.5 C 11.6 245.5 12.1 244 12.6 244 C 12.1 243.7 11.3 242.8 12.1 242 C 11.7 241 11.4 238.9 12.6 238.5 L 17.6 0 L 74.6 0 L 78.6 284 L 0.1 277.5 Z')));
+      }
     }
     var o2 = document.createElement('div'); o2.className = 'ov2';
     var pad = function (i) { return String(i + 1).padStart(2, '0'); };
@@ -54,12 +122,11 @@
       '</section>' +
       SECS.map(function (s, i) {
         return '<section class="ov2-sec"><a class="ov2-stage" href="' + s.h + '" style="--g:' + s.g + (s.ink ? ';--ink:' + s.ink : '') + '" aria-label="' + s.n + ': ' + s.d + '">' +
-          '<span class="ov2-count" aria-hidden="true">' + pad(i) + ' / ' + String(SECS.length).padStart(2, '0') + '</span>' +
           '<div class="ov2-media">' + (s.scene ? scene(s.scene) : s.v ? '<video src="' + s.v + '" muted loop playsinline preload="none"></video>' : '<img src="' + s.i + '" alt="" loading="lazy" />') + '</div>' +
           '<div class="ov2-copy"><b>' + s.n + '</b></div></a></section>';
       }).join('') +
       '<footer class="ov2-foot"><video class="ov2-blur" src="../assets/overview/home-hero-blur.mp4?v=2" muted loop playsinline preload="none" aria-hidden="true"></video>' +
-        footLine() + '</footer>';
+        footLine() + '<button class="ov2-top" type="button">Back to top<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 13V3m0 0L3.5 7.5M8 3l4.500 4.500" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></footer>';
     document.body.insertBefore(o2, document.body.firstChild);
     var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     var on2 = function () { return true; };
@@ -98,10 +165,11 @@
     }
     // Rollover for the layered scenes: the cursor's position across the screen, eased, drives every layer in that scene
     [].forEach.call(o2.querySelectorAll('.ov2-px'), function (pxEl) {
-      var st = pxEl.closest('.ov2-stage'), ls = pxEl.querySelectorAll('[data-sx]'), art = pxEl.querySelector('.ov2-art'), tx = 0, ty = 0, x = 0, y = 0, rf = 0;
-      function fit() { var k = 1, aw = +art.dataset.w, ah = +art.dataset.h;   // the artboard is scaled as one piece: to the screen's width, or to cover it
-        art.style.setProperty('--k', (art.dataset.fit === 'cover' ? Math.max(st.clientWidth / aw, st.clientHeight / ah) : st.clientWidth / aw).toFixed(4));
-        [].forEach.call(ls, function (l) { l.style.setProperty('--sx', (l.dataset.sx * k).toFixed(2)); l.style.setProperty('--sy', (l.dataset.sy * k).toFixed(2)); }); }
+      var st = pxEl.closest('.ov2-stage'), ls = pxEl.querySelectorAll('[data-sx]'), arts = pxEl.querySelectorAll('.ov2-art'), tx = 0, ty = 0, x = 0, y = 0, rf = 0;
+      function fit() {   // each artboard is scaled as one piece: to the screen's width, or to cover it (times its over-size, if any)
+        [].forEach.call(arts, function (art) { var aw = +art.dataset.w, ah = +art.dataset.h, over = +art.dataset.over || 1;
+          art.style.setProperty('--k', ((art.dataset.fit === 'cover' ? Math.max(pxEl.clientWidth / aw, pxEl.clientHeight / ah) : pxEl.clientWidth / aw) * over).toFixed(4)); });
+        [].forEach.call(ls, function (l) { l.style.setProperty('--sx', (+l.dataset.sx).toFixed(2)); l.style.setProperty('--sy', (+l.dataset.sy).toFixed(2)); }); }
       fit(); addEventListener('resize', fit);
       function run() { x += (tx - x) * 0.07; y += (ty - y) * 0.07; pxEl.style.setProperty('--mx', x.toFixed(4)); pxEl.style.setProperty('--my', y.toFixed(4));
         rf = (Math.abs(tx - x) > 0.0005 || Math.abs(ty - y) > 0.0005) ? requestAnimationFrame(run) : 0; }
@@ -110,6 +178,10 @@
         tx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - 0.5) * 2)); ty = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height - 0.5) * 2)); kick(); });
       st.addEventListener('pointerleave', function () { tx = 0; ty = 0; kick(); });
     });
+    // Phone: each block fades and slides in from the left as it arrives (the inside pages' loading motion). Nothing is tied to scroll position.
+    if ('IntersectionObserver' in window) { var seenIO = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); seenIO.unobserve(e.target); } }); }, { threshold: 0.12 });
+      [].forEach.call(o2.querySelectorAll('.ov2-sec'), function (s) { seenIO.observe(s); }); }
+    else [].forEach.call(o2.querySelectorAll('.ov2-sec'), function (s) { s.classList.add('is-in'); });
     var tick = false;
     // Lockup: as the landing scrolls away, "brand" shrinks from the big wordmark into the header and the logo slides left, so
     // "headout brand" ends up centred. Lockup proportions from the Figma lockup: 344.77 wide, logo 221.84, brand 107.7 starting at 237.07, 31.2 tall.
@@ -120,15 +192,20 @@
       var q = Math.min(1, Math.max(0, window.scrollY / (vh * 0.8))); q = q * q * (3 - 2 * q);
       if (o2.classList.contains('is-open')) q = 1;                   // inside the menu the header is always the small "headout brand" lockup
       var x0 = (vw - W) / 2, y0 = vh - vh * 0.051 - Hb, s1 = 107.7 * k / W;
-      var x1 = (vw - 344.77 * k) / 2 + 237.07 * k, y1 = logoEl.offsetTop;
+      var left1 = vw <= 860 ? 14 : (vw - 344.77 * k) / 2;            // where the small lockup ends up: centred on wide screens, on the left margin on a phone (in line with the page names)
+      var x1 = left1 + 237.07 * k, y1 = logoEl.offsetTop;
       var sc = Math.pow(s1, q);                                      // scale eases geometrically, so it doesn't collapse in the first few pixels
       var f = (1 - sc) / (1 - s1);                                   // position follows the scale, keeping the path straight
       brandEl.style.transform = 'translate(' + (x0 + (x1 - x0) * f).toFixed(2) + 'px,' + (y0 + (y1 - y0) * f).toFixed(2) + 'px) scale(' + sc.toFixed(5) + ')';
-      logoEl.style.setProperty('--lx', (61.465 * k * f).toFixed(2) + 'px');
+      logoEl.style.setProperty('--lx', (((vw - 221.84 * k) / 2 - left1) * f).toFixed(2) + 'px');
       // tone: dark over a white band, white over footage
       var ym = lr.top + lr.height / 2, dark = false, darkM = false;
       heroEl = heroEl || o2.querySelector('.ov2-hero');
-      if (heroEl.getBoundingClientRect().bottom <= ym) {
+      if (vw <= 860) {   // phone: the sections are a plain list on white, with the header on a white bar
+        var fr = o2.querySelector('.ov2-foot').getBoundingClientRect();
+        dark = darkM = heroEl.getBoundingClientRect().bottom <= ym + 24 && fr.top > ym + 24 && !o2.classList.contains('is-open');
+        o2.classList.toggle('is-bar', dark);
+      } else if (heroEl.getBoundingClientRect().bottom <= ym) {
         for (var i = 0; i < stages.length; i++) {
           var r = stages[i].getBoundingClientRect(); if (r.top > ym || r.bottom <= ym) continue;
           var p = parseFloat(stages[i].style.getPropertyValue('--p')) || 0, small = vw <= 860;
@@ -168,6 +245,14 @@
       if (Math.abs(d) < 0.4) { window.scrollTo({ top: sGoal, behavior: 'instant' }); sGoal = null; sRaf = 0; return; }
       sPos += d * 0.085; window.scrollTo({ top: sPos, behavior: 'instant' }); sRaf = requestAnimationFrame(glide);
     }
+    // Back to top, from the footer
+    o2.querySelector('.ov2-top').addEventListener('click', function () {
+      cancelAnimationFrame(sRaf); sRaf = 0; sGoal = null;
+      if (calm) { window.scrollTo({ top: 0, behavior: 'instant' }); return; }
+      // a short, fixed-length run that starts at full speed, however long the page is (the browser's own smooth scroll takes its time)
+      var from = window.scrollY, t0 = performance.now(), D = 450;
+      (function up(now) { var t = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - t, 4); window.scrollTo({ top: from * (1 - e), behavior: 'instant' }); if (t < 1) sRaf = requestAnimationFrame(up); else sRaf = 0; })(t0);
+    });
     addEventListener('wheel', function (e) {
       if (!on2() || calm || e.ctrlKey || root.classList.contains('ov2-lock')) return;
       e.preventDefault();

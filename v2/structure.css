@@ -1,0 +1,66 @@
+/* Structure shared by the inside pages: the sidebar (pages, with the current page's buckets and the arrow on the one in view)
+   and the three-level heading scale (page name, bucket, sub-heading), on desktop and phone. See structure.js for the sidebar tracking. */
+/* ── Buckets: every inside page ─────────────
+   Three levels instead of two: page name 72, bucket 44, sub-heading 22. Separation by type and space only. */
+.bucket { margin-top: calc(var(--section-gap) * 1.25); scroll-margin-top: var(--space-24); }
+.bucket-t { margin: 0; font-family: var(--hd); font-weight: 500; font-size: clamp(32px, calc(38 * var(--u)), 44px); line-height: 1.1; letter-spacing: -0.02em; color: var(--grey-900); text-wrap: balance; }
+.bucket + .section, .bucket + .logo-pair { padding-top: var(--space-48); }
+.bucket + .section.bucket-first { padding-top: var(--space-24); }
+.content.bk .section .h2 { font-size: 22px; line-height: 28px; letter-spacing: 0; }
+.content.bk .section .h3 { font-size: 22px; line-height: 28px; }
+.content.bk .section .h2.bucket-swap { display: none; }
+.content.bk .section .h2.bucket-alt { display: block; }
+.content .section .bucket-swap { display: none; }
+.content .section .body.bucket-alt, .content.bk .section .h3.bucket-alt { display: block; }
+.section.bucket-bare > .section-head, .section.bucket-noh3 .subsection .h3:not(.bucket-alt) { display: none; }
+.section.bucket-bare > .section-head + * { margin-top: 0; }
+.section.bucket-bare .exp-tray > :first-child { margin-top: 0; }
+.bucket + .section.bucket-bare { padding-top: var(--space-32); }
+.page-title { font-size: clamp(48px, calc(62 * var(--u)), 72px); line-height: 1; letter-spacing: -0.02em; }
+/* Phone: the big levels shrink, body stays (after headout.com's About and Careers pages: 36 / 28 / 20-24 / 17 / 14).
+   Every level keeps a visible step, and a bucket sits close to the section it names: 56 above, 20 below. */
+@media (max-width: 860px) {
+  .page-title { font-size: 36px; line-height: 40px; }
+  .bucket { margin-top: 56px; }
+  .bucket-t { font-size: 28px; line-height: 34px; letter-spacing: -0.01em; }
+  .content.bk .section .h2, .content.bk .section .h3 { font-size: 20px; line-height: 26px; }
+  .bucket + .section, .bucket + .logo-pair { padding-top: 20px; }
+  .bucket + .section.bucket-first { padding-top: 12px; }
+  .bucket + .section.bucket-bare { padding-top: 20px; }
+  .bucket + .logo-pair > .section:first-child { padding-top: 0; }
+}
+
+/* ── N · Sidebar: pages with their buckets  ─────────────────────────────
+   Two clear levels, the way headout.com's About and Careers pages separate theirs: the parent in Halyard Display Medium,
+   larger and dark; the children in Halyard Text Regular, smaller and grey. One weight for headings, size does the rest.
+   The bucket in view gets the site's forward arrow, which slides in from the left. */
+@font-face { font-family: 'Halyard Display'; font-weight: 400; font-display: swap; src: url('../assets/shared/fonts/HalyardDisplay-Regular.woff2') format('woff2'); }
+.snav { display: grid; gap: calc(2 * var(--u)); list-style: none; margin: 0; padding: 0; }
+/* type after the Explore menu on Headout's venue pages: one typeface (Halyard Text), one size for the page names, tall calm rows.
+   The white patch says which page you are on, so the text does not have to. */
+.snav-page { display: block; padding: calc(10 * var(--u)) calc(12 * var(--u)); margin-inline: calc(-4 * var(--u)) 0; border-radius: 10px;
+  font-family: var(--ht); font-weight: 400; font-size: calc(16 * var(--t)); line-height: calc(22 * var(--t)); letter-spacing: 0;
+  color: #444; text-decoration: none; transition: color 150ms ease, background-color 150ms ease; }
+.snav-page[aria-current="page"] { color: var(--grey-900); font-weight: 500; background: #fff;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.07), 0 1px 2px rgb(0 0 0 / 0.04); margin-block: calc(2 * var(--u)) calc(4 * var(--u)); }
+.snav-page[aria-current="page"]:hover { background: #fff; }
+.snav-sub { list-style: none; margin: calc(2 * var(--u)) 0 calc(10 * var(--u)); padding: 0; display: grid; }
+.snav-item { position: relative; display: block; padding: calc(6 * var(--u)) calc(8 * var(--u)) calc(6 * var(--u)) calc(34 * var(--u)); border-radius: var(--radius-6);
+  font-family: var(--ht); font-size: calc(14 * var(--t)); line-height: calc(20 * var(--t)); font-weight: 400; color: var(--grey-700); text-decoration: none; transition: color 150ms ease, background-color 150ms ease; }
+.snav-item::before { content: ""; position: absolute; left: calc(12 * var(--u)); top: 50%; width: calc(14 * var(--u)); height: calc(14 * var(--u)); margin-top: calc(-7 * var(--u));
+  background: currentColor; opacity: 0; transform: translateX(calc(-6 * var(--u))); transition: opacity 180ms ease, transform 260ms cubic-bezier(.3, 0, .2, 1);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+.snav-item[aria-current="true"] { color: var(--grey-900); }
+.snav-item[aria-current="true"]::before { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .snav-item::before { transition: none; } }
+@media (hover: hover) and (pointer: fine) {
+  .snav-page:hover, .snav-item:hover { background: rgb(0 0 0 / 0.04); color: var(--grey-900); }
+}
+/* A hairline between the sidebar and the page, as thin as the screen can draw it (after ChatGPT's sidebar) */
+.sidebar { border-right: 1px solid rgb(0 0 0 / 0.08); }
+@media (min-resolution: 2dppx) { .sidebar { border-right: 0.5px solid rgb(0 0 0 / 0.14); } }
+/* the phone menu follows the sidebar: just the pages. No Overview row (the logo goes there), no group labels, no Asset bank */
+.m-drawer .m-list > li:has(> a[href$="overview.html"]),
+.m-drawer .m-list > .m-group,
+.m-drawer .m-list > li:has(> .is-locked) { display: none; }

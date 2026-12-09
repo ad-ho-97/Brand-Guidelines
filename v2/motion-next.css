@@ -1,0 +1,150 @@
+/* Motion page from headout-motion-page.vercel.app (a Figma export laid out for a fixed 1038 px column), inside our shell.
+   Each block sits in .mf and is zoomed as one piece to the width of our content column (motion-next.js sets --mfz). */
+
+  .pa{display:flex;flex-direction:column;gap:40px;align-items:flex-start;width:100%}
+  .pa *{box-sizing:border-box}
+  .pa-head{display:flex;flex-direction:column;gap:8px;width:100%}
+  .pa-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:40px;width:100%;align-items:stretch}
+  .pa-side{display:flex;flex-direction:column;justify-content:space-between;gap:32px;min-width:0}
+  .pa-tabs{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+  .pa .pa-tab{appearance:none;cursor:pointer;height:38px;padding:0 16px;border-radius:10px;border:1px solid #e2e2e2;background:#fff;color:#666;white-space:nowrap;text-align:left;transition:background-color .15s ease,color .15s ease,border-color .15s ease}
+  .pa .pa-tab:hover{border-color:#c4c4c4;color:#222}
+  .pa .pa-tab[aria-selected="true"]{background:#222;border-color:#222;color:#fff}
+  .pa .pa-tab:focus-visible{outline:2px solid #8000ff;outline-offset:2px}
+  .pa-info:has(.pa-tag){position:relative;padding-left:16px;gap:4px}
+  #brand-shows-up .pa-info{position:relative;padding-left:16px}
+  .pa-info:has(.pa-tag)::before,#brand-shows-up .pa-info::before{content:"";position:absolute;left:0;top:2px;bottom:2px;width:1.8px;border-radius:999px;background:rgba(0,0,0,.2)}
+  .pa .pa-tag{margin:0;font-size:13px;line-height:18px;color:#222}
+  .pa-info{display:flex;flex-direction:column;gap:10px}
+  .pa-info[hidden]{display:none}
+  .pa-desc,.pa-meta{margin:0}
+  .pa .pa-chip{display:inline-flex;align-self:flex-start;background:#222;border-radius:9px;padding:5px 10px;margin-top:2px}
+  .pa .pa-chip p{margin:0}
+  .pa-media{min-width:0}
+  .pa-stage{position:relative;width:100%;aspect-ratio:3/2;container-type:size;border-radius:16px;overflow:hidden;background:#f4f4f4;border:1px solid #e2e2e2}
+  .pa-stage[hidden]{display:none}
+  .pa-stage--white{background:#fff}
+  .pa-center{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+  .pa-loader-frame{position:relative;flex:none;width:469px;height:216px;transform:scale(1.5)}
+  /* One phone for all four patterns: flat frame cropped at the bottom with a fade, as in the Portal brand guidelines (600 x 400 scene, scaled to the stage) */
+  #pa-stage-phone{background:#f6f6f4}
+  .pa-scene{position:absolute;left:0;top:0;width:600px;height:400px;transform-origin:0 0;transform:scale(var(--pa-s,1))}
+  .pa-phone{position:absolute;left:145.56px;top:28px;transform-origin:50% 0;transform:translateY(0) scale(1);width:308.88px;height:613.36px;transition:transform .5s cubic-bezier(.75,0,.25,1);box-sizing:border-box;border:1.5px solid #7e7e80;border-radius:43.2px;background:#000;box-shadow:inset 0 0 0 1.8px #1f1f24,0 1.5px 4px rgba(0,0,0,.06),0 13px 29px rgba(0,0,0,.1)}
+  .pa-phone__screen{position:absolute;left:4.44px;top:5.5px;width:297px;height:599px;border-radius:37px;overflow:hidden;background:#fff}
+  .pa-phone__video{position:absolute;left:0;width:297px;height:644px;max-width:none;object-fit:cover;display:block;opacity:0;transition:opacity 0s linear .25s}
+  .pa-phone__video[data-for="press"]{top:0;object-position:top}
+  .pa-phone__video[data-for="nav"]{bottom:0;object-position:bottom}
+  [data-state="press"] .pa-phone__video[data-for="press"],[data-state="nav"] .pa-phone__video[data-for="nav"],[data-state="reveal"][data-variant="tag"] .pa-phone__video[data-for="reveal"],[data-state="reveal"][data-variant="pay"] .pa-phone__video[data-for="pay"]{opacity:1}
+  /* In-page reveals, example 2: the payment screen fills the whole phone, so the whole phone is shown */
+  .pa-phone__video[data-for="pay"]{top:0;height:599px;object-position:50% 50%}
+  /* In-page reveals: the square clip sits at the bottom of the screen and fades into white above it */
+  .pa-phone__video[data-for="reveal"]{bottom:16px;height:297px;object-position:bottom;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 22px);mask-image:linear-gradient(to bottom,transparent 0,#000 22px)}
+  /* Loading: the blimp loader centred on a white screen */
+  .pa-phone__load{position:absolute;left:0;top:0;width:297px;height:599px;background:#fff;opacity:0;transition:opacity 0s linear .25s}
+  [data-state="load"] .pa-phone__load{opacity:1}
+  .pa-phone__load .pa-loader-frame{position:absolute;left:50%;top:50%;margin:-108px 0 0 -234.5px;transform:scale(.8)}
+  /* when the phone does not move between two screens, swap with a short cross-fade instead of a cut */
+  .pa-stage.is-still .pa-phone__video,.pa-stage.is-still .pa-phone__load{transition:opacity .25s ease}
+  /* Press shows the top of the phone; Navigation slides it up so the bottom (where the taps are) is in view */
+  [data-state="nav"] .pa-phone{transform:translateY(-269.36px) scale(1)}
+  [data-state="load"] .pa-phone{transform:translateY(-134.68px) scale(1)}
+  /* In-page reveals: zoom in 1.7x on the price, the discount tag and the button, with a few lines of the page above for context */
+  [data-state="reveal"] .pa-phone{transform:translateY(-707.3px) scale(1.7)}
+  /* example 2 (payment success): the whole phone, scaled to sit in the frame with even space around it */
+  [data-state="reveal"][data-variant="pay"] .pa-phone{transform:translateY(-2.8px) scale(.57)}
+  /* the slide takes 0.5s with 75% ease on both ends; everything on the screen swaps at 0.25s, when the phone is at its fastest */
+  .pa-stage.is-snap *{transition:none!important}
+  /* clean top bar: the clips' own status bar is covered by a stretched blank row from the clip, so the mock island sits on a plain header */
+  .pa-phone__sbar{position:absolute;left:0;top:0;width:297px;height:44px;display:block;background:#fff;transition:opacity 0s linear .25s}
+  [data-state="reveal"][data-variant="pay"] .pa-phone__sbar{opacity:0}
+  .pa-phone__island{position:absolute;left:115.53px;top:18.2px;width:74.82px;height:21.46px;border-radius:12.6px;background:#000}
+  .pa-scene__fade{position:absolute;left:0;width:600px;height:101px;pointer-events:none;opacity:0;transition:opacity 0s linear .25s}
+  .pa-scene__fade--top{top:0;background:linear-gradient(to top,rgba(250,250,250,0),#fafafa)}
+  .pa-scene__fade--bottom{bottom:0;background:linear-gradient(to bottom,rgba(250,250,250,0),#fafafa)}
+  [data-state="nav"] .pa-scene__fade--top,[data-state="load"] .pa-scene__fade--top,[data-state="reveal"][data-variant="tag"] .pa-scene__fade--top,[data-state="press"] .pa-scene__fade--bottom,[data-state="load"] .pa-scene__fade--bottom{opacity:1}
+  /* Fake name and email painted over the real ones once the checkout form shows (clip is 884 x 1920, the form appears at 2.0s) */
+  .pa-pii{position:absolute;left:0;bottom:0;width:297px;height:644px;pointer-events:none;opacity:0;transition:opacity 0s linear .25s}
+  [data-state="nav"] .pa-pii{opacity:1}
+  .pa-pii span{visibility:hidden}
+  /* the taps: the easing card's touch circle (same size, opacity, colours: its saved Touch circle settings), driven by the clip's own time.
+     Navigation taps Next; Press and selection taps each date (placed per tap from the script) */
+  .pa-tap{position:absolute;width:0;height:0;display:none;pointer-events:none}
+  .pa-tap--nav{left:222.8px;top:559px}
+  [data-state="nav"] .pa-tap--nav,[data-state="press"] .pa-tap--press{display:block}
+  .pa-tap__dot{position:absolute;left:0;top:0;box-sizing:border-box;border-radius:50%;border:0 solid #fff;opacity:0;will-change:transform,opacity}
+  .pa-pii.is-on span{visibility:visible}
+  .pa-pii span{position:absolute;left:5.8%;width:70%;display:flex;align-items:center;box-sizing:border-box;padding-left:3px;background:#fff;color:#111;font-size:11.6px;line-height:1;white-space:nowrap}
+  /* the two examples for In-page reveals */
+  .pa-toggle{display:inline-flex;align-self:flex-start;gap:2px;padding:3px;border:1px solid #e2e2e2;border-radius:10px;background:#fff}
+  .pa .pa-tog{appearance:none;cursor:pointer;height:26px;padding:0 12px;border:0;border-radius:7px;background:transparent;color:#666;white-space:nowrap;transition:background-color .15s ease,color .15s ease}
+  .pa .pa-tog:hover{color:#222}
+  .pa .pa-tog[aria-pressed="true"]{background:#222;color:#fff}
+  .pa .pa-tog:focus-visible{outline:2px solid #8000ff;outline-offset:2px}
+  .pa-square{position:relative;flex:none;height:100%;aspect-ratio:1}
+  @media (max-width:900px){
+    .pa-body{grid-template-columns:minmax(0,1fr);gap:24px}
+    .pa-side{gap:20px}
+    .pa-tabs{flex-direction:row;flex-wrap:wrap}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .pa .pa-tab,.pa .pa-tog,.pa-phone,.pa-phone__video,.pa-phone__load,.pa-scene__fade,.pa-pii{transition:none}
+  }
+
+.mf { width: 100%; margin-top: var(--space-32); }
+.mf-in { width: 1038px; zoom: var(--mfz, 1); }
+.mf-hero { margin-top: var(--space-32); }
+html.fp-clean .swap-bar { display: none !important; }
+/* the Figma blocks keep their own headers in the markup (their scripts hang controls off them) but ours are the ones shown */
+.mf-head-off { display: none !important; }
+
+/* ── Two kinds of movement: the two cards, made systematic ─────────────────────────────────
+   One weight for headings and size for hierarchy (as on headout.com's About and Careers pages): no tracked capitals.
+   The facts read as a small table: label left in grey, value right in black, a hairline between rows. */
+.tk-new[data-name="Definitions"] > div > p:first-child { font-size: 22px; line-height: 28px; }
+.tk-new[data-name="Definitions"] > div > p:nth-child(2) { margin-top: 4px; color: #666; }
+.tk-new[data-name="Definitions"] [data-name="Facts"] { gap: 0; margin-top: 24px; }
+.tk-new[data-name="Definitions"] [data-name="Facts"] > div { padding: 11px 0; border-top: 1px solid #ececec; align-items: baseline; }
+.tk-new[data-name="Definitions"] [data-name="Facts"] > div:last-child { padding-bottom: 0; }
+.tk-new[data-name="Definitions"] [data-name="Facts"] > div > p:first-child { flex: 0 0 38%; font-size: 14px; line-height: 21px; letter-spacing: 0; color: #666; }
+.tk-new[data-name="Definitions"] [data-name="Facts"] > div > p:last-child { font-size: 15px; line-height: 22px; color: #222; }
+
+/* ── Phone: blocks made of two columns stack into one, and are zoomed to a single column's width so they stay readable ── */
+@media (max-width: 860px) {
+  #donts .mf-in { width: 505px; zoom: calc(var(--mfz, 1) * 1038 / 505); }
+  #donts [data-name="06 · Five things we never do"] [data-name="Don't tiles"] { grid-template-columns: 1fr; }   /* their grid, one card to a row */
+  #overview .mf-in { width: 511px; zoom: calc(var(--mfz, 1) * 1038 / 511); }
+  #overview .tk-new[data-name="Definitions"] { flex-direction: column; }
+  #overview .tk-new[data-name="Definitions"] > div { flex: none; width: 100%; }
+}
+
+/* heading and intro used inside a left column (In product, In brand); sizes are written for the block's own zoom */
+.st-head-t { margin: -6px 0 0; font: 500 48px/1.1 'Halyard Display', 'Halyard Display:Medium', sans-serif; letter-spacing: -0.02em; color: #222; }
+.st-head-b { margin: 18px 0 0; font: 400 16.4px/26px 'Halyard Text', 'Halyard Text:Book', sans-serif; color: #222; text-wrap: pretty; }
+
+/* In product, In brand: name and intro at the top of the left column; the description stays at its foot, level with the card */
+.section.has-side-head > .section-head { display: none; }
+html.x-buckets .bucket:has(+ .section.has-side-head) { display: none; }
+#product.has-side-head, #brand.has-side-head { padding-top: calc(var(--section-gap) * 1.25); }
+.section.has-side-head > .mf { margin-top: 0; }
+.pa-side.has-head { justify-content: flex-start; gap: 16px; }
+.pa-head-in .st-head-b { margin-top: 12px; }   /* tightened so a two-line heading still leaves the column exactly as tall as the card */
+.pa-side.has-head .pa-infos { margin-top: auto; }
+.pa-head-in .st-head-t { font-size: 46px; }
+@media (max-width: 860px) { #product.has-side-head, #brand.has-side-head { padding-top: 56px; } }
+
+/* ── Phone: Product interaction and Brand motion at real size, not the shrunken desktop block. The text and tabs stack
+   above the card (the block's own narrow layout), and the tabs become proper tap targets, as on the Layout page's grid buttons. ── */
+@media (max-width: 860px) {
+  #product .mf-in, #brand .mf-in { width: 100%; zoom: 1; }
+  #product .pa-body, #brand .pa-body { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  /* heading, intro, tabs, then the card, then the description as its caption */
+  #product .pa-side, #brand .pa-side { display: contents; }
+  #product .pa-head-in, #brand .pa-head-in { order: 0; }
+  #product .pa-tabs, #brand .pa-tabs { order: 1; }
+  #product .pa-media, #brand .pa-media { order: 2; }
+  #product .pa-infos, #brand .pa-infos { order: 3; margin-top: 0; }
+  .pa-head-in .st-head-t { margin: 0; font-size: 28px; line-height: 34px; letter-spacing: -0.01em; }
+  .pa-head-in .st-head-b { margin-top: 10px; font-size: 15px; line-height: 24px; }
+  #product .pa-tabs, #brand .pa-tabs { flex-direction: row; flex-wrap: wrap; gap: 8px; width: 100%; }
+  #product .pa-tab, #brand .pa-tab { height: auto; min-height: 44px; padding: 0 16px; font-size: 15px !important; line-height: 20px !important; border-radius: 10px; flex: 1 1 auto; text-align: center; }
+}

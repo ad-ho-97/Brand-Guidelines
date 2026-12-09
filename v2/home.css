@@ -122,17 +122,80 @@ html.ov2-lock { overflow: hidden; }
 
 /* footer (Figma 14657:3844): the blurred film again, the line in the middle, headout.com bottom right */
 .ov2-foot { position: relative; height: 100svh; min-height: 480px; overflow: hidden; background: #3a12b8; color: #fff; }
-/* the line, set large along the bottom (Figma 14657:3855): Regular 163.73 over Italic 183.55 on a 1497 frame, both at 1.1 line-height */
-.ov2-foot-text { position: absolute; left: 0; right: 0; bottom: 3.4vw; margin: 0; text-align: center; color: #fff; font-family: var(--hd, 'Halyard Display', sans-serif); font-weight: 400; }
-.ov2-foot-text .l { display: block; white-space: nowrap; line-height: 1.1; overflow: hidden; padding: 0 .12em .16em; margin-bottom: -.16em; }
-.ov2-foot-text .l1 { font-size: 10.937vw; }
-.ov2-foot-text .l2 { font-size: 12.261vw; font-style: italic; margin-top: -1.74vw; }
+/* the line along the bottom (Figma 14895:4529): Regular over Italic, both 99.35 on a 1497 frame at 1.1 line-height, 77 from the foot */
+.ov2-foot-text { position: absolute; left: 0; right: 0; bottom: 5.16vw; margin: 0; text-align: center; color: #fff; font-family: var(--hd, 'Halyard Display', sans-serif); font-weight: 400; }
+.ov2-foot-text .l { display: block; white-space: nowrap; line-height: 1.1; padding: 0 .12em .16em; margin-bottom: -.16em; }
+.ov2-foot-text .l1 { font-size: 6.637vw; }
+.ov2-foot-text .l2 { font-size: 6.637vw; font-style: italic; margin-top: -.335vw; }
 .ov2-foot-text .w { display: inline-block; position: relative; color: inherit; text-decoration: none; }
-/* reveal: every letter rises from below its line, one after another (as on the reference footer) */
-.ov2-foot-text .c { display: inline-block; transform: translateY(128%); transition: transform 0s; will-change: transform; }
-.ov2-foot.is-in .ov2-foot-text .c { transform: none; transition: transform 1100ms cubic-bezier(.16, 1, .3, 1); transition-delay: calc(var(--i) * 24ms); }
+/* reveal: forward motion, as on the page names and buttons. Each letter sets off from behind its place, leaning into the move, and straightens as it lands */
+.ov2-foot-text .c { display: inline-block; opacity: 0; transform: translateX(-.55em) skewX(-16deg) scaleY(.95); transform-origin: 50% 100%; transition: transform 0s, opacity 0s; will-change: transform; }
+.ov2-foot.is-in .ov2-foot-text .c { opacity: 1; transform: none; transition: transform 900ms cubic-bezier(.16, 1, .3, 1), opacity 340ms ease; transition-delay: calc(var(--i) * 30ms); }
 /* "Home" links to headout.com; its underline draws in once the letters have landed */
 .ov2-foot-text a.w::after { content: ""; position: absolute; left: .02em; right: .02em; top: 1.049em; height: .0647em; background: currentColor; transform: scaleX(0); transform-origin: 0 50%; transition: transform 0s; }
 .ov2-foot.is-in .ov2-foot-text a.w::after { transform: none; transition: transform 800ms cubic-bezier(.16, 1, .3, 1) 1500ms; }
 .ov2-foot-text a.w:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
-@media (prefers-reduced-motion: reduce) { .ov2-foot-text .c { transform: none; } .ov2-foot-text a.w::after { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .ov2-foot-text .c { transform: none; opacity: 1; } .ov2-foot-text a.w::after { transform: none; } }
+
+/* Scenes from Figma section 14858:4291: a wide artboard and a separate tall one for phones */
+.ov2-art.is-m { display: none; }
+@media (max-width: 860px) { .ov2-art.is-d:not(:only-child) { display: none; } .ov2-art.is-m { display: block; } }
+/* a window onto a picture (crops, mirrored pictures, shaped cut-outs) */
+.ov2-art .cw { overflow: hidden; }
+.ov2-art .cw > img, .ov2-art .pc > * { position: absolute; max-width: none; margin: 0; }
+.ov2-px[data-scene="colour"] { background: #6f9fd6; }
+.ov2-px[data-scene="type"] { background: #3a2a1c; }
+.ov2-px[data-scene="layout"] { background: #c98a2b; }
+.ov2-px[data-scene="photo"] { background: #030202; }
+/* Colour: the banner's own copy */
+.ov2-art .pc h4 { font: 500 54px/1 'Halyard Display', sans-serif; color: #fff; }
+.ov2-art .pc p { font: 400 20px/1.2 'Halyard Text', sans-serif; letter-spacing: .006em; color: #fff; }
+.ov2-art .pc b { display: flex; align-items: center; justify-content: center; padding-bottom: .1em; box-sizing: border-box; background: #fff; color: #444; font: 500 21px/1.2 'Halyard Display', sans-serif; letter-spacing: .04em; white-space: nowrap; }
+/* Typography: the notification on glass. --s scales it between the wide artboard (1) and the phone one */
+.ov2-art .tl { display: flex; align-items: center; gap: calc(27.9px * var(--s)); width: calc(708px * var(--s)); height: calc(156.9px * var(--s)); padding: 0 calc(24.4px * var(--s));
+  border-radius: calc(43.5px * var(--s)); -webkit-backdrop-filter: blur(calc(22px * var(--s))) saturate(1.3) brightness(1.08); backdrop-filter: blur(calc(22px * var(--s))) saturate(1.3) brightness(1.08);
+  background: linear-gradient(180deg, rgb(255 255 255 / .16), rgb(255 255 255 / .05));
+  box-shadow: inset 0 0 0 calc(1.5px * var(--s)) rgb(255 255 255 / .38), inset 0 calc(3px * var(--s)) calc(8px * var(--s)) rgb(255 255 255 / .22), 0 calc(14px * var(--s)) calc(40px * var(--s)) rgb(0 0 0 / .22); }
+.ov2-art .tl > img { position: static; flex: none; width: calc(108.1px * var(--s)); height: calc(108.1px * var(--s)); max-width: none; }
+.ov2-art .tl > p { margin: 0; display: grid; gap: calc(7px * var(--s)); color: #fff; font-size: calc(34.877px * var(--s)); white-space: nowrap; }
+.ov2-art .tl b { font: 500 1em/1.1 'Halyard Display', sans-serif; }
+.ov2-art .tl span { font: 400 1em/1.3 'Halyard Text', sans-serif; }
+
+/* footer: the line keeps a readable size on phones, and a small "Back to top" sits in the bottom-right corner */
+@media (max-width: 860px) { .ov2-foot-text { bottom: 96px; } .ov2-foot-text .l1, .ov2-foot-text .l2 { font-size: 9.4vw; } .ov2-foot-text .l2 { margin-top: -.5vw; } }
+.ov2-top { position: absolute; right: max(20px, 2.4vw); bottom: max(20px, 2.4vw); z-index: 2; display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px 0 18px;
+  border: 1px solid rgb(255 255 255 / .45); border-radius: 999px; background: rgb(255 255 255 / .1); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  color: #fff; font: 500 14px/1 'Halyard Text', sans-serif; cursor: pointer; transition: background-color 200ms ease, border-color 200ms ease; }
+.ov2-top svg { width: 14px; height: 14px; transition: transform 300ms cubic-bezier(.16, 1, .3, 1); }
+@media (hover: hover) { .ov2-top:hover { background: rgb(255 255 255 / .22); border-color: #fff; } .ov2-top:hover svg { transform: translateY(-3px); } }
+.ov2-top:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+
+/* ── Phone: a plain, static list. The page name sits above its picture; the picture is the phone artwork cropped to 4:5
+   (evenly, top and bottom), padded to line up with the name, with the inside pages' rounded corners. No pinning, no growing,
+   nothing tied to scroll position. Each block taps through to its page. ── */
+@media (max-width: 860px) {
+  .ov2-sec { height: auto; padding: 40px 16px 0; background: #fff; }
+  .ov2-sec + .ov2-sec { margin-top: -1px; padding-top: 41px; }   /* the blocks overlap by a pixel, so the dark page colour never shows as a hairline between them */
+  .ov2-sec:last-of-type { padding-bottom: 56px; }
+  .ov2-stage { position: relative; top: auto; height: auto; min-height: 0; overflow: visible; display: flex; flex-direction: column; gap: 14px; color: #222; background: none; }
+  .ov2-count { display: none; }
+  .ov2-copy { position: static; order: -1; display: block; text-align: left; pointer-events: auto; }
+  .ov2-copy b { position: static; padding: 0; font-weight: 500; font-size: 28px; line-height: 34px; letter-spacing: -0.01em; color: #222; }
+  .ov2-media { position: relative; inset: auto; aspect-ratio: 4 / 5; clip-path: none; border-radius: 16px; overflow: hidden; }
+  .ov2-media::after { content: none; }
+  .ov2-stage:focus-visible { outline: 2px solid #222; outline-offset: 6px; border-radius: 16px; }
+  /* arrival */
+  .ov2-sec .ov2-stage { opacity: 0; translate: -24px 0; transition: opacity 600ms ease, translate 900ms cubic-bezier(.16, 1, .3, 1); }
+  .ov2-sec.is-in .ov2-stage { opacity: 1; translate: 0 0; }
+  /* the header stays put on a white bar once the landing film has gone */
+  .ov2.is-tucked:not(.is-open) .ov2-logo, .ov2.is-tucked:not(.is-open) .ov2-brand { translate: none; opacity: 1; pointer-events: auto; }
+  /* logo and menu share one centre line inside the bar; the menu's two strokes end on the right margin */
+  .ov2-logo { top: 26px; }
+  .ov2-menu { top: 12px; right: 6px; }
+  .ov2 { background: #fff; }   /* white behind the list, so no seam between blocks can show the dark page colour */
+  .ov2::before { content: ""; position: fixed; z-index: 30; left: 0; right: 0; top: 0; height: 72px; background: rgb(255 255 255 / .94);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); opacity: 0; pointer-events: none; transition: opacity 220ms ease; }
+  .ov2.is-bar::before { opacity: 1; }
+}
+@media (max-width: 860px) and (prefers-reduced-motion: reduce) { .ov2-sec .ov2-stage { opacity: 1; translate: none; transition: none; } }
