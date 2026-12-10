@@ -137,3 +137,10 @@ html.nu-on .nu-stage { visibility: visible; }
   .nu-go, .nu-pane, .nu-pane > img, .nu-pane > video, .nu-fade, .nu-rise { transition: none; }
 }
 @media (prefers-reduced-motion: reduce) and (max-width: 860px) { .nu-stage { margin-left: 0; } }  /* sidebar hides at 860 */
+
+/* Phones, Next up → Colour only: the colour film fades to white, which showed as a white card on the grey band.
+   Multiplied over the band's own grey, its white becomes that grey and the gradient sits straight on the band. */
+@media (max-width: 860px) {
+  .nu-pane[href$="color.html"] { background: var(--f-core-neutrals-grey-200); }
+  .nu-pane[href$="color.html"] > video { mix-blend-mode: multiply; }
+}

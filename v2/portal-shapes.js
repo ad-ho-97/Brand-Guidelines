@@ -45,6 +45,7 @@
     if (old) { old.classList.remove('is-on'); setTimeout(function () { if (!old.classList.contains('is-on')) old.style.display = 'none'; }, 420); }
     btns.forEach(function (b, k) { b.setAttribute('aria-pressed', k === i); });
     cur = i;
+    if (!calm) setTimeout(function () { ensure((i + 1) % SC.length); }, 600);
   }
   btns.forEach(function (b, i) {
     b.addEventListener('click', function () { show(i); });
@@ -54,6 +55,17 @@
   });
   fit(); if ('ResizeObserver' in window) new ResizeObserver(fit).observe(root); else addEventListener('resize', fit);
   show(0);
+  // The six shapes play through on their own, one every few seconds, the same way the adaptations below do:
+  // only while the panel is on screen, never with reduced motion; choosing one restarts the wait from there,
+  // and it holds still while the pointer or keyboard focus is on the buttons.
+  if (!calm && 'IntersectionObserver' in window) {
+    var HOLD = 4000, seen = false, held = false, timer = 0, bar = root.querySelector('.ps-switch');
+    var arm = function () { clearTimeout(timer); timer = setTimeout(function () { if (seen && !held && !document.hidden) show((cur + 1) % btns.length); arm(); }, HOLD); };
+    new IntersectionObserver(function (es) { seen = es[0].isIntersecting; if (seen) { ensure((cur + 1) % btns.length); arm(); } else clearTimeout(timer); }, { threshold: 0.4 }).observe(root);
+    bar.addEventListener('click', arm);
+    bar.addEventListener('pointerenter', function () { held = true; }); bar.addEventListener('pointerleave', function () { held = false; arm(); });
+    bar.addEventListener('focusin', function () { held = true; }); bar.addEventListener('focusout', function () { held = false; arm(); });
+  }
   // rollover: the cursor's position across the card, eased, drives every layer
   var tx = 0, ty = 0, x = 0, y = 0, rf = 0;
   function run() { x += (tx - x) * 0.08; y += (ty - y) * 0.08; root.style.setProperty('--mx', x.toFixed(4)); root.style.setProperty('--my', y.toFixed(4));

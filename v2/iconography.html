@@ -14,10 +14,12 @@
 <link href="foundation.css?v=20261123q" rel="stylesheet"/>
 <link href="logo-fluid-base.css?v=20261203g" rel="stylesheet"/>
 <link href="logo-fluid.css?v=20261203a" rel="stylesheet"/>
-<link href="pages.css?v=20261209h" rel="stylesheet"/>
+<link href="pages.css?v=20261210b" rel="stylesheet"/>
 <link href="structure.css?v=1" rel="stylesheet"/>
 <link href="forward.css?v=20261208b" rel="stylesheet"/>
-<link href="next-up.css?v=20261203l" rel="stylesheet"/>
+<link href="next-up.css?v=20261210a" rel="stylesheet"/>
+<link href="menu-forward.css?v=6" rel="stylesheet"/>
+<link href="tray.css?v=2" rel="stylesheet"/>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -34,7 +36,7 @@
 <li><a class="snav-page" href="/v2/layout.html">Layout</a></li>
 <li><a class="snav-page" href="/v2/motion.html">Motion</a></li>
 <li><a aria-current="page" class="snav-page" href="/v2/iconography.html">Iconography</a>
-<ul class="snav-sub"><li><a class="snav-item" href="#bucket-1">Foundation</a></li><li><a class="snav-item" href="#bucket-2">Where icons go</a></li><li><a class="snav-item" href="#bucket-3">Best practices</a></li></ul></li>
+<ul class="snav-sub"><li><a class="snav-item" href="#bucket-1">Foundation</a></li><li><a class="snav-item" href="#bucket-2">Where icons go</a></li><li><a class="snav-item" href="#bucket-3">Misuse</a></li></ul></li>
 <li><a class="snav-page" href="/v2/photography.html">Photography</a></li>
 <li><a class="snav-page" href="/v2/brand-story.html">Brand story</a></li>
 </ul>
@@ -66,7 +68,7 @@
 <section aria-label="Sections on this page" aria-modal="true" class="m-sheet" id="m-sheet" inert="" role="dialog">
 <div aria-hidden="true" class="m-sheet-grab"><span></span></div>
 <div class="m-sheet-title"><span>Iconography</span><button aria-label="Close sections" class="m-close" type="button"><svg aria-hidden="true" fill="none" height="16" viewbox="0 0 16 16" width="16"><path d="m3 3 10 10M13 3 3 13" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"></path></svg></button></div>
-<ul class="m-list m-sheet-list"><li><a aria-current="true" class="m-row" href="#main">Overview</a></li><li><a class="m-row" href="#specs">Foundation</a></li><li><a class="m-row" href="#icons-in-context">Where icons go</a></li><li><a class="m-row" href="#best-practices">Best practices</a></li></ul>
+<ul class="m-list m-sheet-list"><li><a aria-current="true" class="m-row" href="#main">Overview</a></li><li><a class="m-row" href="#specs">Foundation</a></li><li><a class="m-row" href="#icons-in-context">Where icons go</a></li><li><a class="m-row" href="#best-practices">Misuse</a></li></ul>
 </section>
 <main class="main" id="main">
 <div class="content bk">
@@ -89,12 +91,12 @@
 </section>
 <!-- Icon styles · Stacked (tabs) -->
 <section class="section" data-index="Foundation" data-index-of="specs" data-layout="stacked" id="icon-styles">
+<div class="styles has-head">
+<div class="styles-controls">
 <div class="section-head"><div class="copy">
 <h2 class="h2">Styles</h2>
 <p class="body">We use three styles. Each has one job, so choose by what the icon needs to do. Select a style to see its rule and an example.</p>
 </div></div>
-<div class="styles">
-<div class="styles-controls">
 <div aria-label="Icon style" aria-orientation="vertical" class="styles-tabs" role="tablist">
 <button aria-controls="st-panel" aria-selected="true" id="st-stroke" role="tab" type="button">Stroke</button>
 <button aria-controls="st-panel" aria-selected="false" id="st-filled" role="tab" tabindex="-1" type="button">Filled</button>
@@ -110,11 +112,7 @@
 </section>
 <!-- Icons in context · Stacked (two sub-sections) -->
 <header class="bucket" id="bucket-2"><h2 class="bucket-t">Where icons go</h2></header>
-<section class="section bucket-first" data-index="Where icons go" data-layout="stacked" id="icons-in-context">
-<div class="section-head"><div class="copy">
-
-<p class="body">Icons work in two broad places. In the product, they help people navigate, decide and act. In graphics, they support a message on posters, banners and decks.</p>
-</div></div>
+<section class="section bucket-first bucket-bare" data-index="Where icons go" data-layout="stacked" id="icons-in-context">
 <div class="context-block">
 <div class="copy">
 <h3 class="h3">Product</h3>
@@ -140,12 +138,12 @@
 </div>
 </div>
 </section>
-<!-- Best practices · Grid (native examples) -->
-<header class="bucket" id="bucket-3"><h2 class="bucket-t">Best practices</h2></header>
-<section class="section bucket-first" data-index="Best practices" data-layout="grid" id="best-practices">
+<!-- Misuse · Grid (native examples) -->
+<header class="bucket" id="bucket-3"><h2 class="bucket-t">Misuse</h2></header>
+<section class="section bucket-first" data-index="Misuse" data-layout="grid" id="best-practices">
 <div class="section-head"><div class="copy">
 
-<p class="body">A few rules that keep icons consistent across every surface.</p>
+<p class="body">Icons work when they stay consistent from one surface to the next. These are the mistakes that break that most often.</p>
 </div></div>
 <div class="grid grid-tight grid-stack-m">
 <figure class="dont"><div aria-label="A booking card mixing stroke icons with filled clock and shield icons" class="media bp-stage" role="img"><div class="bp-card bp-stack">
@@ -186,10 +184,10 @@
 <!-- ─── Section index (desktop) ─── -->
 <nav aria-label="On this page" class="index">
 <div aria-hidden="true" class="index-rail"><span></span><span></span><span></span></div>
-<div class="index-pop"><a href="#specs">Foundation</a><a href="#icons-in-context">Where icons go</a><a href="#best-practices">Best practices</a></div>
+<div class="index-pop"><a href="#specs">Foundation</a><a href="#icons-in-context">Where icons go</a><a href="#best-practices">Misuse</a></div>
 </nav>
 <script defer="" src="logo.js?v=20261209a"></script>
-<script defer="" src="pages.js?v=20261203n"></script>
+<script defer="" src="pages.js?v=20261210a"></script>
 
 <script defer="" src="structure.js?v=1"></script>
 <script defer="" src="forward.js?v=20261208e"></script>
@@ -197,5 +195,6 @@
 <script src="agentation.js" type="module"></script>
 <!-- Visual Edit (dev only): loads on localhost/file only -->
 <!-- visual-edit disabled: <script>if (['localhost','127.0.0.1','0.0.0.0'].includes(location.hostname) || location.protocol === 'file:') { var ve = document.createElement('script'); ve.src = 'visual-edit.js'; document.body.appendChild(ve); }</script> -->
+<script defer="" src="menu-forward.js?v=1"></script>
 </body>
 </html>

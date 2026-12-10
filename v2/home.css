@@ -119,6 +119,13 @@ html.ov2-lock { overflow: hidden; }
 .ov2-load-portal { display: inline-block; width: .648em; height: .729em; margin: 0 .42em; vertical-align: -.09em; background: url('../assets/overview/portal-white.svg') center / contain no-repeat;
   animation: ovh-fade 400ms ease-out 400ms backwards, ov2-turn 1500ms var(--ease-in-out, cubic-bezier(.77,0,.175,1)) 900ms both; }
 @keyframes ov2-turn { to { transform: rotate(360deg); } }
+/* phones: the line is too small on one row. Two lines of larger type, with the portal between them in the middle of the screen,
+   which is also where the fly-through begins (home.js measures the portal wherever it sits). */
+@media (max-width: 860px) {
+  .ov2-load-line { font-size: min(7.6vw, 34px); line-height: 1.15; padding: 0 16px; }
+  .ov2-load-line > span { display: block; white-space: normal; }
+  .ov2-load-portal { display: block; width: 1.05em; height: 1.18em; margin: .55em auto; vertical-align: 0; }
+}
 
 /* footer (Figma 14657:3844): the blurred film again, the line in the middle, headout.com bottom right */
 .ov2-foot { position: relative; height: 100svh; min-height: 480px; overflow: hidden; background: #3a12b8; color: #fff; }
@@ -143,9 +150,11 @@ html.ov2-lock { overflow: hidden; }
 /* a window onto a picture (crops, mirrored pictures, shaped cut-outs) */
 .ov2-art .cw { overflow: hidden; }
 .ov2-art .cw > img, .ov2-art .pc > * { position: absolute; max-width: none; margin: 0; }
-.ov2-px[data-scene="colour"] { background: #6f9fd6; }
-.ov2-px[data-scene="type"] { background: #3a2a1c; }
-.ov2-px[data-scene="layout"] { background: #c98a2b; }
+.ov2-px[data-scene="type"] { background: #26160c; }      /* wide: the jellyfish headline (Figma 15002:6879) */
+.ov2-px[data-scene="layout"] { background: #6f9fd6; }    /* wide: the blue banner over Rome */
+@media (max-width: 860px) { .ov2-px[data-scene="type"] { background: #3a2a1c; } .ov2-px[data-scene="layout"] { background: #c98a2b; } }   /* phones keep the courtyard and the dunes */
+/* a layer whose picture is turned inside it: the layer takes the rollover shift, the picture keeps its own rotation */
+.ov2-art .rw > img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; max-width: none; }
 .ov2-px[data-scene="photo"] { background: #030202; }
 /* Colour: the banner's own copy */
 .ov2-art .pc h4 { font: 500 54px/1 'Halyard Display', sans-serif; color: #fff; }
@@ -162,13 +171,14 @@ html.ov2-lock { overflow: hidden; }
 .ov2-art .tl span { font: 400 1em/1.3 'Halyard Text', sans-serif; }
 
 /* footer: the line keeps a readable size on phones, and a small "Back to top" sits in the bottom-right corner */
-@media (max-width: 860px) { .ov2-foot-text { bottom: 96px; } .ov2-foot-text .l1, .ov2-foot-text .l2 { font-size: 9.4vw; } .ov2-foot-text .l2 { margin-top: -.5vw; } }
+@media (max-width: 860px) { .ov2-foot-text { bottom: auto; top: 50%; translate: 0 -50%; } .ov2-foot-text .l1, .ov2-foot-text .l2 { font-size: 9.4vw; } .ov2-foot-text .l2 { margin-top: -.5vw; } }
 .ov2-top { position: absolute; right: max(20px, 2.4vw); bottom: max(20px, 2.4vw); z-index: 2; display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px 0 18px;
   border: 1px solid rgb(255 255 255 / .45); border-radius: 999px; background: rgb(255 255 255 / .1); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
   color: #fff; font: 500 14px/1 'Halyard Text', sans-serif; cursor: pointer; transition: background-color 200ms ease, border-color 200ms ease; }
 .ov2-top svg { width: 14px; height: 14px; transition: transform 300ms cubic-bezier(.16, 1, .3, 1); }
 @media (hover: hover) { .ov2-top:hover { background: rgb(255 255 255 / .22); border-color: #fff; } .ov2-top:hover svg { transform: translateY(-3px); } }
 .ov2-top:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+@media (max-width: 860px) { .ov2-top { right: auto; left: 50%; translate: -50% 0; bottom: 32px; } }   /* phones: centred under the line (after the base rule, so its right offset does not stretch the button) */
 
 
 /* ── Phone: a plain, static list. The page name sits above its picture; the picture is the phone artwork cropped to 4:5
@@ -197,5 +207,23 @@ html.ov2-lock { overflow: hidden; }
   .ov2::before { content: ""; position: fixed; z-index: 30; left: 0; right: 0; top: 0; height: 72px; background: rgb(255 255 255 / .94);
     -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); opacity: 0; pointer-events: none; transition: opacity 220ms ease; }
   .ov2.is-bar::before { opacity: 1; }
+  /* on the white bar the lockup takes the inside pages' colours: Headout in Purps, "brand" in grey.
+     The white artwork becomes a mask so the colour can change smoothly. */
+  .ov2-logo img, .ov2-brand img { opacity: 0; }
+  .ov2-logo, .ov2-brand { background-color: #fff; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+  .ov2-logo { -webkit-mask-image: url(../assets/overview/logo-headout-white.svg); mask-image: url(../assets/overview/logo-headout-white.svg); }
+  .ov2-brand { -webkit-mask-image: url(../assets/overview/brand-wordmark-white.svg); mask-image: url(../assets/overview/brand-wordmark-white.svg); }
+  .ov2-logo, .ov2-brand { transition: background-color 220ms ease; }
+  .ov2.is-nav-move .ov2-logo, .ov2.is-nav-move .ov2-brand { transition: transform 500ms var(--ease-out, cubic-bezier(.23,1,.32,1)), background-color 220ms ease; }
+  .ov2.is-dark .ov2-logo { background-color: #8000ff; }
+  .ov2.is-dark .ov2-brand { background-color: #838383; }
+  .ov2.is-open .ov2-logo, .ov2.is-open .ov2-brand { background-color: #fff; }
 }
 @media (max-width: 860px) and (prefers-reduced-motion: reduce) { .ov2-sec .ov2-stage { opacity: 1; translate: none; transition: none; } }
+
+/* Colour (10 Dec): the Colour page's gradient film. On wide screens it is enlarged from its bottom edge so the screen fills with
+   colour; the film's upper third fades to white, which would swallow the white header and title. Phones show the film whole in the card. */
+@media (min-width: 861px) {
+  .ov2-sec.is-colour .ov2-media > video { transform: scale(1.5); transform-origin: 50% 100%; }
+  .ov2-sec.is-colour .ov2-stage:hover .ov2-media > video { transform: scale(1.53); }
+}

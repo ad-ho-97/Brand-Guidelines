@@ -557,6 +557,14 @@
   .ts-title .ts-sample { font-size: 60px; line-height: 72px; letter-spacing: 0.64px; }
   .ts-title .ts-spec::after { content: "Shown at 80% to fit this screen"; flex-basis: 100%; color: var(--grey-700); }
 }
+/* Phones: at full size the title and subtitle each broke over three lines. Both step down by the same amount, sized from the
+   card's width so "This is a title" just fits one line, which sets each sample in two lines and keeps the two in proportion (75 : 48).
+   The spec still gives the true values, so each row says it is shown smaller. */
+@container (max-width: 460px) {
+  .ts-title .ts-sample { font-size: min(75px, calc((100cqw - 2 * clamp(20px, 5.104cqw, 64px)) / 5.36)); line-height: 1.2; letter-spacing: 0.0107em; }
+  .ts-subtitle .ts-sample { font-size: min(48px, calc((100cqw - 2 * clamp(20px, 5.104cqw, 64px)) / 5.36 * 0.64)); line-height: 1.125; letter-spacing: 0.0125em; }
+  .ts-title .ts-spec::after, .ts-subtitle .ts-spec::after { content: "Shown smaller to fit this screen"; flex-basis: 100%; color: var(--grey-700); }
+}
 
 /* ─── Motion principles: four tiles drawn and animated by motion-principles.js ───
    Hover, keyboard focus or tap plays a tile; leaving reverses it; each plays once when scrolled into view. */
@@ -608,6 +616,9 @@
 /* the heading and copy sit in the left column, above the buttons, beside the picture (like the section above it) */
 .styles.adapt-styles { margin-top: 0; align-items: flex-start; }
 .adapt-styles .section-head { display: block; }
+/* the same on Iconography › Styles: heading and intro sit in the left column, beside the example */
+.styles.has-head { margin-top: 0; align-items: flex-start; }
+.has-head .section-head { display: block; }
 .adapt-styles .adapt-options { align-items: stretch; width: max-content; }
 .adapt-styles .adapt-options button { font-size: calc(14 * var(--t)); background: var(--surface-white); text-align: center; }
 .adapt-styles .adapt-options button[aria-selected="true"] { background: var(--grey-900); border-color: var(--grey-900); color: #fff; }

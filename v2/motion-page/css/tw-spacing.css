@@ -1,0 +1,48 @@
+/* Our site's reset (* { margin: 0; padding: 0 }) is unlayered, so it beats every padding and margin utility in the motion page's
+   Tailwind sheet, which sits in @layer utilities. These are those same utilities again, unlayered, so the spacing drawn in Figma comes back.
+   Generated from figma-tw.css; loaded before motion-figma.css so that sheet still has the last word, as on the motion team's page. */
+:where(.mf) .mt-\[0\.88px\] { margin-top: 0.88px; }
+:where(.mf) .mt-\[0\.89px\] { margin-top: 0.89px; }
+:where(.mf) .mb-0 { margin-bottom: calc(var(--spacing) * 0); }
+:where(.mf) .ml-\[0\.89px\] { margin-left: 0.89px; }
+:where(.mf) .p-\[3\.032px\] { padding: 3.032px; }
+:where(.mf) .p-\[4\.548px\] { padding: 4.548px; }
+:where(.mf) .p-\[10px\] { padding: 10px; }
+:where(.mf) .p-\[20px\] { padding: 20px; }
+:where(.mf) .p-\[24px\] { padding: 24px; }
+:where(.mf) .px-\[1\.516px\] { padding-inline: 1.516px; }
+:where(.mf) .px-\[6\.497px\] { padding-inline: 6.497px; }
+:where(.mf) .px-\[8px\] { padding-inline: 8px; }
+:where(.mf) .px-\[10px\] { padding-inline: 10px; }
+:where(.mf) .px-\[12\.128px\] { padding-inline: 12.128px; }
+:where(.mf) .py-\[3\.032px\] { padding-block: 3.032px; }
+:where(.mf) .py-\[3px\] { padding-block: 3px; }
+:where(.mf) .py-\[5px\] { padding-block: 5px; }
+:where(.mf) .py-\[9\.096px\] { padding-block: 9.096px; }
+:where(.mf) .py-\[32px\] { padding-block: 32px; }
+:where(.mf) .pt-\[1\.516px\] { padding-top: 1.516px; }
+:where(.mf) .pt-\[3\.032px\] { padding-top: 3.032px; }
+:where(.mf) .pt-\[6\.064px\] { padding-top: 6.064px; }
+:where(.mf) .pt-\[12\.128px\] { padding-top: 12.128px; }
+:where(.mf) .pt-\[18\.192px\] { padding-top: 18.192px; }
+:where(.mf) .pt-\[32px\] { padding-top: 32px; }
+:where(.mf) .pt-\[34px\] { padding-top: 34px; }
+:where(.mf) .pt-\[39\.417px\] { padding-top: 39.417px; }
+:where(.mf) .pt-\[304px\] { padding-top: 304px; }
+:where(.mf) .pr-\[2\.274px\] { padding-right: 2.274px; }
+:where(.mf) .pr-\[3\.032px\] { padding-right: 3.032px; }
+:where(.mf) .pr-\[9\.096px\] { padding-right: 9.096px; }
+:where(.mf) .pr-\[12\.128px\] { padding-right: 12.128px; }
+:where(.mf) .pr-\[12px\] { padding-right: 12px; }
+:where(.mf) .pb-\[1\.516px\] { padding-bottom: 1.516px; }
+:where(.mf) .pb-\[3\.032px\] { padding-bottom: 3.032px; }
+:where(.mf) .pb-\[4\.548px\] { padding-bottom: 4.548px; }
+:where(.mf) .pb-\[32px\] { padding-bottom: 32px; }
+:where(.mf) .pb-\[36\.385px\] { padding-bottom: 36.385px; }
+:where(.mf) .pb-\[48\.513px\] { padding-bottom: 48.513px; }
+:where(.mf) .pb-\[63\.673px\] { padding-bottom: 63.673px; }
+:where(.mf) .pl-\[2\.166px\] { padding-left: 2.166px; }
+:where(.mf) .pl-\[6\.064px\] { padding-left: 6.064px; }
+:where(.mf) .pl-\[12\.128px\] { padding-left: 12.128px; }
+:where(.mf) .pl-\[24px\] { padding-left: 24px; }
+:where(.mf) .pl-\[26px\] { padding-left: 26px; }

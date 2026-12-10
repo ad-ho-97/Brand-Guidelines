@@ -8,7 +8,7 @@
     var REEL = ['reel'];   // one reel: the 50 sharpest shots from the nine city films, unfiltered, split-screen shots left out
     var SECS = [
       { n: 'Logo',        d: 'The blimp and wordmark',         h: '/v2/logo-fluid.html',  scene: 'logo',                 g: 'linear-gradient(135deg,#5a00c2,#8000ff 50%,#b266ff)' },
-      { n: 'Colour',      d: 'Purps and the supporting palette', h: '/v2/color.html',     scene: 'colour',               g: 'linear-gradient(135deg,#cc0062,#ff007a 50%,#ff66af)' },
+      { n: 'Colour',      d: 'Purps and the supporting palette', h: '/v2/color.html',     v: '../assets/color/color-hero.mp4', cls: 'is-colour', g: 'linear-gradient(135deg,#cc0062,#ff007a 50%,#ff66af)' },
       { n: 'Typography',  d: 'Halyard Display and Text',       h: '/v2/typography.html',  scene: 'type', g: 'linear-gradient(135deg,#0b3bb8,#1355f0 45%,#00c4eb)' },
       { n: 'Layout',      d: 'Grids and portals',              h: '/v2/layout.html',      scene: 'layout',             g: 'linear-gradient(135deg,#0a8f4d,#15d676 55%,#d2f260)', ink: '#04361d' },
       { n: 'Motion',      d: 'How the brand moves',            h: '/v2/motion.html',      v: '../assets/logo/logo-animation.mp4',            g: 'linear-gradient(135deg,#ff7a3d,#ffbc00 60%,#ffe900)', ink: '#4a2a00' },
@@ -56,19 +56,42 @@
 
       if (k === 'icons') return wrap('icons', art(1509, 864, false, 1, '<b class="sh" data-sx="10" data-sy="7" style="left:269.2px;top:299.6px;width:123.6px;height:123.6px;border-radius:26.6px;"></b><b class="sh" data-sx="10" data-sy="7" style="left:480.7px;top:299.6px;width:123.6px;height:123.6px;border-radius:26.6px;"></b><b class="sh" data-sx="10" data-sy="7" style="left:692.1px;top:299.6px;width:123.6px;height:123.6px;border-radius:26.6px;"></b><b class="sh" data-sx="10" data-sy="7" style="left:903.6px;top:299.6px;width:123.6px;height:123.6px;border-radius:26.6px;"></b><b class="sh" data-sx="10" data-sy="7" style="left:1115.0px;top:299.6px;width:123.6px;height:123.6px;border-radius:26.6px;"></b><b class="sh" data-sx="10" data-sy="7" style="left:269.2px;top:456.8px;width:123.6px;height:123.6px;border-radius:26.6px;"></b><b class="sh" data-sx="10" data-sy="7" style="left:480.7px;top:456.8px;width:123.6px;height:123.6px;border-radius:26.6px;"></b><b class="sh" data-sx="10" data-sy="7" style="left:692.1px;top:456.8px;width:123.6px;height:123.6px;border-radius:26.6px;"></b><b class="sh" data-sx="10" data-sy="7" style="left:903.6px;top:456.8px;width:123.6px;height:123.6px;border-radius:26.6px;"></b><b class="sh" data-sx="10" data-sy="7" style="left:1115.0px;top:456.8px;width:123.6px;height:123.6px;border-radius:26.6px;"></b><img src="../assets/overview/parallax/icon-tile-01.svg" alt="" data-sx="-14" data-sy="-9" style="left:264.4px;top:291.5px;width:123.7px;height:123.7px;" /><img src="../assets/overview/parallax/icon-tile-02.svg" alt="" data-sx="-14" data-sy="-9" style="left:478.2px;top:291.5px;width:123.7px;height:123.7px;" /><img src="../assets/overview/parallax/icon-tile-03.svg" alt="" data-sx="-14" data-sy="-9" style="left:692.1px;top:291.5px;width:123.7px;height:123.7px;" /><img src="../assets/overview/parallax/icon-tile-04.svg" alt="" data-sx="-14" data-sy="-9" style="left:905.9px;top:291.5px;width:123.7px;height:123.7px;" /><img src="../assets/overview/parallax/icon-tile-05.svg" alt="" data-sx="-14" data-sy="-9" style="left:1119.8px;top:291.5px;width:123.7px;height:123.7px;" /><img src="../assets/overview/parallax/icon-tile-06.svg" alt="" data-sx="-14" data-sy="-9" style="left:264.4px;top:449.9px;width:123.7px;height:123.7px;" /><img src="../assets/overview/parallax/icon-tile-07.svg" alt="" data-sx="-14" data-sy="-9" style="left:478.2px;top:449.9px;width:123.7px;height:123.7px;" /><img src="../assets/overview/parallax/icon-tile-08.svg" alt="" data-sx="-14" data-sy="-9" style="left:692.1px;top:449.9px;width:123.7px;height:123.7px;" /><img src="../assets/overview/parallax/icon-tile-09.svg" alt="" data-sx="-14" data-sy="-9" style="left:905.9px;top:449.9px;width:123.7px;height:123.7px;" /><img src="../assets/overview/parallax/icon-tile-10.svg" alt="" data-sx="-14" data-sy="-9" style="left:1119.8px;top:449.9px;width:123.7px;height:123.7px;" />'));
 
-      // Typography: a notification on glass, in Halyard, over the courtyard
+      // Typography. Wide screens (Figma 15002:6879): a headline set in Halyard over the jellyfish photograph, with its button.
+      // The photograph sits slightly turned, a soft blue shape darkens the left so the type reads. Phones keep the notification on glass.
       if (k === 'type') {
         var note = function (x, y, w, sx, sy) { return '<div class="tl"' + mv(sx, sy) + ' style="left:' + f(x) + ';top:' + f(y) + ';--s:' + (w / 708).toFixed(4) + '">' +
           '<img src="' + P + 'type-app-icon.svg" alt="" /><p><b>Headout</b><span>15% off on your next experience</span></p></div>'; };
         return wrap('type',
-          art(1509, 864, false, 1.04, pic('type-court.jpg', 0, -71, 1509, 1006.1, -10, -3, true) + note(400.5, 353.5, 708, 24, 7)) +
+          art(1509, 864, false, 1.04,
+            '<div class="rw"' + mv(-10, -3) + ' style="' + box(-14.43, -202.15, 1761.378, 1485.907) + '"><img src="' + P + 'type-jelly.webp" alt="" draggable="false" style="transform:rotate(-2.01deg)" /></div>' +
+            '<div class="rw"' + mv(-4, -1) + ' style="' + box(157.68, -520.68, 1226.64, 1864) + '"><img src="' + P + 'type-glow.svg" alt="" draggable="false" style="transform:rotate(90deg)" /></div>' +
+            '<div class="pc"' + mv(24, 7) + ' style="' + box(0, 0, 1509, 864) + '">' +
+              '<h4 style="left:195.83px;top:362.1px;width:461.167px;font-size:76.23px">Step into a glowing world.</h4>' +
+              '<b style="' + box(195, 561.25, 141.668, 52.123) + 'font-size:23.7px;border-radius:9.48px">Book now</b></div>') +
           art(497, 963, true, 1, pic('type-court.jpg', -503.7, -20, 1504.3, 1003, 0, 0, true) + note(53, 438, 391, 0, 0)));
       }
 
-      // Layout: the portal outline over the dunes
-      if (k === 'layout') return wrap('layout',
-        art(1509, 864, false, 1.04, pic('layout-desert.webp', -85, 0, 1594, 1062.8, -8, -2, true) + pic('layout-portal.svg', 259.5, 141.2, 991, 723, 24, 6)) +
-        art(477, 857, true, 1, pic('layout-desert-m.webp', -128, -119, 692, 976.5, 0, 0, true) + pic('layout-portal-m.svg', 30.9, 225.2, 416.2, 467.7, 0, 0)));
+      // Layout. Wide screens: a blue banner with its portal cut out, St Peter's showing through it, the garden's trees in front
+      // (this was the Colour scene until 10 Dec; Colour now plays the gradient film). Phones keep the portal outline over the dunes.
+      if (k === 'layout') {
+        var copy = function (x, y, hx, hy, hw, hs, lines, lw, lh, tx, ty, tw, ts, bx, by, bw, bh, bs, br) {
+          return '<img src="../assets/overview/logo-headout-white.svg" alt="" style="' + box(x, y, lw, lh) + '" />' +
+            '<h4 style="left:' + f(hx) + ';top:' + f(hy) + ';width:' + f(hw) + ';font-size:' + f(hs) + '">' + lines + '</h4>' +
+            '<p style="left:' + f(tx) + ';top:' + f(ty) + ';width:' + f(tw) + ';font-size:' + f(ts) + '">From guided tours to dome access</p>' +
+            '<b style="' + box(bx, by, bw, bh) + 'font-size:' + f(bs) + ';border-radius:' + f(br) + '">Book now</b>'; };
+        var RD = [42, -35, 1722, 936.2];   // where the Rome photograph sits on the artboard (mirrored)
+        return wrap('layout',
+          art(1509, 864, false, 1.04,
+            pic('colour-sky.webp', 0, -81.6, 1509, 1026.5, 0, 0, true) +
+            win('colour-rome.webp', RD[0], RD[1], RD[2], RD[3], RD[0], RD[1], RD[2], RD[3], -8, -2, true) +
+            '<div class="pc"' + mv(-24, -6) + ' style="' + box(234, 237, 1041, 391) + '"><img src="' + P + 'colour-card.svg" alt="" style="left:0;top:0;width:1041px;height:391px" />' +
+              copy(50.8, 47.1, 50.8, 81.6, 500, 54.529, 'Rome’s iconic<br>basilica, made simple', 129, 18.15, 50.8, 293.7, 192.4, 20.452, 270.5, 294.6, 129.9, 47.8, 21.739, 8.7) + '</div>' +
+            win('colour-rome.webp', 931, 172, 356, 411, RD[0], RD[1], RD[2], RD[3], -8, -2, true) +
+            win('colour-rome.webp', 1215.5, 524, 82, 92.5, RD[0], RD[1], RD[2], RD[3], -8, -2, true, 'M 6.5 60 C 6.8 60.7 7.7 62 8.5 62 C 8.5 62.8 8.7 64.5 9.5 64.5 C 10 65 11.2 66 12 66 C 11.8 66.8 11.9 68.6 13.5 69 C 13.7 69.8 14.3 71.5 15.5 71.5 C 15.8 71.8 16.6 72.5 17 72.5 C 17.5 72.5 18 74.5 19.5 74.5 C 20.2 75.2 21.8 76.4 23 76 C 23.2 76.7 23.9 78 25.5 78 C 26.2 78 27.6 77.8 28 77 C 28.3 77.8 29.2 79.4 30 79 C 31 79.2 33.1 79.2 33.5 78 C 34 76.5 35.5 76 36 75.5 C 36.5 75 38.5 74.5 38 73 C 38.8 73 40.5 72.7 40.5 71.5 C 41.5 71.2 43.5 70.2 43.5 69 C 43.5 67.8 42.5 67.2 42 67 C 42.3 66.5 42.8 65.3 42 64.5 L 44 63 C 46.8 66.3 53.7 73.1 58.5 73.5 C 64.5 74 66 77 69 81 C 71.4 84.2 78.7 90 82 92.5 L 82 0 L 0 2.5 L 6.5 60 Z') +
+            win('colour-trees.webp', -33, 358, 555, 506, -32.8, 357.8, 1112.9, 626.3, -36, -8) +
+            win('colour-trees.webp', 437, 497, 132, 506, 214.1, 496.8, 1112.9, 626.3, -36, -8)) +
+          art(477, 857, true, 1, pic('layout-desert-m.webp', -128, -119, 692, 976.5, 0, 0, true) + pic('layout-portal-m.svg', 30.9, 225.2, 416.2, 467.7, 0, 0)));
+      }
 
       // Photography: sky, mountains, and the hikers on their ridge, as three planes
       if (k === 'photo') return wrap('photo',
@@ -80,33 +103,6 @@
           win('photo-sky.jpg', -437, 0, 1263.1, 755.7, -437, 0, 1263.1, 847.4, 0, 0) +
           win('photo-mountains.webp', -305, 360.8, 999, 427.7, -305, 144.9, 999, 670.2, 0, 0) +
           pic('photo-rocks-m.webp', -295, 277, 1022, 685.7, 0, 0, true)));
-
-      // Colour: a blue banner with its portal cut out, St Peter's showing through it, the garden's trees in front
-      if (k === 'colour') {
-        var copy = function (x, y, hx, hy, hw, hs, lines, lw, lh, tx, ty, tw, ts, bx, by, bw, bh, bs, br) {
-          return '<img src="../assets/overview/logo-headout-white.svg" alt="" style="' + box(x, y, lw, lh) + '" />' +
-            '<h4 style="left:' + f(hx) + ';top:' + f(hy) + ';width:' + f(hw) + ';font-size:' + f(hs) + '">' + lines + '</h4>' +
-            '<p style="left:' + f(tx) + ';top:' + f(ty) + ';width:' + f(tw) + ';font-size:' + f(ts) + '">From guided tours to dome access</p>' +
-            '<b style="' + box(bx, by, bw, bh) + 'font-size:' + f(bs) + ';border-radius:' + f(br) + '">Book now</b>'; };
-        var RD = [42, -35, 1722, 936.2], RM = [-474.1, 317.1, 1231.8, 669.7];   // where the Rome photograph sits on each artboard (mirrored)
-        return wrap('colour',
-          art(1509, 864, false, 1.04,
-            pic('colour-sky.webp', 0, -81.6, 1509, 1026.5, 0, 0, true) +
-            win('colour-rome.webp', RD[0], RD[1], RD[2], RD[3], RD[0], RD[1], RD[2], RD[3], -8, -2, true) +
-            '<div class="pc"' + mv(-24, -6) + ' style="' + box(234, 237, 1041, 391) + '"><img src="' + P + 'colour-card.svg" alt="" style="left:0;top:0;width:1041px;height:391px" />' +
-              copy(50.8, 47.1, 50.8, 81.6, 500, 54.529, 'Rome’s iconic<br>basilica, made simple', 129, 18.15, 50.8, 293.7, 192.4, 20.452, 270.5, 294.6, 129.9, 47.8, 21.739, 8.7) + '</div>' +
-            win('colour-rome.webp', 931, 172, 356, 411, RD[0], RD[1], RD[2], RD[3], -8, -2, true) +
-            win('colour-rome.webp', 1215.5, 524, 82, 92.5, RD[0], RD[1], RD[2], RD[3], -8, -2, true, 'M 6.5 60 C 6.8 60.7 7.7 62 8.5 62 C 8.5 62.8 8.7 64.5 9.5 64.5 C 10 65 11.2 66 12 66 C 11.8 66.8 11.9 68.6 13.5 69 C 13.7 69.8 14.3 71.5 15.5 71.5 C 15.8 71.8 16.6 72.5 17 72.5 C 17.5 72.5 18 74.5 19.5 74.5 C 20.2 75.2 21.8 76.4 23 76 C 23.2 76.7 23.9 78 25.5 78 C 26.2 78 27.6 77.8 28 77 C 28.3 77.8 29.2 79.4 30 79 C 31 79.2 33.1 79.2 33.5 78 C 34 76.5 35.5 76 36 75.5 C 36.5 75 38.5 74.5 38 73 C 38.8 73 40.5 72.7 40.5 71.5 C 41.5 71.2 43.5 70.2 43.5 69 C 43.5 67.8 42.5 67.2 42 67 C 42.3 66.5 42.8 65.3 42 64.5 L 44 63 C 46.8 66.3 53.7 73.1 58.5 73.5 C 64.5 74 66 77 69 81 C 71.4 84.2 78.7 90 82 92.5 L 82 0 L 0 2.5 L 6.5 60 Z') +
-            win('colour-trees.webp', -33, 358, 555, 506, -32.8, 357.8, 1112.9, 626.3, -36, -8) +
-            win('colour-trees.webp', 437, 497, 132, 506, 214.1, 496.8, 1112.9, 626.3, -36, -8)) +
-          art(497, 963, true, 0.77,   // phone pictures are cropped to 4:5 (even top and bottom); at 0.77 the whole banner card stays inside
-            pic('colour-sky.webp', -313, -1.1, 1457, 991.1, 0, 0, true) +
-            win('colour-rome.webp', -80, 320.7, 660, 667.3, RM[0], RM[1], RM[2], RM[3], 0, 0, true) +
-            '<div class="pc"' + mv(0, 0) + ' style="' + box(65, 97, 367, 769) + '"><img src="' + P + 'colour-card-m.svg" alt="" style="left:0;top:0;width:367px;height:769px" />' +
-              copy(26, 55, 26, 82.8, 324, 53.71, 'Rome’s iconic basilica, made simple', 104.1, 14.65, 26, 276.8, 160, 16.503, 26, 328.4, 104.9, 38.6, 17.541, 7) + '</div>' +
-            win('colour-rome.webp', 199.8, 295.2, 380.2, 288.3, RM[0], RM[1], RM[2], RM[3], 0, 0, true) +
-            win('colour-rome.webp', 397, 607, 78.6, 284, RM[0], RM[1], RM[2], RM[3], 0, 0, true, 'M 0.1 277.5 C -0.1 276.5 -0 274.5 1.6 274.5 C 1.9 274.2 2.8 273.5 3.6 273.5 C 3.4 272.3 3.4 269.9 4.6 269.5 C 4.6 268.8 4.9 267.5 6.1 267.5 C 6.2 266.5 6.9 264.5 8.1 264.5 C 7.9 263.7 7.9 262 9.1 262 C 8.7 261.2 8.2 259.3 8.6 258.5 C 8.4 257.8 8.3 256.3 9.1 255.5 C 9.1 254.7 9.3 252.9 10.1 252.5 C 10.1 252 10.4 251 11.6 251 C 11.7 250.2 12.3 248.5 13.1 248.5 C 12.6 248.2 11.6 247.3 11.6 246.5 C 11.6 245.5 12.1 244 12.6 244 C 12.1 243.7 11.3 242.8 12.1 242 C 11.7 241 11.4 238.9 12.6 238.5 L 17.6 0 L 74.6 0 L 78.6 284 L 0.1 277.5 Z')));
-      }
     }
     var o2 = document.createElement('div'); o2.className = 'ov2';
     var pad = function (i) { return String(i + 1).padStart(2, '0'); };
@@ -121,7 +117,7 @@
         '<div class="ov2-reel"><video muted playsinline preload="auto" poster="../assets/overview/reel/poster.jpg" aria-hidden="true"></video><video muted playsinline preload="none" aria-hidden="true"></video></div>' +
       '</section>' +
       SECS.map(function (s, i) {
-        return '<section class="ov2-sec"><a class="ov2-stage" href="' + s.h + '" style="--g:' + s.g + (s.ink ? ';--ink:' + s.ink : '') + '" aria-label="' + s.n + ': ' + s.d + '">' +
+        return '<section class="ov2-sec' + (s.cls ? ' ' + s.cls : '') + '"><a class="ov2-stage" href="' + s.h + '" style="--g:' + s.g + (s.ink ? ';--ink:' + s.ink : '') + '" aria-label="' + s.n + ': ' + s.d + '">' +
           '<div class="ov2-media">' + (s.scene ? scene(s.scene) : s.v ? '<video src="' + s.v + '" muted loop playsinline preload="none"></video>' : '<img src="' + s.i + '" alt="" loading="lazy" />') + '</div>' +
           '<div class="ov2-copy"><b>' + s.n + '</b></div></a></section>';
       }).join('') +

@@ -1,0 +1,18 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1226.64" height="1864" viewBox="0 0 1226.64 1864" fill="none" xmlns="http://www.w3.org/2000/svg">
+<foreignObject x="0" y="2.29024e-06" width="1226.64" height="1864"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(0px);clip-path:url(#bgblur_0_0_7_clip_path);height:100%;width:100%"></div></foreignObject><g id="Vector 1194223407" opacity="0.8" filter="url(#filter0_f_0_7)" data-figma-bg-blur-radius="0">
+<path d="M100 1764L186.5 1659.5L395.366 1533.29L492.099 1302.58L609.815 1018.67C614.295 1007.87 622.983 999.353 633.876 995.093L975.5 861.5L1005 736L1046 389.5L1094.85 100L1126.64 1764H100Z" fill="url(#paint0_linear_0_7)"/>
+</g>
+<defs>
+<filter id="filter0_f_0_7" x="0" y="2.29024e-06" width="1226.64" height="1864" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="50" result="effect1_foregroundBlur_0_7"/>
+</filter>
+<clipPath id="bgblur_0_0_7_clip_path" transform="translate(0 -2.29024e-06)"><path d="M100 1764L186.5 1659.5L395.366 1533.29L492.099 1302.58L609.815 1018.67C614.295 1007.87 622.983 999.353 633.876 995.093L975.5 861.5L1005 736L1046 389.5L1094.85 100L1126.64 1764H100Z"/>
+</clipPath><linearGradient id="paint0_linear_0_7" x1="592.329" y1="669.226" x2="993" y2="1631.5" gradientUnits="userSpaceOnUse">
+<stop offset="0.245901" stop-color="#2292FF"/>
+<stop offset="0.449422" stop-color="#0055B6"/>
+<stop offset="1" stop-color="#010620"/>
+</linearGradient>
+</defs>
+</svg>
