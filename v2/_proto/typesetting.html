@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Type setting — 3 options</title>
+<link href="../foundation.css" rel="stylesheet"><link href="../logo-fluid-base.css" rel="stylesheet"><link href="../pages.css" rel="stylesheet">
+<style>
+body{margin:0;background:var(--grey-100,#f4f4f5);font-family:var(--ht);-webkit-font-smoothing:antialiased}
+.wrap{display:grid;gap:64px;padding:48px 0 96px;width:72.1vw;margin-left:19vw}
+@media (max-width:900px){.wrap{width:auto;margin:0;padding:24px 16px}}
+.opt>h2{font:500 15px/20px var(--hd);margin:0 0 4px;color:var(--grey-900)}
+.opt>p{font:400 13px/18px var(--ht);margin:0 0 14px;color:var(--grey-700);max-width:46ch}
+.card{background:#fff;border-radius:clamp(12px,1.18vw,17px);container-type:inline-size;padding:clamp(20px,5.104cqw,64px)}
+/* shared sample styles (true sizes, never scaled) */
+.s{margin:0;color:var(--grey-900);text-wrap:pretty}
+.s-t{font:500 75px/90px var(--hd);letter-spacing:.8px}
+.s-st{font:500 48px/54px var(--hd);letter-spacing:.6px}
+.s-b{font:400 17px/28px var(--ht);max-width:62ch}
+.s-sm{font:400 12px/20px var(--ht);max-width:78ch}
+@container (max-width:420px){.s-t{font-size:60px;line-height:72px}}
+.num{font-variant-numeric:tabular-nums}
+.role{font:500 14px/16px var(--hd);color:var(--grey-900)}
+.meta{font:400 13px/16px var(--ht);color:var(--grey-700)}
+
+
+/* A+ · polished */
+.p-row{display:grid;grid-template-columns:clamp(160px,26cqw,324px) minmax(0,1fr);column-gap:clamp(24px,12cqw,149px);align-items:center;padding:clamp(32px,4cqw,48px) 0;border-top:1px solid var(--grey-200)}
+.p-row:first-child{border-top:0;padding-top:0}.p-row:last-child{padding-bottom:0}
+/* side spans the sample: name meets its cap height, values meet its last baseline */
+.p-side{display:flex;flex-direction:column;gap:14px}
+.p-name{display:grid;gap:4px}
+.p-side .role{font:500 14px/16px var(--ht);color:var(--grey-900)}
+.p-use{font:400 14px/16px var(--ht);color:var(--grey-700);margin:0}
+.p-spec{margin:0;display:grid;gap:1px;font:400 14px/16px var(--ht);font-variant-numeric:tabular-nums}
+.p-spec div{display:flex;gap:7px}
+.p-spec dt{color:var(--grey-900)}.p-spec dd{margin:0;color:var(--grey-700)}
+.p-row .s,.p-side .role,.p-spec{text-box:trim-both cap alphabetic}
+.p-use{text-box:trim-end cap alphabetic}
+.p-row .s-t,.p-row .s-st{text-wrap:balance}
+@container (max-width:760px){.p-row{display:block}.p-side{gap:12px;margin-bottom:24px}}
+.dark .card{background:#121212}
+.dark .s,.dark .role,.dark .p-spec dt{color:#f4f4f4}
+.dark .p-use,.dark .p-spec dd{color:rgba(255,255,255,.62)}
+.dark .p-row{border-color:rgba(255,255,255,.1)}
+.dark .s{-webkit-font-smoothing:antialiased}
+@container (max-width:760px){.p-row{display:block}.p-row .s{margin-top:20px}}
+/* A · Named roles: role leads, specs compress to one line, use-case says when */
+.a-row{padding:20px 0 36px;border-top:1px solid var(--grey-200)}
+.a-row:first-child{border-top:0;padding-top:0}
+.a-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:16px}
+.a-head .meta:last-child{margin-left:auto}
+
+@container (min-width:761px){.a-row{display:grid;grid-template-columns:clamp(140px,26cqw,324px) minmax(0,1fr);column-gap:clamp(24px,12cqw,149px)}.a-head{flex-direction:column;align-items:start;gap:4px}.a-head .meta:last-child{margin-left:0}}
+/* B · Leading made visible: baseline rules under each line, values on the rail */
+.b-row{display:grid;grid-template-columns:clamp(140px,26cqw,324px) minmax(0,1fr);column-gap:clamp(24px,12cqw,149px);padding:24px 0}
+.b-row+.b-row{border-top:1px solid var(--grey-200)}
+.b-rail{display:grid;gap:6px;align-content:start}
+.b-rail dl{margin:0;display:grid;gap:2px;margin-top:8px}.b-rail dt{font:400 11px/14px var(--ht);color:var(--grey-600,#888);text-transform:uppercase;letter-spacing:.06em}.b-rail dd{margin:0 0 6px;font:400 14px/16px var(--ht);color:var(--grey-900)}
+.b-guide{align-self:start;background-image:repeating-linear-gradient(to bottom,transparent 0 calc(var(--lh) - 1px),rgba(128,0,255,.16) calc(var(--lh) - 1px) var(--lh))}
+@container (max-width:560px){.b-row{grid-template-columns:1fr;gap:14px}.b-rail{display:flex;gap:20px;align-items:start}.b-rail dl{grid-auto-flow:column;grid-template-rows:auto auto;column-gap:20px}.b-rail dd{margin:0}}
+
+/* C · Scale ladder: samples only, one aligned spec table underneath */
+.c-stack{display:grid;gap:28px}
+.c-stack .s{position:relative}
+.c-stack sup{font:500 11px/1 var(--ht);color:var(--grey-600,#888);vertical-align:top;margin-left:6px;letter-spacing:0}
+.c-table{width:100%;margin-top:36px;border-collapse:collapse;font:400 13px/18px var(--ht)}
+.c-table th{font-weight:400;color:var(--grey-700);text-align:right;padding:0 0 8px;border-bottom:1px solid var(--grey-200)}
+.c-table th:first-child,.c-table td:first-child{text-align:left}
+.c-table td{padding:9px 0;text-align:right;color:var(--grey-900);border-bottom:1px solid var(--grey-200)}
+.c-table td:first-child{font-family:var(--hd);font-weight:500}
+</style></head><body>
+<div class="wrap">
+
+<section class="opt"><h2>A+ · Named roles, polished</h2><p>Same structure as A, with a clearer order: name, then when to use it, then labelled values.</p>
+<div class="card"><div class="p-row"><div class="p-side"><div class="p-name"><span class="role">Title</span><p class="p-use">Hero lines and page openers</p></div><dl class="p-spec"><div><dt>Size</dt><dd>75px</dd></div><div><dt>Leading</dt><dd>90px</dd></div><div><dt>Tracking</dt><dd>0.8px</dd></div></dl></div><p class="s s-t">This is a title example.</p></div><div class="p-row"><div class="p-side"><div class="p-name"><span class="role">Subtitle</span><p class="p-use">Section heads</p></div><dl class="p-spec"><div><dt>Size</dt><dd>48px</dd></div><div><dt>Leading</dt><dd>54px</dd></div><div><dt>Tracking</dt><dd>0.6px</dd></div></dl></div><p class="s s-st">This is a subtitle example.</p></div><div class="p-row"><div class="p-side"><div class="p-name"><span class="role">Body</span><p class="p-use">Long-form copy and context</p></div><dl class="p-spec"><div><dt>Size</dt><dd>17px</dd></div><div><dt>Leading</dt><dd>28px</dd></div><div><dt>Tracking</dt><dd>0px</dd></div></dl></div><p class="s s-b">This is a body copy used for longer-form content and supporting information across the brand. It should feel clear, calm, and easy to read, giving enough space to explain ideas without feeling dense.</p></div><div class="p-row"><div class="p-side"><div class="p-name"><span class="role">Small</span><p class="p-use">Captions and supporting details</p></div><dl class="p-spec"><div><dt>Size</dt><dd>12px</dd></div><div><dt>Leading</dt><dd>20px</dd></div><div><dt>Tracking</dt><dd>0px</dd></div></dl></div><p class="s s-sm">This is a smaller body copy used for supporting details, captions, and secondary information. Keep it concise, clear, and easy to scan.</p></div></div></section>
+
+<section class="opt dark"><h2>A+ · Dark</h2><p>The same layout on a near-black card. Secondary text is white at 62% opacity, dividers at 10%.</p>
+<div class="card"><div class="p-row"><div class="p-side"><div class="p-name"><span class="role">Title</span><p class="p-use">Hero lines and page openers</p></div><dl class="p-spec"><div><dt>Size</dt><dd>75px</dd></div><div><dt>Leading</dt><dd>90px</dd></div><div><dt>Tracking</dt><dd>0.8px</dd></div></dl></div><p class="s s-t">This is a title example.</p></div><div class="p-row"><div class="p-side"><div class="p-name"><span class="role">Subtitle</span><p class="p-use">Section heads</p></div><dl class="p-spec"><div><dt>Size</dt><dd>48px</dd></div><div><dt>Leading</dt><dd>54px</dd></div><div><dt>Tracking</dt><dd>0.6px</dd></div></dl></div><p class="s s-st">This is a subtitle example.</p></div><div class="p-row"><div class="p-side"><div class="p-name"><span class="role">Body</span><p class="p-use">Long-form copy and context</p></div><dl class="p-spec"><div><dt>Size</dt><dd>17px</dd></div><div><dt>Leading</dt><dd>28px</dd></div><div><dt>Tracking</dt><dd>0px</dd></div></dl></div><p class="s s-b">This is a body copy used for longer-form content and supporting information across the brand. It should feel clear, calm, and easy to read, giving enough space to explain ideas without feeling dense.</p></div><div class="p-row"><div class="p-side"><div class="p-name"><span class="role">Small</span><p class="p-use">Captions and supporting details</p></div><dl class="p-spec"><div><dt>Size</dt><dd>12px</dd></div><div><dt>Leading</dt><dd>20px</dd></div><div><dt>Tracking</dt><dd>0px</dd></div></dl></div><p class="s s-sm">This is a smaller body copy used for supporting details, captions, and secondary information. Keep it concise, clear, and easy to scan.</p></div></div></section>
+
+<section class="opt"><h2>A · Named roles</h2><p>Lead with what the style is for (Title, Body). Specs collapse to one line, "75 / 90 · +0.8", so they don't compete with the sample.</p>
+<div class="card">
+<div class="a-row"><div class="a-head"><span class="role">Title</span><span class="meta num">75 / 90 · +0.8</span><span class="meta">Hero, page openers</span></div><p class="s s-t">This is a title example.</p></div>
+<div class="a-row"><div class="a-head"><span class="role">Subtitle</span><span class="meta num">48 / 54 · +0.6</span><span class="meta">Section heads</span></div><p class="s s-st">This is a subtitle example.</p></div>
+<div class="a-row"><div class="a-head"><span class="role">Body</span><span class="meta num">17 / 28 · 0</span><span class="meta">Long-form copy</span></div><p class="s s-b">This is a body copy used for longer-form content and supporting information across the brand. It should feel clear, calm, and easy to read, giving enough space to explain ideas without feeling dense.</p></div>
+<div class="a-row"><div class="a-head"><span class="role">Small</span><span class="meta num">12 / 20 · 0</span><span class="meta">Captions, details</span></div><p class="s s-sm">This is a smaller body copy used for supporting details, captions, and secondary information. Keep it concise, clear, and easy to scan.</p></div>
+</div></section>
+
+<section class="opt"><h2>B · Leading made visible</h2><p>Faint baseline rules sit behind each sample at its line height, so "tight headline, airy body" is something you can see, not just read.</p>
+<div class="card">
+<div class="b-row"><div class="b-rail"><span class="role">Title</span><dl><dt>Size</dt><dd class="num">75px</dd><dt>Leading</dt><dd class="num">90px</dd><dt>Tracking</dt><dd class="num">0.8px</dd></dl></div><p class="s s-t b-guide" style="--lh:90px">This is a title example.</p></div>
+<div class="b-row"><div class="b-rail"><span class="role">Subtitle</span><dl><dt>Size</dt><dd class="num">48px</dd><dt>Leading</dt><dd class="num">54px</dd><dt>Tracking</dt><dd class="num">0.6px</dd></dl></div><p class="s s-st b-guide" style="--lh:54px">This is a subtitle example.</p></div>
+<div class="b-row"><div class="b-rail"><span class="role">Body</span><dl><dt>Size</dt><dd class="num">17px</dd><dt>Leading</dt><dd class="num">28px</dd><dt>Tracking</dt><dd class="num">0px</dd></dl></div><p class="s s-b b-guide" style="--lh:28px">This is a body copy used for longer-form content and supporting information across the brand. It should feel clear, calm, and easy to read.</p></div>
+<div class="b-row"><div class="b-rail"><span class="role">Small</span><dl><dt>Size</dt><dd class="num">12px</dd><dt>Leading</dt><dd class="num">20px</dd><dt>Tracking</dt><dd class="num">0px</dd></dl></div><p class="s s-sm b-guide" style="--lh:20px">This is a smaller body copy used for supporting details, captions, and secondary information.</p></div>
+</div></section>
+
+<section class="opt"><h2>C · Scale ladder + table</h2><p>The samples stack with nothing between them, so the scale reads as one hierarchy. All the numbers go in one aligned table underneath for easy comparison.</p>
+<div class="card">
+<div class="c-stack">
+<p class="s s-t">Title example</p>
+<p class="s s-st">Subtitle example</p>
+<p class="s s-b">Body copy for longer-form content and supporting information. It should feel clear, calm, and easy to read.</p>
+<p class="s s-sm">Small copy for captions, details and secondary information.</p>
+</div>
+<table class="c-table num"><thead><tr><th>Style</th><th>Size</th><th>Leading</th><th>Tracking</th></tr></thead><tbody>
+<tr><td>Title</td><td>75</td><td>90</td><td>0.8</td></tr><tr><td>Subtitle</td><td>48</td><td>54</td><td>0.6</td></tr><tr><td>Body</td><td>17</td><td>28</td><td>0</td></tr><tr><td>Small</td><td>12</td><td>20</td><td>0</td></tr></tbody></table>
+</div></section>
+
+</div><script type="module">
+// Agentation annotation toolbar — development only.
+// This site is static HTML (no React app), so the component is mounted standalone
+// from esm.sh with pinned React 18. It never loads on the deployed site.
+const host0 = location.hostname;
+const isLocal = ['localhost', '127.0.0.1', '0.0.0.0'].includes(host0) || location.protocol === 'file:'
+  || /^(10|192\.168|172\.(1[6-9]|2\d|3[01]))\./.test(host0) || host0.endsWith('.local');
+
+if (isLocal) {
+  const [{ default: React }, { createRoot }, { Agentation }] = await Promise.all([
+    import('https://esm.sh/react@18.3.1'),
+    import('https://esm.sh/react-dom@18.3.1/client?deps=react@18.3.1'),
+    import('https://esm.sh/agentation@3.1.2?deps=react@18.3.1,react-dom@18.3.1'),
+  ]);
+  const host = document.createElement('div');
+  host.id = 'agentation-root';
+  document.body.appendChild(host);
+  createRoot(host).render(React.createElement(Agentation));
+}
+
+</script>
+</body></html>

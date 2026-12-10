@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Proto · Two kinds of movement</title>
+<!-- Throwaway prototype (emil-prototype). Nothing imports this; delete after a direction is picked. -->
+<link rel="stylesheet" href="../foundation.css" />
+<link rel="stylesheet" href="../logo-fluid-base.css" />
+<link rel="stylesheet" href="../logo-fluid.css" />
+<link rel="stylesheet" href="../pages.css" />
+<link rel="stylesheet" href="../motion.css" />
+<style>
+  body { background: var(--surface-page); }
+  .proto-wrap { max-width: 1038px; margin: 0 auto; padding: 64px 24px 160px; }
+  @media (min-width: 1600px) { .proto-wrap { max-width: 1240px; } }
+
+  /* shared: the clip at its own 16:9, no card around it */
+  .kf { position: relative; aspect-ratio: 461 / 190; border-radius: var(--radius-12); overflow: hidden; isolation: isolate; background: var(--grey-50); }
+  .kf::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .06); pointer-events: none; }
+  .kf video { position: absolute; left: var(--x, 0%); top: var(--y, 0%); width: var(--w, 100%); height: var(--h, 100%); max-width: none; object-fit: var(--fit, fill); display: block; }   /* the page's measured crop */
+  .kname { font-family: var(--hd); font-weight: 500; font-size: calc(21 * var(--t)); line-height: calc(28 * var(--t)); color: var(--grey-900); }
+  .kline { font-size: calc(15 * var(--t)); line-height: calc(22 * var(--t)); color: var(--grey-700); }
+  .small { font-size: calc(13 * var(--t)); line-height: calc(19 * var(--t)); color: var(--grey-700); }
+  .val { font-size: calc(15 * var(--t)); line-height: calc(22 * var(--t)); color: var(--grey-900); }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-24); margin-top: var(--space-32); }
+  .kc .kname { margin-top: var(--space-16); }
+  .kc .kline { margin-top: var(--space-4); }
+
+  /* 1 · Versus: values mirror each other, the shared labels run down the spine between the clips */
+  .vs { display: grid; grid-template-columns: minmax(0, 1fr) calc(112 * var(--u)) minmax(0, 1fr); margin-top: var(--space-32); }
+  .vs .kc:nth-child(1) { grid-column: 1; } .vs .kc:nth-child(2) { grid-column: 3; }
+  .vs .kc:first-child { text-align: right; }
+  .vs-rows { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; margin-top: var(--space-24); }
+  .vs-rows > div { display: contents; }
+  .vs-rows span { padding: var(--space-12) 0; border-top: 1px solid rgb(0 0 0 / .08); }
+  .vs-rows span:nth-child(1) { text-align: right; }
+  .vs-rows span:nth-child(2) { text-align: center; }
+  .vs-rows .small { align-self: stretch; }
+
+  /* 2 · Disclosure: clips and the one-liners; the specs open together, in one table, on request */
+  .dc-toggle { all: unset; display: inline-flex; align-items: center; gap: var(--space-8); margin-top: var(--space-24); min-height: 44px; cursor: pointer;
+    font-size: calc(15 * var(--t)); font-weight: 500; color: var(--grey-900); }
+  .dc-toggle:focus-visible { outline: 2px solid var(--grey-900); outline-offset: 2px; border-radius: 4px; }
+  .dc-toggle svg { width: 14px; height: 14px; transition: transform 200ms var(--ease-out); }
+  .dc-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .dc-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 250ms var(--ease-out); }
+  .dc-body[data-open] { grid-template-rows: 1fr; }
+  .dc-body > div { overflow: hidden; }
+  .dc-table { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--space-24); }
+  .dc-table > div { display: contents; }
+  .dc-table span { padding: var(--space-12) 0; border-top: 1px solid rgb(0 0 0 / .08); }
+  .dc-table .small { grid-column: 1 / -1; padding-bottom: 0; }
+  .dc-table .small + span, .dc-table .small + span + span { border-top: 0; padding-top: var(--space-4); }
+
+  /* 3 · Spec line: one quiet line of specs under each clip */
+  .sl { margin-top: var(--space-12); }
+  .sl span + span::before { content: '·'; margin: 0 .45em; color: var(--f-core-neutrals-grey-400); }
+
+  /* 4 · Switch: one clip, full width; a segmented control picks the kind */
+  .sw-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-16); margin-top: var(--space-32); }
+  .seg { position: relative; display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: 4px; border-radius: 999px; background: rgb(0 0 0 / .05); }
+  .seg-hl { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 999px; background: var(--surface-white);
+    box-shadow: 0 1px 2px rgb(0 0 0 / .08), 0 0 0 1px rgb(0 0 0 / .04); transition: transform 250ms var(--ease-out); }
+  .seg[data-k="1"] .seg-hl { transform: translateX(100%); }
+  .seg button { all: unset; position: relative; padding: 0 var(--space-16); min-height: 36px; display: grid; place-items: center; cursor: pointer;
+    font-size: calc(14 * var(--t)); font-weight: 500; color: var(--grey-700); transition: color 150ms ease; }
+  .seg button[aria-selected="true"] { color: var(--grey-900); }
+  .seg button:focus-visible { outline: 2px solid var(--grey-900); outline-offset: 2px; border-radius: 999px; }
+  .sw-stage { display: grid; margin-top: var(--space-16); }
+  .sw-stage > .kf { grid-area: 1 / 1; opacity: 0; transition: opacity 250ms ease; }
+  .sw-stage > .kf[data-on] { opacity: 1; }
+  .sw-facts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-16); margin-top: var(--space-16); }
+  .sw-facts .val { margin-top: var(--space-4); }
+
+  /* 5 · Rows: each kind gets a row; the clip takes 7 columns, the copy a compact 3 */
+  .rw { display: grid; gap: var(--space-48); margin-top: var(--space-32); }
+  .rw-row { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 7fr); gap: var(--space-32); align-items: center; }
+  .rw-row .kline { margin-top: var(--space-4); }
+  .rw dl { display: grid; grid-template-columns: auto 1fr; gap: var(--space-8) var(--space-16); margin: var(--space-24) 0 0; }
+  .rw dt { font-size: calc(13 * var(--t)); line-height: calc(20 * var(--t)); color: var(--grey-700); }
+  .rw dd { margin: 0; font-size: calc(13 * var(--t)); line-height: calc(20 * var(--t)); color: var(--grey-900); }
+
+  @media (max-width: 860px) {
+    .two { grid-template-columns: 1fr; gap: var(--space-32); }
+    .vs { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 var(--space-12); }
+    .vs .kc:nth-child(2) { grid-column: 2; } .vs .kc:first-child { text-align: left; }
+    .vs-rows { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--space-12); }
+    .vs-rows span:nth-child(1) { text-align: left; grid-column: 1; }
+    .vs-rows span:nth-child(2) { grid-column: 1 / -1; grid-row: auto; text-align: left; order: -1; padding-bottom: 0; }
+    .sw-facts { grid-template-columns: 1fr 1fr; }
+    .rw-row { grid-template-columns: 1fr; gap: var(--space-16); } .rw-row .kf { order: -1; }
+  }
+  @media (prefers-reduced-motion: reduce) { .dc-body, .dc-toggle svg, .seg-hl, .sw-stage > .kf { transition: none; } }
+
+  /* ── picker: verbatim from PICKER.md ── */
+  .proto-picker { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 2147483647; display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 999px; background: rgba(10, 10, 10, 0.82); -webkit-backdrop-filter: blur(12px) saturate(1.4); backdrop-filter: blur(12px) saturate(1.4); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08) inset, 0 8px 24px rgba(0, 0, 0, 0.24), 0 2px 6px rgba(0, 0, 0, 0.12); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 13px; line-height: 1; -webkit-font-smoothing: antialiased; user-select: none; -webkit-user-select: none; }
+  .proto-picker-highlight { position: absolute; top: 4px; left: 0; height: 28px; border-radius: 999px; background: rgba(255, 255, 255, 0.12); will-change: transform; }
+  .proto-picker[data-ready] .proto-picker-highlight { transition: transform 250ms cubic-bezier(0.23, 1, 0.32, 1), width 250ms cubic-bezier(0.23, 1, 0.32, 1); }
+  @media (prefers-reduced-motion: reduce) { .proto-picker[data-ready] .proto-picker-highlight { transition: none; } }
+  .proto-picker-item { position: relative; display: flex; align-items: center; height: 28px; padding: 0 12px; border: 0; border-radius: 999px; background: transparent; color: rgba(255, 255, 255, 0.55); font: inherit; cursor: pointer; transition: color 150ms ease-out; }
+  .proto-picker-item:hover { color: rgba(255, 255, 255, 0.85); }
+  .proto-picker-item:active { transform: scale(0.97); }
+  .proto-picker-item:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.4); outline-offset: 2px; }
+  .proto-picker-item[data-active] { color: #fff; }
+</style>
+</head>
+<body>
+<main class="proto-wrap">
+  <section class="section" style="padding-top:0">
+    <div class="section-head"><div class="copy">
+      <h2 class="h2">Two kinds of movement</h2>
+      <p class="body">One question separates them: if nobody touches anything, does it still play? If it does, it is motion. If it waits for you, it is interaction.</p>
+    </div></div>
+    <div id="stage"></div>
+  </section>
+  <section class="section">
+    <div class="section-head"><div class="copy">
+      <h2 class="h2">Four principles, each with a job</h2>
+      <p class="body">(Next section, for context.)</p>
+    </div></div>
+  </section>
+</main>
+
+<nav class="proto-picker" aria-label="Prototype variants">
+  <span class="proto-picker-highlight" aria-hidden="true"></span>
+  <button class="proto-picker-item" data-active aria-current="true">Versus</button>
+  <button class="proto-picker-item">Disclosure</button>
+  <button class="proto-picker-item">Spec line</button>
+  <button class="proto-picker-item">Switch</button>
+  <button class="proto-picker-item">Rows</button>
+</nav>
+
+<script>
+const C = '../../assets/motion/clips/';
+// Same copy as v2/motion.html. Every fact is kept somewhere in every variant; only its weight changes.
+const K = [
+  { name: 'Interaction', line: 'Answers a person.', src: 'interaction-carousel-scroll', crop: '--y:-15.255%;--h:135.905%', label: 'Headout top recommendations carousel scrolled by hand',
+    facts: ['A tap, a type, a scroll or a drag', '100 to 600 ms', 'CSS transitions and springs, from tokens', 'Rules. Strict.', 'Mostly product: web and app'],
+    short: ['Tap, type, scroll or drag', '100–600 ms', 'CSS and springs', 'Strict rules', 'Product'] },
+  { name: 'Motion', line: 'Plays on its own.', src: 'motion-blimp-signoff', crop: '--y:-13.232%;--h:136.472%;--fit:cover', label: 'Headout blimp and wordmark sign-off',
+    facts: ['A timeline: a video, a loop, a page load', 'Seconds', 'After Effects, Rive, Lottie, edited video', 'Recommendations, not rules', 'Mostly brand and marketing'],
+    short: ['A timeline', 'Seconds', 'After Effects, Rive, Lottie', 'Recommendations', 'Brand and marketing'] },
+];
+const LABELS = ['Starts with', 'Length', 'Built with', 'Governed by', 'Lives in'];
+const frame = (k, attrs = '') => `<div class="kf" ${attrs}><video style="${k.crop}" src="${C}${k.src}.mp4" autoplay loop muted playsinline preload="auto" aria-label="${k.label}"></video></div>`;
+const head = k => `<p class="kname">${k.name}</p><p class="kline">${k.line}</p>`;
+
+const variants = [
+  // 1 · Versus
+  () => `<div class="vs">
+      <div class="kc">${frame(K[0])}${head(K[0])}</div><div class="kc">${frame(K[1])}${head(K[1])}</div>
+      <div class="vs-rows">${LABELS.map((l, i) => `<div><span class="val">${K[0].facts[i]}</span><span class="small">${l}</span><span class="val">${K[1].facts[i]}</span></div>`).join('')}</div>
+    </div>`,
+  // 2 · Disclosure
+  () => `<div class="two">${K.map(k => `<div class="kc">${frame(k)}${head(k)}</div>`).join('')}</div>
+    <button type="button" class="dc-toggle" aria-expanded="false" aria-controls="dc">Compare the details <svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 5.25 7 9l4-3.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="dc-body" id="dc"><div><div class="dc-table">${LABELS.map((l, i) => `<div><span class="small">${l}</span><span class="val">${K[0].facts[i]}</span><span class="val">${K[1].facts[i]}</span></div>`).join('')}</div></div></div>`,
+  // 3 · Spec line
+  () => `<div class="two">${K.map(k => `<div class="kc">${frame(k)}${head(k)}<p class="small sl">${k.short.map(s => `<span>${s}</span>`).join('')}</p></div>`).join('')}</div>`,
+  // 4 · Switch
+  () => `<div class="sw">
+      <div class="sw-bar"><div class="seg" role="tablist" aria-label="Kind of movement" data-k="0"><span class="seg-hl" aria-hidden="true"></span>
+        ${K.map((k, i) => `<button type="button" role="tab" aria-selected="${!i}" ${i ? 'tabindex="-1"' : ''} data-k="${i}">${k.name}</button>`).join('')}</div>
+        <p class="kline sw-line">${K[0].line}</p></div>
+      <div class="sw-stage">${K.map((k, i) => frame(k, `data-k="${i}" ${i ? '' : 'data-on'}`)).join('')}</div>
+      <div class="sw-facts">${LABELS.map((l, i) => `<div><p class="small">${l}</p><p class="val" data-i="${i}">${K[0].facts[i]}</p></div>`).join('')}</div>
+    </div>`,
+  // 5 · Rows
+  () => `<div class="rw">${K.map(k => `<div class="rw-row"><div>${head(k)}<dl>${LABELS.map((l, i) => `<dt>${l}</dt><dd>${k.facts[i]}</dd>`).join('')}</dl></div>${frame(k)}</div>`).join('')}</div>`,
+];
+
+function wire() {
+  const t = stage.querySelector('.dc-toggle');
+  if (t) t.addEventListener('click', () => { const open = t.getAttribute('aria-expanded') !== 'true'; t.setAttribute('aria-expanded', open); stage.querySelector('.dc-body').toggleAttribute('data-open', open); });
+  const seg = stage.querySelector('.seg');
+  if (seg) {
+    const btns = [...seg.querySelectorAll('button')];
+    const pick = i => {
+      seg.dataset.k = i;
+      btns.forEach((b, j) => { b.setAttribute('aria-selected', j === i); b.tabIndex = j === i ? 0 : -1; });
+      stage.querySelectorAll('.sw-stage > .kf').forEach((f, j) => { f.toggleAttribute('data-on', j === i); const v = f.querySelector('video'); if (j === i) { v.currentTime = 0; v.play().catch(() => {}); } else v.pause(); });
+      stage.querySelector('.sw-line').textContent = K[i].line;
+      stage.querySelectorAll('.sw-facts .val').forEach(v => { v.textContent = K[i].facts[+v.dataset.i]; });
+    };
+    btns.forEach((b, i) => b.addEventListener('click', () => pick(i)));
+    seg.addEventListener('keydown', e => { if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return; e.preventDefault(); e.stopPropagation(); const i = +seg.dataset.k ? 0 : 1; pick(i); btns[i].focus(); });
+    stage.querySelectorAll('.sw-stage > .kf:not([data-on]) video').forEach(v => v.pause());
+  }
+}
+
+// ── picker wiring: verbatim from PICKER.md (plus wire() after mount) ──
+const stage = document.getElementById('stage');
+const picker = document.querySelector('.proto-picker');
+const highlight = picker.querySelector('.proto-picker-highlight');
+const items = [...picker.querySelectorAll('.proto-picker-item:not(.proto-picker-replay)')];
+let current = 0;
+function moveHighlight() { const el = items[current]; highlight.style.width = el.offsetWidth + 'px'; highlight.style.transform = `translateX(${el.offsetLeft}px)`; }
+function mount(i) { stage.innerHTML = ''; requestAnimationFrame(() => { stage.innerHTML = variants[i](); wire(); }); }
+function setActive(i) {
+  if (i < 0 || i >= variants.length) return;
+  current = i;
+  items.forEach((el, j) => { el.toggleAttribute('data-active', j === i); if (j === i) el.setAttribute('aria-current', 'true'); else el.removeAttribute('aria-current'); });
+  moveHighlight();
+  const url = new URL(location); url.searchParams.set('v', i + 1); history.replaceState(null, '', url);
+  mount(i);
+}
+items.forEach((el, i) => el.addEventListener('click', () => setActive(i)));
+window.addEventListener('resize', moveHighlight);
+document.addEventListener('keydown', (e) => {
+  if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable) return;
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const num = parseInt(e.key, 10);
+  if (num >= 1 && num <= variants.length) setActive(num - 1);
+  else if (e.key === 'ArrowRight') setActive((current + 1) % variants.length);
+  else if (e.key === 'ArrowLeft') setActive((current - 1 + variants.length) % variants.length);
+  else if (e.key === 'r' || e.key === 'R') mount(current);
+});
+setActive((parseInt(new URLSearchParams(location.search).get('v'), 10) || 1) - 1);
+requestAnimationFrame(() => requestAnimationFrame(() => picker.setAttribute('data-ready', '')));
+</script>
+<script type="module" src="../agentation.js"></script>
+</body>
+</html>

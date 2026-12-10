@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Proto · Motion principles layout</title>
+<!-- Throwaway prototype (emil-prototype). Nothing imports this; delete after a direction is picked. -->
+<link rel="stylesheet" href="../foundation.css" />
+<link rel="stylesheet" href="../logo-fluid-base.css" />
+<link rel="stylesheet" href="../logo-fluid.css" />
+<link rel="stylesheet" href="../pages.css" />
+<link rel="stylesheet" href="../motion.css" />
+<style>
+  /* page context: content column only, as it sits right of the sidebar */
+  body { background: var(--surface-page); }
+  .proto-wrap { max-width: 1038px; margin: 0 auto; padding: 64px 24px 160px; }
+  @media (min-width: 1600px) { .proto-wrap { max-width: 1240px; } }
+
+  /* ── shared clip: same 577 × 395 frame the crops were measured in ── */
+  .pc { position: relative; overflow: hidden; isolation: isolate; aspect-ratio: 577 / 395; container-type: inline-size;
+        border-radius: var(--radius-12); background: #f6f6f4; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .06); }
+  .pc > * { pointer-events: none; }
+  .pc > .mo-crop, .pc .mo-win > .mo-crop { position: absolute; left: var(--x,0%); top: var(--y,0%); width: var(--w,100%); height: var(--h,100%); max-width: none; object-fit: fill; display: block; }
+  .pc > .mo-crop.is-cover { object-fit: cover; }
+  .pc > img.mo-plate { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; }
+  .pc::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .06); pointer-events: none; z-index: 2; }
+  .cap { margin-top: var(--space-8); font-size: calc(13 * var(--t)); line-height: calc(19 * var(--t)); color: var(--grey-700); text-wrap: pretty; }
+  .cap b { font-weight: 500; color: var(--grey-900); }
+  .kicker { font-size: calc(11 * var(--t)); line-height: calc(16 * var(--t)); letter-spacing: .14em; text-transform: uppercase; color: var(--grey-700); }
+
+  /* Every variant: the Scroll layout (copy scrolls on the left, the stage pins on the right).
+     Only the stage treatment changes. Only the active principle's two clips play, restarted together. */
+  .job { font-size: calc(13 * var(--t)); line-height: calc(19 * var(--t)); color: var(--grey-700); }
+  .v-scroll { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 7fr); gap: var(--space-32); margin-top: var(--space-32); }
+  .v-scroll .steps { display: grid; }
+  .v-scroll .step { min-height: var(--mid, 70vh); display: flex; flex-direction: column; justify-content: center; }
+  .v-scroll .step:first-child, .v-scroll .step:last-child { min-height: var(--edge, 40vh); }
+  .v-scroll .step .h3 { all: unset; display: block; margin-top: var(--space-4); font-family: var(--hd); font-weight: 500; font-size: calc(21 * var(--t)); line-height: calc(28 * var(--t));
+     color: var(--f-core-neutrals-grey-400); cursor: pointer; transition: color 200ms ease; }
+  .v-scroll .step .h3:focus-visible { outline: 2px solid var(--grey-900); outline-offset: 4px; border-radius: 4px; }
+  @media (hover: hover) and (pointer: fine) { .v-scroll .step:not([data-on]) .h3:hover { color: var(--grey-700); } }
+  .v-scroll .step .body, .v-scroll .step .job { transition: opacity 200ms ease; opacity: .4; }
+  .v-scroll .step[data-on] .h3 { color: var(--grey-900); cursor: default; }
+  .v-scroll .step[data-on] .body, .v-scroll .step[data-on] .job { opacity: 1; }
+  .v-scroll .stage { position: sticky; top: var(--top, 20vh); align-self: start; display: grid; }
+  .v-scroll .stage > .pane { grid-area: 1 / 1; opacity: 1; visibility: visible; transition: opacity 220ms ease, visibility 0s; }
+  .v-scroll .stage > .pane[hidden] { display: block; opacity: 0; visibility: hidden; transition: opacity 220ms ease, visibility 0s 220ms; }
+
+  /* ── Rails: one clip at a time, full size. Each clip has a rail that fills while it plays, then hands over. ── */
+  .rs { position: relative; }
+  .rs-frame { position: relative; aspect-ratio: 577 / 395; border-radius: var(--radius-12); overflow: hidden; isolation: isolate; background: #f6f6f4;
+     box-shadow: 0 0 0 1px rgb(0 0 0 / .06); }
+  .rs-frame > .pc { position: absolute; inset: 0; border-radius: 0; box-shadow: none; opacity: 0; transition: opacity 250ms ease; }
+  .rs-frame > .pc::after { display: none; }
+  .rs-frame > .pc[data-on] { opacity: 1; }
+  .rails { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-12); margin-top: var(--space-12); }
+  .rail { all: unset; display: grid; gap: var(--space-8); cursor: pointer; padding: var(--space-4) 0; -webkit-tap-highlight-color: transparent; }
+  .rail .t { display: flex; gap: 6px; align-items: baseline; min-width: 0; font-size: calc(13 * var(--t)); line-height: calc(19 * var(--t)); color: var(--grey-700); transition: color 150ms ease; }
+  .rail .t b { font-weight: 500; color: inherit; flex: none; }
+  .rail .t span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .rail[aria-selected="true"] .t { color: var(--grey-900); }
+  @media (hover: hover) and (pointer: fine) { .rail:hover .t { color: var(--grey-900); } }
+  .rail:focus-visible { outline: 2px solid var(--grey-900); outline-offset: 4px; border-radius: 4px; }
+  .rail .track { position: relative; height: 2px; border-radius: 2px; background: var(--f-core-neutrals-grey-300); overflow: hidden; }
+  .rail .fill { position: absolute; inset: 0; background: var(--grey-900); transform: scaleX(0); transform-origin: 0 50%; }
+  .rail.done .fill { transform: scaleX(1); }
+
+  /* rails over the clip: story-style, at the top of the frame, light on a soft scrim */
+  .rs.over .rails { position: absolute; z-index: 3; left: 0; right: 0; top: 0; margin: 0; padding: var(--space-12) var(--space-16) var(--space-24);
+     border-radius: var(--radius-12) var(--radius-12) 0 0; background: linear-gradient(rgb(0 0 0 / .38), rgb(0 0 0 / 0)); }
+  .rs.over .rail .t { color: rgb(255 255 255 / .72); }
+  .rs.over .rail[aria-selected="true"] .t, .rs.over .rail:hover .t { color: #fff; }
+  .rs.over .rail .t { order: 2; }
+  .rs.over .rail .track { background: rgb(255 255 255 / .35); }
+  .rs.over .rail .fill { background: #fff; }
+  .rs.over .rail:focus-visible { outline-color: #fff; }
+
+
+  /* ── Rails beside (Figma 14370:2781): one row per principle. Copy + rails on the left, clip + caption on the right. ── */
+  .v-beside { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-64); margin-top: var(--space-32); }
+  .bs-row { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 7fr); gap: var(--space-32); align-items: center; }
+  .bs-copy .h3 { display: block; margin-top: var(--space-4); font-family: var(--hd); font-weight: 500; font-size: calc(21 * var(--t)); line-height: calc(28 * var(--t)); color: var(--grey-900); }
+  .bs-copy .body { margin-top: var(--space-8); }
+  .bs .rails { grid-template-columns: 1fr; gap: 0; margin-top: var(--space-32); }
+  .bs .rail { grid-template-rows: auto auto; gap: var(--space-12); min-height: 44px; padding-top: var(--space-12); }   /* same space above and below the label */
+  .bs .rail .t { font-size: calc(15 * var(--t)); line-height: calc(22 * var(--t)); color: var(--grey-700); }
+  .bs .rail .t b { font-weight: 500; }
+  .bs .rail[aria-selected="true"] .t { color: var(--grey-900); }
+  .bs .rail .track { height: 2px; border-radius: 0; background: rgb(0 0 0 / .08); }
+  .bs .rail.done:not([aria-selected="true"]) .fill { transform: scaleX(0); }   /* in a list, only the playing row shows progress */
+  .bs .rail:focus-visible { outline-offset: 2px; }
+  .bs-caps { display: grid; margin-top: var(--space-8); }
+  .bs-caps > .cap { grid-area: 1 / 1; margin: 0; opacity: 0; transition: opacity 250ms ease; }
+  .bs-caps > .cap[data-on] { opacity: 1; }
+  @media (max-width: 860px) {   /* phone: copy, then the clip, then its rails right under it (rails sit next to what they control) */
+    .bs-row { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .bs-copy { display: contents; }
+    .bs-media { order: 1; margin-top: var(--space-16); }
+    .bs .rails { order: 2; margin-top: var(--space-8); }
+  }
+  @media (prefers-reduced-motion: reduce) { .bs-caps > .cap { transition: none; } }
+  /* Beside + scroll: the Scroll layout, with each principle's rails under its copy */
+  .bs-scroll .step .h3 { margin-top: var(--space-12); }      /* eyebrow sits with its title */
+  .bs-scroll .step .body { margin: var(--space-8) 0 0; }       /* title and body read as one block */
+  .bs-scroll .step .rails { margin-top: var(--space-24); }   /* first row's own top padding adds the rest */     /* the rails are a separate control */
+  .bs-scroll .step:last-child { min-height: calc(var(--edge, 40vh) + var(--cap, 0px)); padding-bottom: var(--cap, 0px); }
+  .v-scroll .step .rails { transition: opacity 200ms ease; opacity: .4; }
+  .v-scroll .step[data-on] .rails { opacity: 1; }
+  @media (max-width: 860px) {
+    .v-scroll { grid-template-columns: 1fr; gap: 0; }
+    .v-scroll .stage { order: -1; top: 0; z-index: 3; padding: var(--space-12) 0; background: var(--surface-page); }
+    .v-scroll .step, .v-scroll .step:first-child, .v-scroll .step:last-child { min-height: 45vh; justify-content: flex-start; padding-top: var(--space-24); }
+    .v-scroll .step:last-child { min-height: 60vh; }
+    .legend { font-size: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .v-scroll .stage > .pane, .v-scroll .step *, .rs-frame > .pc { transition: none; } }
+  /* ── picker: verbatim from PICKER.md ── */
+  .proto-picker { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 2147483647; display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 999px; background: rgba(10, 10, 10, 0.82); -webkit-backdrop-filter: blur(12px) saturate(1.4); backdrop-filter: blur(12px) saturate(1.4); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08) inset, 0 8px 24px rgba(0, 0, 0, 0.24), 0 2px 6px rgba(0, 0, 0, 0.12); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 13px; line-height: 1; -webkit-font-smoothing: antialiased; user-select: none; -webkit-user-select: none; }
+  .proto-picker-highlight { position: absolute; top: 4px; left: 0; height: 28px; border-radius: 999px; background: rgba(255, 255, 255, 0.12); will-change: transform; }
+  .proto-picker[data-ready] .proto-picker-highlight { transition: transform 250ms cubic-bezier(0.23, 1, 0.32, 1), width 250ms cubic-bezier(0.23, 1, 0.32, 1); }
+  @media (prefers-reduced-motion: reduce) { .proto-picker[data-ready] .proto-picker-highlight { transition: none; } }
+  .proto-picker-item { position: relative; display: flex; align-items: center; height: 28px; padding: 0 12px; border: 0; border-radius: 999px; background: transparent; color: rgba(255, 255, 255, 0.55); font: inherit; cursor: pointer; transition: color 150ms ease-out; }
+  .proto-picker-item:hover { color: rgba(255, 255, 255, 0.85); }
+  .proto-picker-item:active { transform: scale(0.97); }
+  .proto-picker-item:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.4); outline-offset: 2px; }
+  .proto-picker-item[data-active] { color: #fff; }
+</style>
+</head>
+<body>
+<main class="proto-wrap">
+  <section class="section" style="padding-top:0">
+    <div class="section-head"><div class="copy">
+      <h2 class="h2">Four principles, each with a job</h2>
+      <p class="body">An animation is allowed to exist for one of three reasons: feedback, spatial context or a change of state. The fourth principle is the exception, and it is rare on purpose.</p>
+    </div></div>
+    <div id="stage"></div>
+  </section>
+  <section class="section">
+    <div class="section-head"><div class="copy">
+      <h2 class="h2">Shared by both</h2>
+      <p class="body">Curves, durations and three ground rules. (Next section, for context.)</p>
+    </div></div>
+  </section>
+</main>
+
+<nav class="proto-picker" aria-label="Prototype variants">
+  <span class="proto-picker-highlight" aria-hidden="true"></span>
+  <button class="proto-picker-item" data-active aria-current="true">Rails under</button>
+  <button class="proto-picker-item">Rails over</button>
+  <button class="proto-picker-item">Rails beside</button>
+  <button class="proto-picker-item">Beside + scroll</button>
+</nav>
+
+<script>
+const C = '../../assets/motion/clips/';
+const vid = (n, label, x, y, w, h, cover) =>
+  `<video class="mo-crop${cover ? ' is-cover' : ''}" style="--x:${x}%;--y:${y}%;--w:${w}%;--h:${h}%" src="${C}${n}.mp4" loop muted playsinline preload="auto" aria-label="${label}"></video>`;
+
+// Same clips and framing as v2/motion.html
+const P = [
+  { chip: 'Feedback', title: 'Feel instant', body: 'Every tap answers right away. Loading never looks stuck.',
+    product: { f: .12, cap: 'Instant button feedback that affirms the tap', html: vid('instant-product-apply-offers', 'Applying an offer at desktop checkout', 0, 0, 100, 100, 1) },
+    brand: { f: .62, cap: 'Horizon launch, instant', html: vid('instant-brand-horizon-launch', 'Horizon launch, instant', -10, 0, 120, 100, 1) } },
+  { chip: 'Spatial context', title: 'Guide the way', body: 'Motion shows where to look and where things went.',
+    product: { f: .5, cap: 'The flag moves in to guide attention to reviews', html: vid('guide-product-reviews-flag', 'Reviews on a phone in hand: the flag scrolls in', 0, 0, 100, 100, 1) },
+    brand: { f: .5, cap: '“Don’t wait to…” billboard', html: `<img class="mo-plate" src="${C}guide-brand-billboard-bg.jpg" alt="" />` + vid('guide-brand-billboard', '“Don’t wait to…” billboard', 23.085, 23.472, 54.676, 40.865, 1) } },
+  { chip: 'Restraint', title: 'Keep it simple', body: 'One thing moves at a time. If it does not help someone book, it stays still.',
+    product: { f: .5, cap: 'A minimal search animation to prompt the user', html: `<img class="mo-plate" src="${C}simple-product-phone.jpg" alt="Headout home on a phone; only the search placeholder moves" /><div class="mo-win" style="left:27.142%;top:51.930%;width:45.372%;height:5.048%">` + vid('simple-product-search-placeholder', 'Search placeholder cycling through destinations', -10.307, -591.77, 119.785, 1179.62) + '</div>' },
+    brand: { f: .5, cap: 'Hero Hub: experience card', html: vid('simple-brand-hero-hub', 'Hero Hub on mobile: experience card', -0.717, -30.563, 101.422, 154.499) } },
+  { chip: 'The exception', title: 'Add the magic', body: 'A small surprise now and then, only where nothing is in the way.',
+    product: { f: .3, cap: 'A delight that does not break the experience', html: vid('magic-product-promise-carousel', 'Headout promise carousel on desktop', 0, 0, 100, 100, 1) },
+    brand: { f: .5, cap: 'Headout app home', html: `<div class="mo-phone__body"></div><div class="mo-phone__screen"><video src="${C}magic-brand-app-home.mp4" loop muted playsinline preload="auto" aria-label="Headout app home on a phone"></video></div><div class="mo-phone__fade"></div>` } },
+];
+const clip = (c, cls = '', attrs = '') => `<div class="pc ${cls}" ${attrs}>${c.html}</div>`;
+const legend = (p, note = '') => `<div class="legend"><span><b>Product</b>${p.product.cap}</span><span class="r"><b>Brand</b>${p.brand.cap}</span></div>${note}`;
+
+// Four stage treatments. Each returns the stage for one principle.
+const railsStage = (over) => p => `<div class="rs${over ? ' over' : ''}">
+    <div class="rs-frame">${clip(p.product, '', 'data-side="product" data-on')}${clip(p.brand, '', 'data-side="brand"')}</div>
+    <div class="rails" role="tablist" aria-label="${p.title}: examples">
+      <button class="rail" role="tab" data-side="product" aria-selected="true"><span class="t"><b>Product</b><span>${p.product.cap}</span></span><span class="track"><span class="fill"></span></span></button>
+      <button class="rail" role="tab" data-side="brand" aria-selected="false" tabindex="-1"><span class="t"><b>Brand</b><span>${p.brand.cap}</span></span><span class="track"><span class="fill"></span></span></button>
+    </div></div>`;
+const STAGES = [railsStage(false), railsStage(true)];
+const variants = STAGES.map(fn => () => `<div class="v-scroll">
+    <div class="steps">${P.map((p, i) => `<div class="step" data-i="${i}"><p class="job">${p.chip}</p><h3><button type="button" class="h3">${p.title}</button></h3><p class="body">${p.body}</p></div>`).join('')}</div>
+    <div class="stage">${P.map((p, i) => `<div class="pane" ${i ? 'hidden' : ''}>${fn(p)}</div>`).join('')}</div>
+  </div>`);
+// Rails beside: each principle is its own row; the rails are a vertical tab list under the copy.
+const besideRow = (p, i) => `<div class="rs bs bs-row" data-i="${i}">
+    <div class="bs-copy"><p class="job">${p.chip}</p><h3 class="h3">${p.title}</h3><p class="body">${p.body}</p>
+      <div class="rails" role="tablist" aria-label="${p.title}: examples">
+        <button class="rail" role="tab" data-side="product" aria-selected="true"><span class="t"><b>Product</b></span><span class="track"><span class="fill"></span></span></button>
+        <button class="rail" role="tab" data-side="brand" aria-selected="false" tabindex="-1"><span class="t"><b>Brand</b></span><span class="track"><span class="fill"></span></span></button>
+      </div></div>
+    <div class="bs-media"><div class="rs-frame">${clip(p.product, '', 'data-side="product" data-on')}${clip(p.brand, '', 'data-side="brand"')}</div>
+      <div class="bs-caps" aria-live="polite"><p class="cap" data-side="product" data-on>${p.product.cap}</p><p class="cap" data-side="brand">${p.brand.cap}</p></div></div>
+  </div>`;
+variants.push(() => `<div class="v-beside">${P.map(besideRow).join('')}</div>`);
+const railList = p => `<div class="rails" role="tablist" aria-label="${p.title}: examples">
+    <button class="rail" role="tab" data-side="product" aria-selected="true"><span class="t"><b>Product</b></span><span class="track"><span class="fill"></span></span></button>
+    <button class="rail" role="tab" data-side="brand" aria-selected="false" tabindex="-1"><span class="t"><b>Brand</b></span><span class="track"><span class="fill"></span></span></button></div>`;
+variants.push(() => `<div class="v-scroll bs-scroll">
+    <div class="steps">${P.map((p, i) => `<div class="step bs" data-i="${i}"><p class="job">${p.chip}</p><h3><button type="button" class="h3">${p.title}</button></h3><p class="body">${p.body}</p>${railList(p)}</div>`).join('')}</div>
+    <div class="stage">${P.map((p, i) => `<div class="pane" ${i ? 'hidden' : ''}><div class="rs-frame">${clip(p.product, '', 'data-side="product" data-on')}${clip(p.brand, '', 'data-side="brand"')}</div>
+      <div class="bs-caps" aria-live="polite"><p class="cap" data-side="product" data-on>${p.product.cap}</p><p class="cap" data-side="brand">${p.brand.cap}</p></div></div>`).join('')}</div>
+  </div>`);
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let cleanup = () => {};
+function playOnly(box) {
+  stage.querySelectorAll('video').forEach(v => { if (!box || !box.contains(v)) v.pause(); });
+  if (!box || reduce) return;
+  box.querySelectorAll('video').forEach(v => { v.currentTime = 0; v.play().catch(() => {}); });
+}
+// Rails player for one principle: Product, then Brand, then Product again… Each clip's rail fills over its own length
+// (held between 3 s and 8 s). Click a rail to jump. Hovering the clip pauses (to look closely); so does leaving the screen or the tab.
+const HOLD_MIN = 3000, HOLD_MAX = 8000;
+function railsPlayer(rs, media = rs) {
+  const sides = ['product', 'brand'];
+  const clips = Object.fromEntries(sides.map(k => [k, media.querySelector(`.rs-frame > .pc[data-side="${k}"]`)]));
+  const rails = Object.fromEntries(sides.map(k => [k, rs.querySelector(`.rail[data-side="${k}"]`)]));
+  let cur = 'product', anim = null, running = false, hovered = false, timer = 0;
+  const vids = k => [...clips[k].querySelectorAll('video')];
+  const hold = k => { const d = Math.max(...vids(k).map(v => v.duration || 0)) * 1000; return Math.min(HOLD_MAX, Math.max(HOLD_MIN, d || HOLD_MAX)); };
+  function show(k, restart) {
+    cur = k;
+    sides.forEach(j => {
+      clips[j].toggleAttribute('data-on', j === k);
+      rails[j].setAttribute('aria-selected', j === k); rails[j].tabIndex = j === k ? 0 : -1;
+      rails[j].classList.toggle('done', k === 'brand' && j === 'product');   // the clip already seen stays full
+      if (j !== k) vids(j).forEach(v => v.pause());
+      media.querySelector(`.bs-caps > [data-side="${j}"]`)?.toggleAttribute('data-on', j === k);
+    });
+    anim?.cancel(); anim = null; clearTimeout(timer);
+    if (reduce) { rails[k].classList.add('done'); return; }   // no timer: rails act as tabs, nothing advances on its own
+    if (restart) vids(k).forEach(v => { v.currentTime = 0; });
+    const unknown = vids(k).find(v => !v.duration);   // length not loaded yet: start the rail once it is
+    if (unknown) { unknown.addEventListener('loadedmetadata', () => { if (cur === k) show(k, false); }, { once: true }); }
+    anim = rails[k].querySelector('.fill').animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: hold(k), easing: 'linear', fill: 'forwards' });
+    sync();
+  }
+  function sync() {   // play only while running and not hovered
+    const go = running && !hovered && !reduce;
+    clearTimeout(timer);
+    if (anim) {
+      if (go) { anim.play(); const left = anim.effect.getTiming().duration - (anim.currentTime || 0);   // hand over when the rail is full
+        timer = setTimeout(() => show(cur === 'product' ? 'brand' : 'product', true), Math.max(0, left)); }
+      else anim.pause();
+    }
+    vids(cur).forEach(v => { if (go) v.play().catch(() => {}); else v.pause(); });
+  }
+  sides.forEach(k => rails[k].addEventListener('click', () => show(k, true)));
+  rs.querySelector('.rails').addEventListener('keydown', e => {
+    if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) return;
+    e.preventDefault(); e.stopPropagation();
+    const k = cur === 'product' ? 'brand' : 'product'; show(k, true); rails[k].focus();
+  });
+  const frame = media.querySelector('.rs-frame');
+  frame.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hovered = true; sync(); } });
+  frame.addEventListener('pointerleave', () => { hovered = false; sync(); });
+  return {
+    start(k = 'product') { running = true; show(k, true); },
+    stop() { running = false; sync(); },
+    resume() { running = true; sync(); },
+  };
+}
+
+// Rails beside: the row most in view plays; the others rest. One thing moves at a time.
+function wireBeside() {
+  const rows = [...stage.querySelectorAll('.bs-row')], players = rows.map(railsPlayer), ratio = rows.map(() => 0);
+  let active = null;
+  const pick = () => { const best = Math.max(...ratio); const k = best > 0.35 ? ratio.indexOf(best) : -1;
+    const next = k < 0 ? null : players[k]; if (next === active) return; active?.stop(); active = next; if (active && !document.hidden) active.start(); };
+  const io = new IntersectionObserver(es => { es.forEach(e => { ratio[rows.indexOf(e.target)] = e.intersectionRatio; }); pick(); }, { threshold: [0, .2, .35, .5, .65, .8, 1] });
+  rows.forEach(r => io.observe(r));
+  const onVis = () => { if (!active) return; if (document.hidden) active.stop(); else active.resume(); };
+  document.addEventListener('visibilitychange', onVis);
+  cleanup = () => { io.disconnect(); active?.stop(); document.removeEventListener('visibilitychange', onVis); };
+}
+function wire(vi) {
+  cleanup();
+  if (stage.querySelector('.v-beside')) return wireBeside();
+  const bsScroll = !!stage.querySelector('.bs-scroll');
+  const players = bsScroll ? [...stage.querySelectorAll('.step')].map((s, j) => railsPlayer(s, stage.querySelectorAll('.stage > .pane')[j]))
+                           : [...stage.querySelectorAll('.stage > .pane .rs')].map(p => railsPlayer(p));
+  let pending = null;   // a rail tapped on a principle that isn't showing yet: scroll there, then open that side
+  let active = null;
+  const steps = [...stage.querySelectorAll('.step')], panes = [...stage.querySelectorAll('.stage > .pane')];
+  const root = stage.querySelector('.v-scroll'), st = stage.querySelector('.stage');
+  const phone = () => matchMedia('(max-width: 860px)').matches;
+  let on = -1, raf = 0, inView = true;
+  // a principle arriving always starts on Product with a fresh rail
+  const set = k => { if (k === on) return; on = k; steps.forEach((s, j) => s.toggleAttribute('data-on', j === k)); panes.forEach((p, j) => { p.hidden = j !== k; });
+    active?.stop(); active = players[k]; const side = pending?.[0] === k ? pending[1] : 'product'; pending = null; if (inView && !document.hidden) active.start(side); };
+  const onVis = () => { if (!active) return; if (document.hidden || !inView) active.stop(); else active.resume(); };
+  document.addEventListener('visibilitychange', onVis);
+  const layout = () => {
+    const h = st.offsetHeight, vh = innerHeight;
+    if (phone()) { ['--top', '--edge', '--mid', '--cap'].forEach(n => root.style.removeProperty(n)); return; }
+    if (bsScroll) {   // centre the clip itself in the viewport; the caption hangs below it
+      const fh = st.querySelector('.pane:not([hidden]) .rs-frame').offsetHeight;
+      root.style.setProperty('--top', Math.round(Math.max(24, (vh - fh) / 2)) + 'px');
+      root.style.setProperty('--edge', fh + 'px');            // first step = frame height: centred on the frame when pinning starts
+      root.style.setProperty('--cap', (h - fh) + 'px');       // last step carries the caption's height, so it ends centred too
+      root.style.setProperty('--mid', (fh + 120) + 'px');
+      return;
+    }
+    root.style.setProperty('--top', Math.round(Math.max(24, Math.min((vh - h) / 2, vh * 0.14))) + 'px');   // pin high, so the stage never jumps down
+    root.style.setProperty('--edge', h + 'px');                                                           // first/last step = stage height: pinning starts and ends aligned
+    root.style.setProperty('--mid', (h + 120) + 'px');                                                    // one stage of scroll per principle, plus a beat
+  };
+  const lineY = () => { const r = (bsScroll && !phone() ? st.querySelector('.pane:not([hidden]) .rs-frame') : st).getBoundingClientRect(); return phone() ? r.bottom + (innerHeight - r.bottom) * 0.35 : r.top + r.height / 2; };
+  const pick = () => { raf = 0; const line = lineY(); let best = 0, d = Infinity;
+    steps.forEach((s, j) => { const b = s.getBoundingClientRect(), c = Math.abs(b.top + b.height / 2 - line); if (c < d) { d = c; best = j; } }); set(best);
+  };
+  const onScroll = () => { if (!raf) raf = requestAnimationFrame(pick); };
+  const onResize = () => { layout(); pick(); };
+  const goTo = s => { const b = s.getBoundingClientRect(); scrollBy({ top: b.top + b.height / 2 - lineY(), behavior: reduce ? 'auto' : 'smooth' }); };
+  steps.forEach((s, j) => {
+    s.querySelector('.h3').addEventListener('click', () => goTo(s));
+    s.querySelectorAll('.rail').forEach(r => r.addEventListener('click', () => { if (j !== on) { pending = [j, r.dataset.side]; goTo(s); } }, true));
+  });
+  const io = new IntersectionObserver(([en]) => { inView = en.isIntersecting; onVis(); });
+  io.observe(root);
+  layout(); set(0); pick();
+  addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onResize);
+  cleanup = () => { io.disconnect(); active?.stop(); document.removeEventListener('visibilitychange', onVis); removeEventListener('scroll', onScroll); removeEventListener('resize', onResize); };
+}
+
+const stage = document.getElementById('stage');
+const picker = document.querySelector('.proto-picker');
+const highlight = picker.querySelector('.proto-picker-highlight');
+const items = [...picker.querySelectorAll('.proto-picker-item:not(.proto-picker-replay)')];
+let current = 0;
+function moveHighlight() { const el = items[current]; highlight.style.width = el.offsetWidth + 'px'; highlight.style.transform = `translateX(${el.offsetLeft}px)`; }
+function mount(i) { cleanup(); stage.innerHTML = ''; requestAnimationFrame(() => { stage.innerHTML = variants[i](); wire(i); }); }
+function setActive(i) {
+  if (i < 0 || i >= variants.length) return;
+  current = i;
+  items.forEach((el, j) => { el.toggleAttribute('data-active', j === i); if (j === i) el.setAttribute('aria-current', 'true'); else el.removeAttribute('aria-current'); });
+  moveHighlight();
+  const url = new URL(location); url.searchParams.set('v', i + 1); history.replaceState(null, '', url);
+  mount(i);
+}
+items.forEach((el, i) => el.addEventListener('click', () => setActive(i)));
+addEventListener('resize', moveHighlight);
+document.addEventListener('keydown', (e) => {
+  if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable) return;
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const num = parseInt(e.key, 10);
+  if (num >= 1 && num <= variants.length) setActive(num - 1);
+  else if (e.key === 'ArrowRight') setActive((current + 1) % variants.length);
+  else if (e.key === 'ArrowLeft') setActive((current - 1 + variants.length) % variants.length);
+});
+setActive((parseInt(new URLSearchParams(location.search).get('v'), 10) || 1) - 1);
+requestAnimationFrame(() => requestAnimationFrame(() => picker.setAttribute('data-ready', '')));
+</script>
+<script type="module" src="../agentation.js"></script>
+</body>
+</html>

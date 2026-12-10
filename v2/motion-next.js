@@ -41,3 +41,26 @@
     side.insertBefore(head, side.firstChild); side.classList.add('has-head'); sec.classList.add('has-side-head');
   });
 })();
+
+/* Principles: the title and intro sit above the layout, at the left as before, and stay pinned with the stage while the principles scroll past. */
+(function () {
+  var sec = document.getElementById('principles'), st = sec && sec.querySelector('.st'), stage = st && st.querySelector('.st-stage'), frame = st && st.querySelector('.st-frame'); if (!stage) return;
+  var body = sec.querySelector('.section-head .body'), head = document.createElement('div'); head.className = 'st-head st-head-pin';
+  head.innerHTML = '<h2 class="st-head-t">Principles</h2>' + (body ? '<p class="st-head-b">' + body.textContent + '</p>' : '');
+  st.insertBefore(head, st.firstChild); sec.classList.add('has-pin-head');
+  var GAP = 0, sync = function () {
+    var z = frame.getBoundingClientRect().width / frame.offsetWidth || 1, h = head.offsetHeight + GAP;
+    var t = Math.max(16 / z, (innerHeight / z - h - stage.offsetHeight) / 2);
+    head.style.top = t + 'px'; stage.style.top = (t + h) + 'px'; st.style.setProperty('--pin-h', h + 'px');
+  };
+  /* clip the steps column to the window the pinned clip occupies, so no step shows above or below the media */
+  var steps = st.querySelector('.st-steps'), clip = function () {
+    var z = frame.getBoundingClientRect().width / frame.offsetWidth || 1, sr = steps.getBoundingClientRect(), gr = stage.getBoundingClientRect();
+    var top = Math.max(0, (gr.top - sr.top) / z), bot = Math.max(0, (sr.bottom - gr.bottom) / z);
+    var H = steps.offsetHeight, a = top, b = H - bot, F = 56;   /* F: fade zone at each edge of the window */
+    var m = 'linear-gradient(to bottom, transparent ' + a + 'px, #000 ' + (a + F) + 'px, #000 ' + (b - F) + 'px, transparent ' + b + 'px)';
+    steps.style.webkitMaskImage = steps.style.maskImage = m;
+  };
+  var tick = function () { sync(); clip(); };
+  tick(); addEventListener('resize', tick); addEventListener('scroll', clip, { passive: true }); if (document.fonts) document.fonts.ready.then(tick);
+})();

@@ -152,7 +152,9 @@ body { background: #fafafa; overflow-x: hidden; }
 .st-src { position: absolute; left: 0; top: 0; width: 1038px; height: 0; overflow: hidden; visibility: hidden; pointer-events: none; }
 .st { width: 1191.72px; zoom: calc(1038 / 1191.72); display: grid; grid-template-columns: 352px 798.72px; column-gap: 41px; align-items: stretch; }
 .st-steps { display: flex; flex-direction: column; gap: 64px; }
-.st-step { box-sizing: border-box; min-height: 582px; width: 352px; padding-right: 9.7px; display: flex; flex-direction: column; justify-content: center; gap: 40px; opacity: 0.4; transition: opacity 200ms cubic-bezier(0, 0, 0.3, 1); }
+.st { --st-ease: cubic-bezier(0.23, 1, 0.32, 1); }
+.st-step { box-sizing: border-box; min-height: 582px; width: 352px; padding-right: 9.7px; display: flex; flex-direction: column; justify-content: center; gap: 40px; opacity: 0.4; transition: opacity 240ms var(--st-ease); }
+@media (hover: hover) and (pointer: fine) { .st-step:not(.is-active):hover { opacity: 0.64; } }
 .st-step.is-active { opacity: 1; }
 .st-step:not(.is-active) { cursor: pointer; }
 .st-eyebrow { margin: 0; font: 15.6px/22.8px 'Halyard Text:Book'; color: #666; }
@@ -161,22 +163,24 @@ body { background: #fafafa; overflow-x: hidden; }
 .st-body { margin: 0; padding-top: 13px; font: 18px/28.8px 'Halyard Text:Book'; color: #222; text-wrap: pretty; }
 .st-tabs { display: flex; flex-direction: column; }
 .st-tab { appearance: none; position: relative; display: block; width: 100%; padding: 10px 0; border: 0; border-bottom: 1px solid rgba(0, 0, 0, 0.12); background: none; text-align: left; cursor: pointer; font: inherit; }
-.st-tab__l { display: block; font: 15.6px/22.8px 'Halyard Text:Medium'; color: #666; transition: color 150ms; }
-.st-tab[aria-pressed="true"] .st-tab__l, .st-tab:hover .st-tab__l { color: #222; }
+.st-tab__l { display: block; font: 15.6px/22.8px 'Halyard Text:Medium'; color: #666; transform-origin: 0 50%; transition: color 150ms ease, transform 160ms var(--st-ease); }
+.st-tab:active .st-tab__l { transform: scale(0.97); }
+.st-tab[aria-pressed="true"] .st-tab__l { color: #222; }
+@media (hover: hover) and (pointer: fine) { .st-tab:hover .st-tab__l { color: #222; } }
 .st-tab__f { position: absolute; left: 0; bottom: -1px; width: 100%; height: 2px; background: #222; transform: scaleX(0); transform-origin: 0 50%; }
 .st-tab:focus-visible { outline: 2px solid #8000ff; outline-offset: 2px; }
 .st-stage { position: sticky; top: 0; align-self: start; display: flex; flex-direction: column; gap: 12px; width: 798.72px; }
 .st-frame { position: relative; width: 798.72px; height: 546.78px; border-radius: 19px; overflow: hidden; isolation: isolate; background: #f6f6f4; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06); }
-.st-layer { position: absolute; inset: 0; opacity: 0; pointer-events: none; transition: opacity 250ms cubic-bezier(0, 0, 0.3, 1); }
-.st-layer.is-on { opacity: 1; pointer-events: auto; }
+.st-layer { position: absolute; inset: 0; opacity: 0; filter: blur(6px); transform: scale(1.015); pointer-events: none; transition: opacity 280ms var(--st-ease), filter 280ms var(--st-ease), transform 400ms var(--st-ease); }
+.st-layer.is-on { opacity: 1; filter: none; transform: none; pointer-events: auto; }
 .st-layer--phone { background: #fff; box-shadow: inset 0 0 0 1px #e2e2e2; }   /* a phone shown zoomed out sits on white with a stroke; a full-bleed clip has none */
 /* Feel instant · Product: the clip itself carries the laptop 46/1200 further right (its left margin matches its top margin); the strip that opens on the left is extended from the clip's own left edge inside the video file */
 .st-phone { position: absolute; left: 0; top: 0; width: 577px; height: 395px; transform-origin: 0 0; }
 .st-cap { margin: 0; font: 15.6px/22.8px 'Halyard Text:Book'; color: #222; }
-.st-cap.is-in { animation: st-cap-in 250ms cubic-bezier(0, 0, 0.3, 1); }
-@keyframes st-cap-in { from { opacity: 0; } }
+.st-cap.is-in { animation: st-cap-in 240ms cubic-bezier(0.23, 1, 0.32, 1); }
+@keyframes st-cap-in { from { opacity: 0; transform: translateY(4px); filter: blur(2px); } }
 .swap-on .st-frame { outline: 2px dashed #8000ff; outline-offset: -2px; }
-@media (prefers-reduced-motion: reduce) { .st-step, .st-layer, .st-tab__l { transition: none; } .st-cap.is-in { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .st-step, .st-tab__l { transition: none; } .st-layer { filter: none; transform: none; transition: opacity 200ms ease; } .st-tab:active .st-tab__l { transform: none; } .st-cap.is-in { animation: none; } }
 
 /* ── Edit assets (preview tool; not part of the Figma design) ── */
 .swap-media { position: absolute; inset: 0; z-index: 3; border-radius: inherit; overflow: hidden; background: #f4f4f4; }

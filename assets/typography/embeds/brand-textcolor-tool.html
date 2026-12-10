@@ -59,10 +59,11 @@
     const T = (color, opacity = 1) => ({ color, opacity });
     const textPalette = {
       purple: { shades: [T("#000000"),T("#000000"),T("#000000"),T("#FFFFFF"),     T("#FFFFFF"),T("#FFFFFF")] },
-      pink:   { shades: [T("#000000"),T("#000000"),T("#000000"),T("#FFFFFF"),     T("#FFFFFF"),T("#FFFFFF")] },
-      green:  { shades: [T("#000000"),T("#000000"),T("#000000"),T("#000000",0.7), T("#FFFFFF"),T("#FFFFFF")] },
-      blue:   { shades: [T("#000000"),T("#000000"),T("#000000"),T("#000000",0.7), T("#FFFFFF"),T("#FFFFFF")] },
-      yellow: { shades: [T("#000000"),T("#000000"),T("#000000"),T("#000000",0.7), T("#FFFFFF"),T("#FFFFFF")] },
+      /* WCAG AA (4.5:1): white fails on Pink 500 (3.4) and Green/Blue/Yellow 700 (3.3/3.5/2.6), so those take black (6.1/6.4/5.9/8.1) */
+      pink:   { shades: [T("#000000"),T("#000000"),T("#000000"),T("#000000"),     T("#FFFFFF"),T("#FFFFFF")] },
+      green:  { shades: [T("#000000"),T("#000000"),T("#000000"),T("#000000",0.7), T("#000000"),T("#FFFFFF")] },
+      blue:   { shades: [T("#000000"),T("#000000"),T("#000000"),T("#000000",0.7), T("#000000"),T("#FFFFFF")] },
+      yellow: { shades: [T("#000000"),T("#000000"),T("#000000"),T("#000000",0.7), T("#000000"),T("#FFFFFF")] },
       orange: { shades: [T("#000000"),T("#000000"),T("#000000"),T("#000000",0.7), T("#FFFFFF"),T("#FFFFFF")] },
     };
 

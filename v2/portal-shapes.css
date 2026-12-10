@@ -1,7 +1,10 @@
 /* Layout › Portal system: the six shapes panel. See portal-shapes.js. */
 .ps { position: relative; overflow: hidden; background: #f3f3f3; }
 .ps-stage, .ps-slide { position: absolute; inset: 0; }
-.ps-slide { display: none; opacity: 0; transition: opacity 400ms ease; }
+.ps-slide { display: none; opacity: 0; transition: opacity 780ms ease; }   /* as in the portal-six-shapes reference */
+.ps-slide.is-snap { transition: none; }
+.ps-omorph { z-index: 1; pointer-events: none; } .ps-o { position: absolute; left: 0; top: 0; overflow: visible; }
+.ps-cut { z-index: 2; pointer-events: none; }   /* the subject stands in front of the outline */
 .ps-slide.is-on { opacity: 1; }
 /* the Figma frame, 825 × 552, scaled as one piece to the card (--psk from the script; --k is taken, and does not inherit) */
 .ps-art { position: absolute; left: 0; top: 0; width: 825px; height: 552px; transform-origin: 0 0; transform: scale(var(--psk, 1)); }
@@ -10,18 +13,31 @@
 .ps-ly { position: absolute; inset: 0; pointer-events: none; will-change: transform;
   transform: translate3d(calc(var(--mx, 0) * var(--sx, 0) * 1px), calc(var(--my, 0) * var(--sy, 0) * 1px), 0); }
 .ps-ly img, .ps-win { position: absolute; max-width: none; user-select: none; -webkit-user-drag: none; }
+.ps-morph { z-index: 2; pointer-events: none; }
+.ps-mf { fill: var(--ps-tint, #cff9ff); transition: fill 380ms cubic-bezier(.65, 0, .35, 1); }
+.ps-gs { stop-color: var(--ps-tint, #cff9ff); transition: stop-color 380ms cubic-bezier(.65, 0, .35, 1); }
+.ps-msvg { position: absolute; left: 0; top: 0; overflow: visible; }
 .ps-win { overflow: hidden; } .ps-win > i { position: absolute; inset: 0; }
-/* the switch: inside the card, on the left */
-.ps-switch { position: absolute; left: calc(12 * var(--u, 1px)); top: 50%; transform: translateY(-50%); z-index: 2; display: flex; flex-direction: column; gap: 4px; padding: 6px;
+/* the switch: on the card's right edge, hanging past it like the Figma frame (x 799.5 of 825, centred) */
+.ps { overflow: visible; } .ps-stage { overflow: hidden; border-radius: inherit; }
+.ps-switch { position: absolute; left: calc(799.5px * var(--psk, 1)); top: 50%; transform: translateY(-50%); z-index: 3; display: flex; flex-direction: column; gap: 4px; padding: 6px;
   background: #fff; border: 1px solid rgb(0 0 0 / .1); border-radius: 8px; box-shadow: 0 4px 16px rgb(0 0 0 / .12); }
 .ps-switch button { width: 32px; height: 32px; padding: 6px; border: 0; border-radius: 6px; background: transparent; cursor: pointer; display: grid; place-items: center; transition: background-color 150ms ease; }
 .ps-switch svg { width: 100%; height: 100%; overflow: visible; }
-.ps-switch path { fill: transparent; stroke: #9a9a9a; stroke-width: 12; vector-effect: none; transition: fill 200ms ease, stroke 200ms ease; }
-.ps-switch button[aria-pressed="true"] path { fill: #111; stroke: #111; }
-@media (hover: hover) { .ps-switch button[aria-pressed="false"]:hover { background: rgb(0 0 0 / .06); } .ps-switch button[aria-pressed="false"]:hover path { stroke: #444; } }
+.ps-switch .ps-ic { fill: transparent; stroke: #9a9a9a; stroke-width: 12; vector-effect: none; transition: stroke 150ms ease; }
+.ps-switch .ps-fill { fill: #111; opacity: 0; }
+.ps-switch button[aria-pressed="true"] .ps-ic { stroke: #111; }
+.ps-switch button[aria-pressed="true"] .ps-fill { opacity: 1; }
+/* timer: the active shape fills from the bottom up over --ps-hold, linear because it is time; the restart on each switch
+   comes from aria-pressed flipping, which re-creates the animation */
+.ps-auto .ps-switch button[aria-pressed="true"] .ps-fill { animation: ps-timer var(--ps-hold, 4s) linear both; }
+.ps-auto.ps-paused .ps-switch button[aria-pressed="true"] .ps-fill { animation-play-state: paused; }
+@keyframes ps-timer { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+@media (hover: hover) { .ps-switch button[aria-pressed="false"]:hover { background: rgb(0 0 0 / .06); } .ps-switch button[aria-pressed="false"]:hover .ps-ic { stroke: #444; } }
 .ps-switch button:focus-visible { outline: 2px solid #111; outline-offset: 1px; }
-@media (max-width: 600px) { .ps-switch { left: 6px; padding: 4px; gap: 2px; } .ps-switch button { width: 26px; height: 26px; padding: 5px; } }
-@media (prefers-reduced-motion: reduce) { .ps-slide { transition: none; } }
+@media (max-width: 600px) { .ps-switch { padding: 4px; gap: 2px; } .ps-switch button { width: 26px; height: 26px; padding: 5px; } }
+@media (prefers-reduced-motion: reduce) { .ps-switch .ps-fill { animation: none !important; }
+  .ps-slide, .ps-mf, .ps-gs { transition: none; } }
 
 /* Phone: the six shapes become a row of proper tap targets above the picture, as wide as the text column
    (the same button look as the other tab rows on the site). Inside the picture they were 26 px, too small to tap. */
@@ -32,5 +48,6 @@
   .ps-switch button { flex: 1 1 0; min-width: 0; width: auto; height: 44px; padding: 0; background: #fff; border: 1px solid var(--grey-200, #e2e2e2); border-radius: 10px; }
   .ps-switch svg { width: 22px; height: 22px; }
   .ps-switch button[aria-pressed="true"] { background: #222; border-color: #222; }
-  .ps-switch button[aria-pressed="true"] path { fill: #fff; stroke: #fff; }
+  .ps-switch button[aria-pressed="true"] .ps-ic { stroke: #fff; }
+  .ps-switch .ps-fill { fill: #fff; }
 }

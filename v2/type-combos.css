@@ -1,0 +1,32 @@
+/* Typography › Combinations: the palette as 36 tiles, each with its text colour. See type-combos.js.
+   No card behind it: the tiles are the objects, and they run the full width of the media column. */
+.tc { container-type: inline-size; aspect-ratio: 3096 / 1708; background: none; box-shadow: none; border-radius: 0; overflow: visible;
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: repeat(6, minmax(0, 1fr)); grid-auto-flow: column; gap: .55cqw;
+  --tc-e: cubic-bezier(.23, 1, .32, 1); }
+.tc-cell { position: relative; min-height: 0; border-radius: .9cqw; display: flex; align-items: flex-end; padding: 0 1.3cqw 1.1cqw; outline: none;
+  transition: opacity 200ms ease, transform 220ms var(--tc-e), box-shadow 220ms var(--tc-e); }
+.tc-cell.is-faint { box-shadow: inset 0 0 0 1px rgb(0 0 0 / .06); }   /* the lightest tints need an edge on the page grey */
+.tc-aa { font-family: var(--hd); font-weight: 500; font-size: 2.9cqw; line-height: 1; letter-spacing: -.015em; white-space: nowrap; }
+.tc-acc { color: #8000ff; margin-left: .3em; }
+.tc-note { font-family: var(--ht); font-size: max(9px, 1.02cqw); line-height: 1.25; margin-left: .9cqw; max-width: 7.5em; }
+.tc-tag { position: absolute; left: 1.3cqw; top: 1cqw; font-family: var(--ht); font-size: max(9px, 1.02cqw); line-height: 1; white-space: nowrap;
+  opacity: 0; transform: translateY(-2px); transition: opacity 160ms ease, transform 200ms var(--tc-e); }
+.tc-cell.is-soft .tc-tag { display: none; }                            /* the 70% tiles already carry their note */
+/* hover or focus a tile: the tiles that share its text colour stay, the rest step back */
+.tc[data-g] .tc-cell { opacity: .3; }
+.tc[data-g="black"] .g-black, .tc[data-g="soft"] .g-soft, .tc[data-g="white"] .g-white { opacity: 1; }
+.tc-cell.is-on { transform: scale(1.04); z-index: 1; box-shadow: 0 .6cqw 1.6cqw -.6cqw rgb(0 0 0 / .3); }
+.tc-cell.is-on .tc-tag { opacity: 1; transform: none; }
+.tc-cell:focus-visible { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #111; }
+/* entrance, once: a diagonal ripple from the top-left tile */
+.tc.is-pre .tc-cell { opacity: 0; transform: scale(.94); }
+.tc.is-go .tc-cell { transition: opacity 420ms ease, transform 520ms var(--tc-e), box-shadow 220ms var(--tc-e); transition-delay: calc(var(--d) * 35ms); }
+.tc.is-done .tc-cell { transition-delay: 0ms; }
+@media (prefers-reduced-motion: reduce) { .tc-cell { transform: none !important; } }
+
+/* Phone: the column is ~360 px, so the tiles get a fixed height and a readable Aa; the 70% note gives way to the copy beside it */
+@media (max-width: 600px) {
+  .tc { aspect-ratio: auto; grid-template-rows: repeat(6, 52px); gap: 4px; }
+  .tc-cell { border-radius: 8px; padding: 0 8px 8px; }
+  .tc-aa { font-size: 15px; } .tc-note, .tc-tag { display: none; }
+}

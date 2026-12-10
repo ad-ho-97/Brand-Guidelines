@@ -148,3 +148,14 @@ html.x-buckets .bucket:has(+ .section.has-side-head) { display: none; }
   #product .pa-tabs, #brand .pa-tabs { flex-direction: row; flex-wrap: wrap; gap: 8px; width: 100%; }
   #product .pa-tab, #brand .pa-tab { height: auto; min-height: 44px; padding: 0 16px; font-size: 15px !important; line-height: 20px !important; border-radius: 10px; flex: 1 1 auto; text-align: center; }
 }
+
+/* Principles: title and intro pinned at the top left of the layout (motion-next.js); sizes are scaled for .st's extra zoom to match In product */
+.section.has-pin-head > .section-head { display: none; }
+.bucket:has(+ .section.has-pin-head) { display: none; }
+#principles.has-pin-head { padding-top: calc(var(--section-gap) * 1.25); }
+#principles.has-pin-head > .mf { margin-top: 0; }
+.st-head-pin { grid-column: 1 / -1; position: sticky; z-index: 2; padding-bottom: 32px; }
+.st-head-pin .st-head-t { font-size: 52.8px; }
+.st-head-pin .st-head-b { margin-top: 14px; font-size: 18.8px; line-height: 30px; max-width: 760px; }
+#principles .st-step { min-height: 546.78px; }   /* each principle is as tall as the clip beside it */
+@media (max-width: 860px) { #principles.has-pin-head { padding-top: 56px; } }

@@ -529,26 +529,36 @@
 /* ─── Typography: Type setting specimen, built in HTML ───
    Spec column beside each sample on wide containers; stacked on narrow ones. */
 .ts { container-type: inline-size; background: var(--surface-white, #fff); }
-/* the same soft pink and blue glows as the app tile panel on the Logo page (.glow lives in logo-fluid.css), behind the specimen */
+/* The two blurred gradient shapes from the Figma frame (blue 15061:2752, warm 15061:2754), placed and rotated as there.
+   Sizes and offsets are the frame's px divided by its 1375.66px width, so they scale with the box. */
 .ts { position: relative; isolation: isolate; overflow: hidden; }
+.ts-glow { position: absolute; z-index: -1; left: 50%; top: 50%; width: 154.54cqw; height: 216.03cqw; background: center / 100% 100% no-repeat; pointer-events: none; }
+.ts-glow-a { background-image: url(../assets/typography/ts/ts-glow-a.svg); margin: 24.92cqw 0 0 -23.52cqw; transform: translate(-50%, -50%) rotate(-87.72deg); }
+.ts-glow-b { background-image: url(../assets/typography/ts/ts-glow-b.svg); margin: -13.72cqw 0 0 -19.5cqw; transform: translate(-50%, -50%) rotate(87.72deg) scaleY(-1); }
 /* Layout follows the Figma frame at 1254px (64px inset, 324px spec column, 149px gap, 12px row inset, 51px between rows)
    and eases down with the box;
    type never scales — samples and specs render at their true sizes */
 .ts-in { padding: clamp(20px, 5.104cqw, 64px); }
-.ts-row { display: grid; grid-template-columns: clamp(140px, 26cqw, 324px) minmax(0, 1fr); column-gap: clamp(24px, 12cqw, 149px); align-items: start; border-top: 1px solid var(--grey-200); padding: 12px 0 clamp(32px, 4.067cqw, 51px); }
-.ts-row:last-child { padding-bottom: 0; }
+.ts-row { display: grid; grid-template-columns: clamp(140px, 26cqw, 324px) minmax(0, 1fr); column-gap: clamp(24px, 12cqw, 149px); align-items: center; padding: clamp(28px, 3.75cqw, 48px) 0; }
+.ts-row + .ts-row { border-top: 1px solid var(--grey-200); }
+.ts-row:first-child { padding-top: 0; } .ts-row:last-child { padding-bottom: 0; }
+.ts-meta { display: flex; flex-direction: column; gap: 14px; }
+.ts-name { margin: 0; display: flex; flex-direction: column; gap: 4px; font: 500 14px/16px var(--ht); color: var(--grey-900); }
+.ts-name span { font-weight: 400; color: var(--grey-700); }
 .ts-spec { margin: 0; display: grid; gap: 1px; font-family: var(--ht); font-weight: 400; font-size: 14px; line-height: 16px; }
 .ts-spec div { display: flex; gap: 7px; }
 .ts-spec dt { color: var(--grey-900); }
 .ts-spec dd { margin: 0; color: var(--grey-700); }
 .ts-sample { margin: 0; color: var(--grey-900); text-wrap: pretty; }
-.ts-title .ts-sample { font-family: var(--hd); font-weight: 500; font-size: 75px; line-height: 90px; letter-spacing: 0.8px; max-width: 8.2em; }
+.ts-body .ts-sample { max-width: 698px; } .ts-small .ts-sample { max-width: 620px; }
+.ts-title .ts-sample { font-family: var(--hd); font-weight: 500; font-size: 75px; line-height: 90px; letter-spacing: 0.8px; }
 .ts-subtitle .ts-sample { font-family: var(--hd); font-weight: 500; font-size: 48px; line-height: 54px; letter-spacing: 0.6px; }
 .ts-body .ts-sample { font-family: var(--ht); font-weight: 400; font-size: 17px; line-height: 28px; }
 .ts-small .ts-sample { font-family: var(--ht); font-weight: 400; font-size: 12px; line-height: 20px; }
 /* Too narrow for two columns without squeezing the 75px title: stack spec above sample */
 @container (max-width: 760px) {
   .ts-row { display: block; }
+  .ts-meta { gap: 8px; }
   .ts-spec { display: flex; flex-wrap: wrap; gap: 2px 14px; }
   .ts-row .ts-sample { margin-top: 12px; max-width: none; }
 }

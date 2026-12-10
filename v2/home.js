@@ -15,6 +15,10 @@
       { n: 'Iconography', d: 'Icons in the Headout style',     h: '/v2/iconography.html', scene: 'icons',      g: 'linear-gradient(135deg,#ff007a,#ff9d7c 55%,#ffc5bb)' },
       { n: 'Photography', d: 'Photos that make people head out', h: '/v2/photography.html', scene: 'photo',  g: 'linear-gradient(135deg,#00c4eb,#1355f0 50%,#8000ff)' }
     ];
+    // Phone: these sections play a 4:5 loop instead of the layered still scene (Photography keeps its phone scene).
+    // Colour reuses the colour page's hero gradient, cropped to cover.
+    var MWEB = { logo: 1, icons: 1, type: 1, layout: 1, colour: '../assets/color/color-hero.mp4' };
+    function mwebVideo(k) { var v = MWEB[k]; return v === 1 ? '<video src="../assets/overview/mweb/' + k + '.mp4?v=1" poster="../assets/overview/mweb/' + k + '.jpg" muted loop playsinline preload="none"></video>' : '<video src="' + v + '" muted loop playsinline preload="none"></video>'; }
     // Footer line, split into letters for the reveal; "Home" is the link to headout.com
     function footLine() {
       var n = 0;
@@ -118,7 +122,7 @@
       '</section>' +
       SECS.map(function (s, i) {
         return '<section class="ov2-sec' + (s.cls ? ' ' + s.cls : '') + '"><a class="ov2-stage" href="' + s.h + '" style="--g:' + s.g + (s.ink ? ';--ink:' + s.ink : '') + '" aria-label="' + s.n + ': ' + s.d + '">' +
-          '<div class="ov2-media">' + (s.scene ? scene(s.scene) : s.v ? '<video src="' + s.v + '" muted loop playsinline preload="none"></video>' : '<img src="' + s.i + '" alt="" loading="lazy" />') + '</div>' +
+          '<div class="ov2-media">' + (s.scene && MWEB[s.scene] && matchMedia('(max-width: 860px)').matches ? mwebVideo(s.scene) : s.scene ? scene(s.scene) : s.v ? '<video src="' + s.v + '" muted loop playsinline preload="none"></video>' : '<img src="' + s.i + '" alt="" loading="lazy" />') + '</div>' +
           '<div class="ov2-copy"><b>' + s.n + '</b></div></a></section>';
       }).join('') +
       '<footer class="ov2-foot"><video class="ov2-blur" src="../assets/overview/home-hero-blur.mp4?v=2" muted loop playsinline preload="none" aria-hidden="true"></video>' +
