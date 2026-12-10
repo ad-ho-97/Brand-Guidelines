@@ -185,8 +185,11 @@ html.ov2-lock { overflow: hidden; }
    (evenly, top and bottom), padded to line up with the name, with the inside pages' rounded corners. No pinning, no growing,
    nothing tied to scroll position. Each block taps through to its page. ── */
 @media (max-width: 860px) {
-  .ov2-sec { height: auto; padding: 40px 16px 0; background: #fff; }
-  .ov2-sec + .ov2-sec { margin-top: -1px; padding-top: 41px; }   /* the blocks overlap by a pixel, so the dark page colour never shows as a hairline between them */
+  /* One white surface behind the whole list (.ov2, and the page itself, below), and no background on the blocks.
+     Each block used to carry its own white and overlap the one above by a pixel; at fractional positions that seam showed
+     as a hairline under a card, and the overlap shaved the card's bottom edge. With nothing dark behind and no seams, there is no line to show. */
+  .ov2-sec { height: auto; padding: 40px 16px 0; background: none; }
+  html body { background: #fff; }
   .ov2-sec:last-of-type { padding-bottom: 56px; }
   .ov2-stage { position: relative; top: auto; height: auto; min-height: 0; overflow: visible; display: flex; flex-direction: column; gap: 14px; color: #222; background: none; }
   .ov2-count { display: none; }
