@@ -138,9 +138,8 @@
 
 /* Banner sits under the hero video (Figma: 40px gap; tiles overflow 12px into it) */
 .hero-media + .banner { margin-top: calc(40 * var(--u)); }
-/* Download panel at the top and the foot of every guideline page */
+/* Download panel at the top of every guideline page */
 .banner--top { margin-top: calc(40 * var(--u)); }
-.banner--end { margin-top: var(--section-gap); }
 
 /* ─── Morph v3 · vertex-matched clip-path ───────────────────────
    Both shapes sampled at the same 120 angles from the centre, so every point
