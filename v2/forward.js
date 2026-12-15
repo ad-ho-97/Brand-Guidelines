@@ -1,24 +1,14 @@
-/* Forward motion on the inside pages. Three things share one idea, moving ahead:
+/* Forward motion on the inside pages. Two things share one idea, moving ahead:
      1. the page's name arrives letter by letter, each letter leaning into the move and straightening as it lands
      2. everything else loads left to right: copy, cards, pictures and films fade in while sliding a short
         way forward, and grids arrive one card after another
-     3. button labels head out on rollover, word by word
+   Buttons and CTAs stay static: the page name and the load-in are the only motion.
    Each reveal plays once. Reduced motion gets the static page. */
 (function () {
   var root = document.documentElement;
   var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   function ready(fn) { if (document.readyState !== 'loading') fn(); else document.addEventListener('DOMContentLoaded', fn); }
   ready(function () {
-    // 3 · buttons
-    [].forEach.call(document.querySelectorAll('.btn, .content [role="radio"], .content [role="tab"]'), function (b) {
-      var t = b.firstChild; if (!t || t.nodeType !== 3 || !t.textContent.trim() || b.querySelector('.fw')) return;
-      var label = t.textContent.trim(), wrap = document.createElement('span'); wrap.className = 'fw'; wrap.setAttribute('aria-hidden', 'true');
-      label.split(/\s+/).forEach(function (w, i, all) { var c = document.createElement('span'); c.textContent = w; c.style.setProperty('--i', i); wrap.appendChild(c);
-        if (i < all.length - 1) wrap.appendChild(document.createTextNode(' ')); });
-      if (!b.hasAttribute('aria-label')) b.setAttribute('aria-label', b.textContent.trim().replace(/\s+/g, ' '));
-      b.classList.add('fw-host'); b.replaceChild(wrap, t);
-    });
-
     if (calm || !document.querySelector('.content')) return;
     root.classList.add('fwd');
     var items = [];

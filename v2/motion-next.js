@@ -61,6 +61,15 @@
     var m = 'linear-gradient(to bottom, transparent ' + a + 'px, #000 ' + (a + F) + 'px, #000 ' + (b - F) + 'px, transparent ' + b + 'px)';
     steps.style.webkitMaskImage = steps.style.maskImage = m;
   };
-  var tick = function () { sync(); clip(); };
-  tick(); addEventListener('resize', tick); addEventListener('scroll', clip, { passive: true }); if (document.fonts) document.fonts.ready.then(tick);
+  /* At the end of the section the clip runs out of room and scrolls up before the title does, so it slid over the intro.
+     Move the title up by the same amount, so the two always leave together. */
+  var follow = function () {
+    head.style.transform = '';
+    var z = frame.getBoundingClientRect().width / frame.offsetWidth || 1;
+    var d = parseFloat(stage.style.top) - stage.getBoundingClientRect().top / z;
+    if (d > 0.5) head.style.transform = 'translateY(' + (-d) + 'px)';
+  };
+  var onScroll = function () { clip(); follow(); };
+  var tick = function () { sync(); onScroll(); };
+  tick(); addEventListener('resize', tick); addEventListener('scroll', onScroll, { passive: true }); if (document.fonts) document.fonts.ready.then(tick);
 })();

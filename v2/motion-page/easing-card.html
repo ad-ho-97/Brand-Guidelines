@@ -31,7 +31,8 @@ body { background: var(--page); color: var(--ink); font-family: var(--text); pad
 /* curve tabs: the dark highlight slides to the picked tab on the same timing and curve as the handles (see moveThumb) */
 .kinds { position: relative; }
 .kind-thumb { position: absolute; left: 0; top: 4px; bottom: 4px; width: 0; border-radius: 100px; background: var(--g900); pointer-events: none; }
-.kinds .pill { position: relative; z-index: 1; }
+.kinds .pill { position: relative; z-index: 1; transition: transform 160ms ease-out; }
+.kinds .pill:active { transform: scale(.97); }
 .kinds .pill[aria-pressed="true"] { background: transparent; }
 .pill { height: 32px; padding: 0 14px; border: 0; border-radius: 100px; background: transparent; font: 300 13px/1 var(--text); color: var(--g700); cursor: pointer; white-space: nowrap; }
 .pill[aria-pressed="true"] { background: var(--g900); color: var(--white); }
@@ -417,10 +418,12 @@ body { background: var(--page); color: var(--ink); font-family: var(--text); pad
     thumbKind = st.kind;
     const from = { transform: getComputedStyle(th).transform, width: getComputedStyle(th).width };
     Object.assign(th.style, to);
-    const ms = first ? 0 : msOf(T.tabs);   // the first placement, Animate off and reduced motion jump
-    const easing = ms ? cssEase(T.tabs) : '';
+    // A tab is a UI control clicked often: short and ease-out so it answers the click at once (not the 900ms ease-in-out the demo uses).
+    const ms = first || !T.tabs.on || reduce ? 0 : 240;
+    const easing = 'cubic-bezier(.23, 1, .32, 1)';
+    th.getAnimations().forEach((a) => a.cancel());
     if (ms) th.animate([from, to], { duration: ms, easing });
-    document.querySelectorAll('#kinds .pill').forEach((b) => (b.style.transition = ms ? `color ${ms}ms ${easing}` : ''));
+    document.querySelectorAll('#kinds .pill').forEach((b) => (b.style.transition = ms ? `color 160ms ease-out, transform 160ms ease-out` : ''));
   }
   addEventListener('resize', () => { thumbKind = null; moveThumb(); });
   document.fonts?.ready.then(() => { thumbKind = null; moveThumb(); });   // tab widths change once Halyard loads

@@ -22,9 +22,9 @@
 .ps { overflow: visible; } .ps-stage { overflow: hidden; border-radius: inherit; }
 .ps-switch { position: absolute; left: calc(799.5px * var(--psk, 1)); top: 50%; transform: translateY(-50%); z-index: 3; display: flex; flex-direction: column; gap: 4px; padding: 6px;
   background: #fff; border: 1px solid rgb(0 0 0 / .1); border-radius: 8px; box-shadow: 0 4px 16px rgb(0 0 0 / .12); }
-.ps-switch button { width: 32px; height: 32px; padding: 6px; border: 0; border-radius: 6px; background: transparent; cursor: pointer; display: grid; place-items: center; transition: background-color 150ms ease; }
+.ps-switch button { width: 32px; height: 32px; padding: 6px; border: 0; border-radius: 6px; background: transparent; cursor: pointer; display: grid; place-items: center; }
 .ps-switch svg { width: 100%; height: 100%; overflow: visible; }
-.ps-switch .ps-ic { fill: transparent; stroke: #9a9a9a; stroke-width: 12; vector-effect: none; transition: stroke 150ms ease; }
+.ps-switch .ps-ic { fill: transparent; stroke: #9a9a9a; stroke-width: 12; vector-effect: none; }
 .ps-switch .ps-fill { fill: #111; opacity: 0; }
 .ps-switch button[aria-pressed="true"] .ps-ic { stroke: #111; }
 .ps-switch button[aria-pressed="true"] .ps-fill { opacity: 1; }
@@ -33,7 +33,7 @@
 .ps-auto .ps-switch button[aria-pressed="true"] .ps-fill { animation: ps-timer var(--ps-hold, 4s) linear both; }
 .ps-auto.ps-paused .ps-switch button[aria-pressed="true"] .ps-fill { animation-play-state: paused; }
 @keyframes ps-timer { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
-@media (hover: hover) { .ps-switch button[aria-pressed="false"]:hover { background: rgb(0 0 0 / .06); } .ps-switch button[aria-pressed="false"]:hover .ps-ic { stroke: #444; } }
+@media (hover: hover) { .ps-switch button[aria-pressed="false"]:hover { background-image: linear-gradient(var(--hover-on-light), var(--hover-on-light)); } .ps-switch button[aria-pressed="false"]:hover .ps-ic { stroke: var(--grey-900); } }
 .ps-switch button:focus-visible { outline: 2px solid #111; outline-offset: 1px; }
 @media (max-width: 600px) { .ps-switch { padding: 4px; gap: 2px; } .ps-switch button { width: 26px; height: 26px; padding: 5px; } }
 @media (prefers-reduced-motion: reduce) { .ps-switch .ps-fill { animation: none !important; }
