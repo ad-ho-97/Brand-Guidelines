@@ -573,11 +573,4 @@
   }
 })();
 
-/* Download CTA: swap arrow → check for 1.5s after click */
-document.querySelectorAll('.banner .btn').forEach(function (b) {
-  var t;
-  b.addEventListener('click', function () {
-    b.classList.add('is-done'); clearTimeout(t);
-    t = setTimeout(function () { b.classList.remove('is-done'); }, 1500);
-  });
-});
+

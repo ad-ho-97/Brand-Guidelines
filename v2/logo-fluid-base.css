@@ -357,9 +357,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   height: var(--button-height); padding: 0 var(--space-16); flex: none;
   border-radius: var(--radius-8); white-space: nowrap; text-decoration: none;
   font-family: var(--ht); font-size: calc(14 * var(--t)); font-weight: 500; line-height: 1;
-  transition: transform 160ms var(--ease-out), background-color 150ms ease, box-shadow 150ms ease;
 }
-.btn:active { transform: scale(.97); }
+/* CTAs are static: no press, lift or nudge (the page's loading and heading animations are the only motion) */
 .btn svg { width: calc(14 * var(--u)); height: calc(14 * var(--u)); }
 .btn-secondary { box-shadow: inset 0 0 0 1px var(--grey-900); background: var(--surface-white); }
 .btn-elevated { background: var(--surface-white); box-shadow: var(--shadow-card), 0 calc(4 * var(--u)) calc(10 * var(--u)) rgb(0 0 0 / 0.06); }
@@ -574,9 +573,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .pager a {
   display: grid; gap: calc(2 * var(--u)); padding: var(--space-16); border-radius: var(--card-radius);
   background: var(--surface-white); box-shadow: var(--shadow-card); text-decoration: none;
-  transition: transform 160ms var(--ease-out), box-shadow 150ms ease;
 }
-.pager a:active { transform: scale(.98); }
 @media (hover: hover) and (pointer: fine) { .pager a:hover { box-shadow: var(--shadow-card), 0 6px 16px rgb(0 0 0 / .06); } }
 .pager .k { font-size: calc(12 * var(--t)); color: var(--grey-700); font-style: normal; }
 .pager .v { font-size: calc(15 * var(--t)); font-weight: 500; }
@@ -616,7 +613,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* Reduced motion: keep fades, drop movement */
 @media (prefers-reduced-motion: reduce) {
   .ic-grid-overlay *, .cs-grid-overlay * { transition: none !important; }
-  .btn:active, .pager a:active { transform: none; }
   .segmented-indicator, .switch-track::after, .index-pop { transition-property: opacity !important; }
 }
 
