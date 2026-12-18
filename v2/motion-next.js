@@ -64,10 +64,12 @@
   /* At the end of the section the clip runs out of room and scrolls up before the title does, so it slid over the intro.
      Move the title up by the same amount, so the two always leave together. */
   var follow = function () {
+    // Measured on screen, not from the sticky offsets, so it holds whatever the browser does with the section's CSS zoom:
+    // whenever the clip's top rises above the title's foot, lift the title by the difference (screen px / the title's own scale).
     head.style.transform = '';
-    var z = frame.getBoundingClientRect().width / frame.offsetWidth || 1;
-    var d = parseFloat(stage.style.top) - stage.getBoundingClientRect().top / z;
-    if (d > 0.5) head.style.transform = 'translateY(' + (-d) + 'px)';
+    var hr = head.getBoundingClientRect(), gr = stage.getBoundingClientRect();
+    var s = hr.height / head.offsetHeight || 1, d = hr.bottom - gr.top;
+    if (d > 0.5) head.style.transform = 'translateY(' + (-d / s) + 'px)';
   };
   var onScroll = function () { clip(); follow(); };
   var tick = function () { sync(); onScroll(); };
