@@ -560,16 +560,22 @@
 }
 /* Below 340px the 75px title can't fit its longest word ("example." is 300px), so it steps down to 80% and says so */
 @container (max-width: 339px) {
-  .ts-title .ts-sample { font-size: 60px; line-height: 72px; letter-spacing: 0.64px; }
+  .ts-title .ts-sample { font-size: 60px; line-height: 72px; letter-spacing: 0; }
   .ts-title .ts-spec::after { content: "Shown at 80% to fit this screen"; flex-basis: 100%; color: var(--grey-700); }
 }
 /* Phones: at full size the title and subtitle each broke over three lines. Both step down by the same amount, sized from the
    card's width so "This is a title" just fits one line, which sets each sample in two lines and keeps the two in proportion (75 : 48).
    The spec still gives the true values, so each row says it is shown smaller. */
 @container (max-width: 460px) {
-  .ts-title .ts-sample { font-size: min(75px, calc((100cqw - 2 * clamp(20px, 5.104cqw, 64px)) / 5.36)); line-height: 1.2; letter-spacing: 0.0107em; }
-  .ts-subtitle .ts-sample { font-size: min(48px, calc((100cqw - 2 * clamp(20px, 5.104cqw, 64px)) / 5.36 * 0.64)); line-height: 1.125; letter-spacing: 0.0125em; }
+  .ts-title .ts-sample { font-size: min(75px, calc((100cqw - 2 * clamp(20px, 5.104cqw, 64px)) / 5.36)); line-height: 1.2; letter-spacing: 0; }
+  .ts-subtitle .ts-sample { font-size: min(48px, calc((100cqw - 2 * clamp(20px, 5.104cqw, 64px)) / 5.36 * 0.64)); line-height: 1.125; letter-spacing: 0; }
   .ts-title .ts-spec::after, .ts-subtitle .ts-spec::after { content: "Shown smaller to fit this screen"; flex-basis: 100%; color: var(--grey-700); }
+}
+
+/* Phone type scale (matches type-setting.js), set here too so the page loads at it rather than jumping when the script runs */
+@container (max-width: 600px) {
+  .ts-title .ts-sample { font-size: 48px; line-height: 54px; letter-spacing: 0; }
+  .ts-subtitle .ts-sample { font-size: 30px; line-height: 38px; letter-spacing: 0; }
 }
 
 /* Type setting rulers (type-setting.js): each spec line becomes a ruler with spec at the centre.
@@ -698,48 +704,33 @@
 
 /* ─── Typography › Our typeface: live specimen cards. Hover a weight or a style at the foot of a card and the sample changes. ─── */
 @font-face { font-family: 'Halyard Display Specimen'; font-weight: 200; font-style: normal; font-display: swap; src: url('../assets/shared/fonts/specimen/halyard-display-200.woff2') format('woff2'); }
-@font-face { font-family: 'Halyard Display Specimen'; font-weight: 200; font-style: italic; font-display: swap; src: url('../assets/shared/fonts/specimen/halyard-display-200i.woff2') format('woff2'); }
 @font-face { font-family: 'Halyard Display Specimen'; font-weight: 300; font-style: normal; font-display: swap; src: url('../assets/shared/fonts/specimen/halyard-display-300.woff2') format('woff2'); }
-@font-face { font-family: 'Halyard Display Specimen'; font-weight: 300; font-style: italic; font-display: swap; src: url('../assets/shared/fonts/specimen/halyard-display-300i.woff2') format('woff2'); }
 @font-face { font-family: 'Halyard Display Specimen'; font-weight: 350; font-style: normal; font-display: swap; src: url('../assets/shared/fonts/specimen/halyard-display-350.woff2') format('woff2'); }
-@font-face { font-family: 'Halyard Display Specimen'; font-weight: 350; font-style: italic; font-display: swap; src: url('../assets/shared/fonts/specimen/halyard-display-350i.woff2') format('woff2'); }
 @font-face { font-family: 'Halyard Display Specimen'; font-weight: 400; font-style: normal; font-display: swap; src: url('../assets/shared/fonts/specimen/halyard-display-400.woff2') format('woff2'); }
-@font-face { font-family: 'Halyard Display Specimen'; font-weight: 400; font-style: italic; font-display: swap; src: url('../assets/shared/fonts/specimen/halyard-display-400i.woff2') format('woff2'); }
 @font-face { font-family: 'Halyard Display Specimen'; font-weight: 500; font-style: normal; font-display: swap; src: url('../assets/shared/fonts/specimen/halyard-display-500.woff2') format('woff2'); }
-@font-face { font-family: 'Halyard Display Specimen'; font-weight: 500; font-style: italic; font-display: swap; src: url('../assets/shared/fonts/specimen/halyard-display-500i.woff2') format('woff2'); }
 @font-face { font-family: 'Halyard Display Specimen'; font-weight: 600; font-style: normal; font-display: swap; src: url('../assets/shared/fonts/specimen/halyard-display-600.woff2') format('woff2'); }
-@font-face { font-family: 'Halyard Display Specimen'; font-weight: 600; font-style: italic; font-display: swap; src: url('../assets/shared/fonts/specimen/halyard-display-600i.woff2') format('woff2'); }
 @font-face { font-family: 'Halyard Display Specimen'; font-weight: 700; font-style: normal; font-display: swap; src: url('../assets/shared/fonts/specimen/halyard-display-700.woff2') format('woff2'); }
-@font-face { font-family: 'Halyard Display Specimen'; font-weight: 700; font-style: italic; font-display: swap; src: url('../assets/shared/fonts/specimen/halyard-display-700i.woff2') format('woff2'); }
 @font-face { font-family: 'Halyard Display Specimen'; font-weight: 900; font-style: normal; font-display: swap; src: url('../assets/shared/fonts/specimen/halyard-display-900.woff2') format('woff2'); }
-@font-face { font-family: 'Halyard Display Specimen'; font-weight: 900; font-style: italic; font-display: swap; src: url('../assets/shared/fonts/specimen/halyard-display-900i.woff2') format('woff2'); }
 @font-face { font-family: 'Halyard Text Specimen'; font-weight: 200; font-style: normal; font-display: swap; src: url('../assets/shared/fonts/specimen/halyard-text-200.woff2') format('woff2'); }
-@font-face { font-family: 'Halyard Text Specimen'; font-weight: 200; font-style: italic; font-display: swap; src: url('../assets/shared/fonts/specimen/halyard-text-200i.woff2') format('woff2'); }
 @font-face { font-family: 'Halyard Text Specimen'; font-weight: 300; font-style: normal; font-display: swap; src: url('../assets/shared/fonts/specimen/halyard-text-300.woff2') format('woff2'); }
-@font-face { font-family: 'Halyard Text Specimen'; font-weight: 300; font-style: italic; font-display: swap; src: url('../assets/shared/fonts/specimen/halyard-text-300i.woff2') format('woff2'); }
 @font-face { font-family: 'Halyard Text Specimen'; font-weight: 350; font-style: normal; font-display: swap; src: url('../assets/shared/fonts/specimen/halyard-text-350.woff2') format('woff2'); }
-@font-face { font-family: 'Halyard Text Specimen'; font-weight: 350; font-style: italic; font-display: swap; src: url('../assets/shared/fonts/specimen/halyard-text-350i.woff2') format('woff2'); }
 @font-face { font-family: 'Halyard Text Specimen'; font-weight: 400; font-style: normal; font-display: swap; src: url('../assets/shared/fonts/specimen/halyard-text-400.woff2') format('woff2'); }
-@font-face { font-family: 'Halyard Text Specimen'; font-weight: 400; font-style: italic; font-display: swap; src: url('../assets/shared/fonts/specimen/halyard-text-400i.woff2') format('woff2'); }
 @font-face { font-family: 'Halyard Text Specimen'; font-weight: 500; font-style: normal; font-display: swap; src: url('../assets/shared/fonts/specimen/halyard-text-500.woff2') format('woff2'); }
-@font-face { font-family: 'Halyard Text Specimen'; font-weight: 500; font-style: italic; font-display: swap; src: url('../assets/shared/fonts/specimen/halyard-text-500i.woff2') format('woff2'); }
 @font-face { font-family: 'Halyard Text Specimen'; font-weight: 600; font-style: normal; font-display: swap; src: url('../assets/shared/fonts/specimen/halyard-text-600.woff2') format('woff2'); }
-@font-face { font-family: 'Halyard Text Specimen'; font-weight: 600; font-style: italic; font-display: swap; src: url('../assets/shared/fonts/specimen/halyard-text-600i.woff2') format('woff2'); }
 @font-face { font-family: 'Halyard Text Specimen'; font-weight: 700; font-style: normal; font-display: swap; src: url('../assets/shared/fonts/specimen/halyard-text-700.woff2') format('woff2'); }
-@font-face { font-family: 'Halyard Text Specimen'; font-weight: 700; font-style: italic; font-display: swap; src: url('../assets/shared/fonts/specimen/halyard-text-700i.woff2') format('woff2'); }
 @font-face { font-family: 'Halyard Text Specimen'; font-weight: 900; font-style: normal; font-display: swap; src: url('../assets/shared/fonts/specimen/halyard-text-900.woff2') format('woff2'); }
-@font-face { font-family: 'Halyard Text Specimen'; font-weight: 900; font-style: italic; font-display: swap; src: url('../assets/shared/fonts/specimen/halyard-text-900i.woff2') format('woff2'); }
 .spec { container-type: inline-size; color: #fff; background: #000; }
 .spec-text { background: #6f6fe6 url('../assets/typography/type-gradient-purple.jpg') center / cover no-repeat; }
 .spec > * { position: absolute; margin: 0; left: 6.3cqw; right: 6.3cqw; }
 .spec-label, .spec-cap { font: 500 1.95cqw/1 'Halyard Text', sans-serif; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
 .spec-label { top: 7.1cqw; }
-.spec-sample { top: 12.2cqw; font-weight: var(--w, 500); font-style: var(--s, normal); }
-.spec-display .spec-sample { font-family: 'Halyard Display Specimen', 'Halyard Display', sans-serif; font-size: 8cqw; line-height: 1.09; letter-spacing: -.005em; right: 5cqw; top: 11.6cqw; }
+/* Line breaks are set in the markup at the widest weight (Black) and never move: rolling through weights only changes how heavy the lines are */
+.spec-sample { top: 12.2cqw; font-weight: var(--w, 500); white-space: nowrap; }
+.spec-display .spec-sample { font-family: 'Halyard Display Specimen', 'Halyard Display', sans-serif; font-size: 6.9cqw; line-height: 1.09; letter-spacing: -.005em; right: 5cqw; top: 11.6cqw; }
 .spec-text .spec-sample { font-family: 'Halyard Text Specimen', 'Halyard Text', sans-serif; font-size: 2.62cqw; line-height: 1.7; top: 12.6cqw; }
 .spec-foot { bottom: 5.4cqw; display: flex; justify-content: space-between; align-items: center; gap: 2cqw; }
 .spec-ctl { display: flex; align-items: center; gap: 2.2cqw; min-width: 0; }
-.spec-cap { min-width: 14.5cqw; } .spec-ctl.is-r .spec-cap { min-width: 9.5cqw; text-align: right; }
+.spec-cap { width: 17.5cqw; font-variant-numeric: tabular-nums; } /* fixed: the longest name (ExtraLight 200) fits, so the weights never slide under the cursor */
 .spec-set { display: flex; align-items: center; gap: .3cqw; }
 .spec-set button { font-family: inherit; font-size: 2.5cqw; line-height: 1; color: #fff; background: none; border: 0; border-radius: 1cqw; padding: 1.1cqw .9cqw; min-width: 24px; min-height: 24px; cursor: pointer; opacity: .45;
   transition: opacity 150ms ease, background-color 150ms ease; }
@@ -748,6 +739,31 @@
 .spec-set button[aria-pressed="true"] { opacity: 1; background: rgb(255 255 255 / .16); }
 @media (hover: hover) { .spec-set button:hover { opacity: 1; } }
 .spec-set button:focus-visible { outline: 2px solid #fff; outline-offset: 1px; opacity: 1; }
+/* Stacked cards (phones, tablets): every weight is a 44px-tall target. On a phone-width card a
+   fixed-width caption shares the row with the eight weights, which split the rest of the width (about 37 × 44px each). */
+@media (max-width: 860px) {
+  .spec-set button { min-width: 44px; min-height: 44px; font-size: 15px; border-radius: 12px; touch-action: manipulation; }
+  @container (max-width: 560px) {
+    .spec-foot { right: 3cqw; }
+    .spec-ctl { flex: 1; gap: 1.5cqw; }
+    .spec-label, .spec-cap { font-size: 10px; }
+    .spec-cap { flex: none; width: 17cqw; white-space: normal; line-height: 1.3; } /* a long name wraps to two lines; the width never changes */
+    .spec-set { flex: 1; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 0; }
+    .spec-set button { min-width: 0; padding: 0; border-radius: 10px; }
+  }
+}
+/* Phones: the cards flow instead of holding a fixed shape, so the samples can be set at a readable size and the card grows
+   to fit. Halyard Text is set at the Body spec (17/28) and Halyard Display at 36/40, and both wrap naturally; a weight is changed by a tap, so a re-wrap is a
+   deliberate change, not jitter under a cursor. */
+@media (max-width: 600px) {
+  .spec.ar-specimen { aspect-ratio: auto; min-height: 62cqw; display: flex; flex-direction: column; padding: 6.3cqw 3cqw 5.4cqw 6.3cqw; }
+  .spec > * { position: static; }
+  .spec-display .spec-sample { margin: 12px 3.3cqw 0 0; font-size: 36px; line-height: 40px; white-space: normal; }
+  .spec-display .spec-sample br { display: none; }
+  .spec-text .spec-sample { margin: 12px 3.3cqw 0 0; font-size: 17px; line-height: 28px; white-space: normal; }
+  .spec-text .spec-sample br { display: none; }
+  .spec-foot { margin-top: auto; padding-top: 24px; }
+}
 
 
 /* Phone: a tab's picture comes straight after the tabs, and its rule reads underneath as the caption
