@@ -60,3 +60,10 @@
   .ps-switch .ps-fill { fill: #fff; }
   .ps-switch button::after { display: none; }   /* no hover on touch: the buttons' aria-labels carry the names */
 }
+
+/* Desktop: the switch hangs half over the card's left edge (23px inside it), so the photograph, outline and cut-out
+   slide right together until the leftmost outline (shape 5, x 21.5 on the artboard) clears it by 8px at any card size.
+   Every photograph has more spare picture on its left than this, so no edge shows. */
+@media (min-width: 861px) {
+  .ps-l > .ps-ly { left: max(0px, calc(31px / var(--psk, 1) - 21.5px)); right: auto; width: 413px; }
+}
