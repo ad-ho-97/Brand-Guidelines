@@ -572,6 +572,67 @@
   .ts-title .ts-spec::after, .ts-subtitle .ts-spec::after { content: "Shown smaller to fit this screen"; flex-basis: 100%; color: var(--grey-700); }
 }
 
+/* Type setting rulers (type-setting.js): each spec line becomes a ruler with spec at the centre.
+   A tight row of dots with a larger centre dot; a white pill carries the value. Off spec, the dots
+   between centre and pill darken and the suggested value appears under the centre dot. */
+.ts.has-rulers .ts-in { padding: clamp(20px, 3.4cqw, 40px); }
+.ts.has-rulers .ts-row { padding: clamp(18px, 2.2cqw, 28px) 0; column-gap: clamp(24px, 6cqw, 72px); grid-template-columns: clamp(240px, 27cqw, 320px) minmax(0, 1fr); }
+.ts.has-rulers .ts-row:first-child { padding-top: 0; } .ts.has-rulers .ts-row:last-child { padding-bottom: 0; }
+.ts.has-rulers .ts-meta { gap: 10px; }
+.ts.has-rulers .ts-spec { display: none; }
+.ts-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.ts-row-reset { position: relative; font: 500 12px/16px var(--ht); color: var(--grey-700); background: none; border: 0; padding: 0; cursor: pointer; text-underline-offset: 3px; touch-action: manipulation; opacity: 0; visibility: hidden; transition: opacity 150ms ease, visibility 0s 150ms; }
+.ts-row-reset::before { content: ""; position: absolute; inset: -12px -8px; }
+@media (hover: hover) { .ts-row-reset:hover { color: var(--grey-900); text-decoration: underline; } }
+.ts-row.is-off .ts-row-reset { opacity: 1; visibility: visible; transition: opacity 150ms ease; }
+.ts-rulers { display: grid; gap: 2px; max-width: 300px; }
+.ts-rl { display: grid; grid-template-columns: 62px 1fr; align-items: center; gap: 10px; }
+.ts-rl-k { font: 400 14px/16px var(--ht); color: var(--grey-700); }
+.ts-rt { position: relative; height: var(--ts-rh); --ts-rh: 34px; --ts-pw: 48px; }
+@media (pointer: coarse) { .ts-rt { --ts-rh: 44px; } } /* a full thumb-sized target on touch; desktop stays compact */
+.ts-rt input { -webkit-appearance: none; appearance: none; position: absolute; inset: 0 calc(30px - var(--ts-pw) / 2); width: auto; height: 100%; margin: 0; background: transparent; opacity: 0; cursor: ew-resize; z-index: 3; touch-action: pan-y; }
+.ts-rt input::-webkit-slider-thumb { -webkit-appearance: none; width: var(--ts-pw); height: var(--ts-rh); }
+.ts-rt input::-moz-range-thumb { width: var(--ts-pw); height: var(--ts-rh); border: 0; }
+.ts-rk { position: absolute; inset: 0 30px; pointer-events: none; }
+.ts-rk i { position: absolute; top: 50%; width: 3px; height: 3px; margin: -1.5px 0 0 -1.5px; border-radius: 50%; background: rgb(0 0 0 / .14); }
+.ts-rk i.is-on { background: rgb(0 0 0 / .42); }
+.ts-rk i.ts-rk-sp { width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; background: rgb(0 0 0 / .42); }
+.ts-rk-hint { position: absolute; left: 50%; top: calc(50% + 8px); translate: -50% 0; font: 400 11px/12px var(--ht); color: var(--grey-700); font-variant-numeric: tabular-nums; opacity: 0; transition: opacity 150ms ease; }
+.ts-rl.is-off .ts-rk-hint { opacity: 1; }
+.ts-rp { position: absolute; left: 0; top: 50%; width: var(--ts-pw); height: 24px; margin-top: -12px; pointer-events: none; z-index: 2; will-change: transform; }
+.ts-rp.is-jump { transition: transform 180ms cubic-bezier(.23, 1, .32, 1); }
+.ts-rpi { display: flex; justify-content: center; align-items: center; height: 100%; border-radius: 999px; background: #fff; color: var(--grey-900); font: 500 13px/1 var(--ht); font-variant-numeric: tabular-nums; box-shadow: 0 0 0 1px rgb(0 0 0 / .08), 0 1px 2px rgb(0 0 0 / .06), 0 2px 6px -2px rgb(0 0 0 / .08); transition: transform 160ms cubic-bezier(.23, 1, .32, 1), box-shadow 150ms ease; }
+.ts-rl.is-off .ts-rpi { box-shadow: 0 0 0 1px rgb(0 0 0 / .22), 0 1px 2px rgb(0 0 0 / .06), 0 2px 6px -2px rgb(0 0 0 / .08); }
+@media (hover: hover) { .ts-rt:hover .ts-rpi { box-shadow: 0 0 0 1px rgb(0 0 0 / .18), 0 1px 2px rgb(0 0 0 / .06), 0 2px 6px -2px rgb(0 0 0 / .1); } .ts-rl.is-off .ts-rt:hover .ts-rpi { box-shadow: 0 0 0 1px rgb(0 0 0 / .3), 0 1px 2px rgb(0 0 0 / .06), 0 2px 6px -2px rgb(0 0 0 / .1); } }
+.ts-rt.is-drag .ts-rpi { transform: scale(1.03); box-shadow: 0 0 0 1px rgb(0 0 0 / .3), 0 2px 4px rgb(0 0 0 / .08), 0 4px 12px -4px rgb(0 0 0 / .14); }
+.ts-rt:has(input:focus-visible) .ts-rpi { outline: 2px solid var(--grey-900); outline-offset: 2px; }
+.ts-fit { position: relative; min-width: 0; }
+.ts.is-ready .ts-fit { transition: height 220ms cubic-bezier(.32, .72, 0, 1); }
+.ts.is-ready .ts-row.is-drag .ts-fit { transition: none; } /* while dragging, the box tracks the text exactly so it never overlaps the next row */
+.ts-fit > .ts-sample { position: relative; min-width: 0; margin-top: 0; }
+.ts-fit > .ts-sample::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 180ms ease; background: repeating-linear-gradient(to bottom, transparent 0 calc(var(--ts-lh) - 1px), rgb(0 0 0 / .08) calc(var(--ts-lh) - 1px) var(--ts-lh)); }
+.ts-row.is-live .ts-fit > .ts-sample::after { opacity: 1; }
+@container (max-width: 900px) { .ts.has-rulers .ts-row { display: block; } .ts.has-rulers .ts-fit { margin-top: 12px; } .ts-rulers { max-width: 360px; } }
+.ts-tabs { display: none; }
+.ts-fit[data-over] { overflow-x: clip; -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); }
+/* Phones: one full-width ruler per row, picked by a segmented control that also shows all three live values.
+   Controls stay above the sample, so a growing sample never moves the ruler under the thumb. */
+@container (max-width: 600px) {
+  .ts.has-rulers .ts-meta { gap: 12px; }
+  .ts-tabs { display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: rgb(0 0 0 / .045); }
+  .ts-tab { flex: 1 1 0; min-width: 0; display: flex; justify-content: center; align-items: center; gap: 6px; height: 38px; padding: 0 8px; border: 0; border-radius: 999px; background: transparent; font: 400 13px/1 var(--ht); color: var(--grey-700); cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: transform 120ms cubic-bezier(.23, 1, .32, 1); }
+  .ts-tab:active { transform: scale(.97); }
+  .ts-tab[aria-pressed="true"] { background: #fff; color: var(--grey-900); box-shadow: 0 0 0 1px rgb(0 0 0 / .06), 0 1px 2px rgb(0 0 0 / .06), 0 2px 6px -2px rgb(0 0 0 / .08); }
+  .ts-tab:focus-visible { outline: 2px solid var(--grey-900); outline-offset: 1px; }
+  .ts-tab-v { font-weight: 500; color: var(--grey-900); font-variant-numeric: tabular-nums; }
+  .ts-rulers { max-width: none; gap: 0; }
+  .ts-rl { display: block; }
+  .ts-rl:not(.is-sel), .ts-rl-k { display: none; }
+  .ts-rt { --ts-rh: 44px; }
+  .ts.has-rulers .ts-fit { margin-top: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .ts.is-ready .ts-fit, .ts-rp.is-jump { transition: none; } .ts-rpi { transition: box-shadow 120ms ease; } }
+
 /* ─── Motion principles: four tiles drawn and animated by motion-principles.js ───
    Hover, keyboard focus or tap plays a tile; leaving reverses it; each plays once when scrolled into view. */
 .mo-principle .body { margin-top: var(--space-4); }
