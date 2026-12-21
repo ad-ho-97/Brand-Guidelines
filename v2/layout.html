@@ -15,7 +15,7 @@
 <link href="logo-fluid-base.css?v=20261203g" rel="stylesheet"/>
 <link href="logo-fluid.css?v=20261203a" rel="stylesheet"/>
 <link href="pages.css?v=20261210z" rel="stylesheet"/>
-<link href="portal-shapes.css?v=20261210z" rel="stylesheet"/>
+<link href="portal-shapes.css?v=20261221h" rel="stylesheet"/>
 <link href="forward.css?v=20261208b" rel="stylesheet"/>
 <link href="next-up.css?v=20261210a" rel="stylesheet"/>
 <link href="structure.css?v=1" rel="stylesheet"/>
@@ -83,8 +83,8 @@
 <div class="media hero-media" style="aspect-ratio:1080/437"><video aria-label="Headout portals in motion across layouts" autoplay="" loop="" muted="" playsinline="" preload="metadata"><source src="../assets/layout/layout-hero.mp4" type="video/mp4"/></video></div>
 <div class="banner banner--top">
 <span aria-hidden="true" class="banner-art"><img alt="" class="tile-dark" src="../assets/logo/banner-tile-dark.svg"/><img alt="" class="tile-purple" src="../assets/logo/banner-tile-purple.svg"/></span>
-<p class="banner-copy"><strong>The Headout layout kit</strong><span>Grids and portal shapes, ready to use.</span></p>
-<a aria-label="Download layout kit" class="btn btn-elevated" download="" href="#">Download <span aria-hidden="true" class="dl-icon"><svg class="dl-arrow" fill="none" viewbox="0 0 16 16"><path d="M8 2.5v7.5m0 0L5 7m3 3 3-3" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"></path><path d="M3 12.5h10" stroke="currentColor" stroke-linecap="round" stroke-width="1.4"></path></svg></span></a>
+<p class="banner-copy"><strong>The Headout layout kit</strong><span>Grids and portal shapes, ready to use in Figma.</span></p>
+<a aria-label="Open the layout starter kit in Figma" class="btn btn-elevated" href="https://www.figma.com/design/8Eni9c1BDQEawkjyCTnvS6/Portal-brand-guidelines?node-id=15227-3721" rel="noopener" target="_blank">Open in Figma <span aria-hidden="true" class="dl-icon"><svg fill="none" viewbox="0 0 16 16"><path d="M5 11 11 5m0 0H6m5 0v5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"></path></svg></span></a>
 </div>
 <!-- Grid system · Stacked (interactive) -->
 <header class="bucket" id="bucket-1"><h2 class="bucket-t">Grid system</h2></header>
@@ -138,10 +138,10 @@
 <p class="body">A portal can change shape to suit the format. Rotate it, stretch it or crop it, as long as it still reads as a portal.</p>
 </div></div>
 <div aria-label="Portal adaptation" aria-orientation="vertical" class="adapt-options" role="tablist">
-<button aria-controls="adapt-panel" aria-selected="true" data-rule="The shape as it is drawn. Start here: it suits most formats and needs no adjusting." data-shape="Square" data-used="Used in: social posts, app tiles, cards" role="tab" type="button">Square</button>
+<button aria-controls="adapt-panel" aria-selected="true" data-rule="The shape as it is drawn. Start here: it suits most formats and needs no adjusting." data-shape="Default" data-used="Used in: social posts, app tiles, cards" role="tab" type="button">Default</button>
 <button aria-controls="adapt-panel" aria-selected="false" data-rule="Turn the shape when the subject needs the opening on another side. Rotate in quarter turns so it still sits square on the grid." data-shape="Rotated" data-used="Used in: posters, covers, social posts" role="tab" tabindex="-1" type="button">Rotated</button>
-<button aria-controls="adapt-panel" aria-selected="false" data-rule="For wide formats. Cut the shape in half and pull the halves apart: the corners and curves stay as drawn, only the straight edges grow." data-shape="Stretched horizontally" data-used="Used in: web banners, billboards, headers" role="tab" tabindex="-1" type="button">Wide</button>
-<button aria-controls="adapt-panel" aria-selected="false" data-rule="For tall formats. The same rule, top to bottom: keep the corners and curves, lengthen the straight edges." data-shape="Stretched vertically" data-used="Used in: stories, posters, phone screens" role="tab" tabindex="-1" type="button">Tall</button>
+<button aria-controls="adapt-panel" aria-selected="false" data-rule="For wide formats. Cut the shape in half and pull the halves apart: the corners and curves stay as drawn, only the straight edges grow." data-shape="Stretched horizontally" data-used="Used in: web banners, billboards, headers" role="tab" tabindex="-1" type="button">Stretched wide</button>
+<button aria-controls="adapt-panel" aria-selected="false" data-rule="For tall formats. The same rule, top to bottom: keep the corners and curves, lengthen the straight edges." data-shape="Stretched vertically" data-used="Used in: stories, posters, phone screens" role="tab" tabindex="-1" type="button">Stretched tall</button>
 <button aria-controls="adapt-panel" aria-selected="false" data-rule="Let the shape run off an edge when space is tight. Keep enough of it in frame that it still reads as a portal." data-shape="Cropped" data-used="Used in: tight banners, thumbnails" role="tab" tabindex="-1" type="button">Cropped</button>
 </div>
 <div aria-live="polite" class="styles-rule" id="adapt-panel" role="tabpanel">
@@ -149,7 +149,7 @@
 <p class="st-used adapt-used">Used in: social posts, app tiles, cards</p>
 </div>
 </div>
-<div class="media styles-preview"><img alt="Square portal in use" id="adapt-img" src="../assets/layout/adapt-square.jpg"/></div>
+<div class="media styles-preview"><img alt="Default portal in use" id="adapt-img" src="../assets/layout/adapt-square.jpg"/></div>
 </div>
 </section>
 <header class="bucket" id="bucket-3"><h2 class="bucket-t">Building with portals</h2></header>
@@ -180,7 +180,7 @@
 <div aria-label="Portal as a frame: examples" class="media mcar ar-mcar-wide" data-auto="3500">
 <video aria-label="Colour-balanced layout with images masked in portals" loop="" muted="" playsinline="" preload="metadata"><source src="../assets/layout/usage-frame-1.mp4" type="video/mp4"/></video>
 <video aria-label="Social cover with a portal-framed image" loop="" muted="" playsinline="" preload="metadata"><source src="../assets/layout/usage-frame-2.mp4" type="video/mp4"/></video>
-<video aria-label="Content-heavy layout with a portal-framed image" loop="" muted="" playsinline="" preload="metadata"><source src="../assets/layout/usage-frame-3.mp4" type="video/mp4"/></video>
+<video aria-label="Cards and a pocket guide with portal-framed images, sliding past" loop="" muted="" playsinline="" preload="metadata"><source src="../assets/layout/usage-frame-3.mp4?v=20261221" type="video/mp4"/></video>
 <img alt="Layout with a portal-framed image" loading="lazy" src="../assets/layout/usage-frame-4.jpg"/>
 <video aria-label="Mixed layout with portal-framed images" loop="" muted="" playsinline="" preload="metadata"><source src="../assets/layout/usage-frame-5.mp4" type="video/mp4"/></video>
 <img alt="Portal used as a frame" loading="lazy" src="../assets/layout/usage-frame-6.jpg"/>
@@ -199,7 +199,7 @@
 <figure class="dont"><div class="media ar-layout-dont"><img alt="A hiring ad with an irregular column grid overlaid" decoding="async" loading="lazy" src="../assets/layout/incorrect/random-grids.jpg"/></div><figcaption><span aria-hidden="true" class="dont-x"></span><span><strong>Don’t use random grids.</strong> Stick to our 2, 4, 6, 8, 10 column and A4 modular grids.</span></figcaption></figure>
 <figure class="dont"><div class="media ar-layout-dont"><img alt="Category chips squeezed into small portal shapes" decoding="async" loading="lazy" src="../assets/layout/incorrect/force-fit-portal.jpg"/></div><figcaption><span aria-hidden="true" class="dont-x"></span><span><strong>Don’t force-fit the portal.</strong> If the layout has no room for it, leave it out.</span></figcaption></figure>
 <figure class="dont"><div class="media ar-layout-dont"><img alt="A partner banner with a decorative portal floating over a Paris street" decoding="async" loading="lazy" src="../assets/layout/incorrect/portal-decoration.jpg"/></div><figcaption><span aria-hidden="true" class="dont-x"></span><span><strong>Don’t use the portal as decoration.</strong> It should frame or highlight the visual, not fill space.</span></figcaption></figure>
-<figure class="dont"><div class="media ar-layout-dont"><img alt="A dense card layout with a small portal-framed image crowded by copy" decoding="async" loading="lazy" src="../assets/layout/incorrect/crowded-layout.jpg" style="object-position: 50% 30%"/></div><figcaption><span aria-hidden="true" class="dont-x"></span><span><strong>Don’t crowd type, image and portal together.</strong> Misaligned cards and dense copy make layouts feel cluttered.</span></figcaption></figure>
+<figure class="dont"><div class="media ar-layout-dont"><img alt="A By road card with a bulleted list crowded beside a portal-framed photo of a safari road" decoding="async" loading="lazy" src="../assets/layout/incorrect/crowded-layout.jpg?v=20261221b"/></div><figcaption><span aria-hidden="true" class="dont-x"></span><span><strong>Don’t crowd type, image and portal together.</strong> Misaligned cards and dense copy make layouts feel cluttered.</span></figcaption></figure>
 <figure class="dont"><div class="media ar-layout-dont"><img alt="White headline set over a washed-out pink photo" decoding="async" loading="lazy" src="../assets/layout/incorrect/low-contrast-type.jpg"/></div><figcaption><span aria-hidden="true" class="dont-x"></span><span><strong>Avoid placing type on low-contrast imagery.</strong> Text gets lost on busy or washed-out photos.</span></figcaption></figure>
 <figure class="dont"><div class="media ar-layout-dont"><img alt="An event card masking the image in a portal over a blurred background" decoding="async" loading="lazy" src="../assets/layout/incorrect/portal-masking.jpg"/></div><figcaption><span aria-hidden="true" class="dont-x"></span><span><strong>Choose where to use the portal for masking.</strong> In image-led layouts, the visual leads and the copy supports.</span></figcaption></figure>
 </div>
@@ -213,7 +213,7 @@
 </nav>
 <script defer="" src="logo.js?v=20261209a"></script>
 <script defer="" src="pages.js?v=20261209b"></script>
-<script defer="" src="portal-shapes.js?v=20261210z"></script>
+<script defer="" src="portal-shapes.js?v=20261221h"></script>
 <script defer="" src="forward.js?v=20261208e"></script>
 <script defer="" src="next-up.js?v=20261203f"></script>
 <script src="agentation.js"></script>

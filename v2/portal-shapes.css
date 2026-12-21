@@ -18,25 +18,33 @@
 .ps-gs { stop-color: var(--ps-tint, #cff9ff); transition: stop-color 380ms cubic-bezier(.65, 0, .35, 1); }
 .ps-msvg { position: absolute; left: 0; top: 0; overflow: visible; }
 .ps-win { overflow: hidden; } .ps-win > i { position: absolute; inset: 0; }
-/* the switch: on the card's right edge, hanging past it like the Figma frame (x 799.5 of 825, centred) */
+/* the switch: centred on the card's left edge, half in and half out */
 .ps { overflow: visible; } .ps-stage { overflow: hidden; border-radius: inherit; }
-.ps-switch { position: absolute; left: calc(799.5px * var(--psk, 1)); top: 50%; transform: translateY(-50%); z-index: 3; display: flex; flex-direction: column; gap: 4px; padding: 6px;
+.ps-switch { position: absolute; left: 0; top: 50%; transform: translate(-50%, -50%); z-index: 3; display: flex; flex-direction: column; gap: 4px; padding: 6px;
   background: #fff; border: 1px solid rgb(0 0 0 / .1); border-radius: 8px; box-shadow: 0 4px 16px rgb(0 0 0 / .12); }
-.ps-switch button { width: 32px; height: 32px; padding: 6px; border: 0; border-radius: 6px; background: transparent; cursor: pointer; display: grid; place-items: center; }
+.ps-switch button { position: relative; width: 32px; height: 32px; padding: 6px; border: 0; border-radius: 6px; background: transparent; cursor: pointer; display: grid; place-items: center; }
 .ps-switch svg { width: 100%; height: 100%; overflow: visible; }
 .ps-switch .ps-ic { fill: transparent; stroke: #9a9a9a; stroke-width: 12; vector-effect: none; }
 .ps-switch .ps-fill { fill: #111; opacity: 0; }
 .ps-switch button[aria-pressed="true"] .ps-ic { stroke: #111; }
 .ps-switch button[aria-pressed="true"] .ps-fill { opacity: 1; }
-/* timer: the active shape fills from the bottom up over --ps-hold, linear because it is time; the restart on each switch
+/* timer: the active shape fills from the top down over --ps-hold, linear because it is time; the restart on each switch
    comes from aria-pressed flipping, which re-creates the animation */
 .ps-auto .ps-switch button[aria-pressed="true"] .ps-fill { animation: ps-timer var(--ps-hold, 4s) linear both; }
 .ps-auto.ps-paused .ps-switch button[aria-pressed="true"] .ps-fill { animation-play-state: paused; }
-@keyframes ps-timer { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes ps-timer { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
 @media (hover: hover) { .ps-switch button[aria-pressed="false"]:hover { background-image: linear-gradient(var(--hover-on-light), var(--hover-on-light)); } .ps-switch button[aria-pressed="false"]:hover .ps-ic { stroke: var(--grey-900); } }
+/* each shape's name: a tooltip to the right that grows from its button. The first waits 400 ms so a pass across the
+   switch shows nothing; once one is open, the neighbours open at once with no animation (data-instant, set in JS). */
+.ps-switch button::after { content: attr(data-name); position: absolute; left: calc(100% + 12px); top: 50%; transform: translateY(-50%) scale(.97); transform-origin: left center;
+  opacity: 0; pointer-events: none; white-space: nowrap; font-size: 12px; line-height: 16px; font-weight: 500; color: #fff; background: #111; padding: 4px 8px; border-radius: 6px;
+  transition: opacity 125ms cubic-bezier(.23, 1, .32, 1), transform 125ms cubic-bezier(.23, 1, .32, 1); }
+@media (hover: hover) and (pointer: fine) { .ps-switch button:hover::after { opacity: 1; transform: translateY(-50%); transition-delay: 400ms; } }
+.ps-switch[data-instant] button::after { transition-duration: 0ms; transition-delay: 0ms !important; }
+.ps-switch button:focus-visible::after { opacity: 1; transform: translateY(-50%); transition-delay: 0ms; }
 .ps-switch button:focus-visible { outline: 2px solid #111; outline-offset: 1px; }
 @media (max-width: 600px) { .ps-switch { padding: 4px; gap: 2px; } .ps-switch button { width: 26px; height: 26px; padding: 5px; } }
-@media (prefers-reduced-motion: reduce) { .ps-switch .ps-fill { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .ps-switch .ps-fill { animation: none !important; } .ps-switch button::after { transition: none; }
   .ps-slide, .ps-mf, .ps-gs { transition: none; } }
 
 /* Phone: the six shapes become a row of proper tap targets above the picture, as wide as the text column
@@ -50,4 +58,5 @@
   .ps-switch button[aria-pressed="true"] { background: #222; border-color: #222; }
   .ps-switch button[aria-pressed="true"] .ps-ic { stroke: #fff; }
   .ps-switch .ps-fill { fill: #fff; }
+  .ps-switch button::after { display: none; }   /* no hover on touch: the buttons' aria-labels carry the names */
 }
