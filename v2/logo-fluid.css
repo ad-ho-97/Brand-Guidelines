@@ -94,8 +94,8 @@
   pointer-events: none;
 }
 /* Copy · Figma 12533:4178 — in flow so it wraps instead of colliding with the CTA.
-   Left edge aligns with .pagehead-copy (282 + 24). */
-.banner { justify-content: flex-start; gap: var(--space-16); padding-left: calc(282 * var(--u) + var(--space-24)); }
+   It starts right after the art (180u wide) so the art and its copy read as one group, left-aligned. */
+.banner { justify-content: flex-start; gap: var(--space-16); padding-left: calc(180 * var(--u) + var(--space-16)); }
 .banner .banner-copy {
   position: relative; flex: 1 1 auto; min-width: 0; margin: 0;
   display: grid; font-size: calc(15 * var(--t)); line-height: 1.2; color: #222; text-wrap: pretty;
@@ -259,7 +259,6 @@
   .section[data-layout="split"] { grid-template-columns: var(--lead-media) minmax(0, 1fr); column-gap: var(--gap-media); }
   .section[data-layout="split"] .copy { max-width: none; }
   .section[data-layout="split"] .body { max-width: 34em; }
-  .banner { padding-left: calc(var(--lead) + var(--space-24)); }
 }
 @media (min-width: 1241px) {
   :root { --col: round(calc(880 * var(--u)), 2px); }
