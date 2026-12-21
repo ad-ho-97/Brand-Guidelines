@@ -139,6 +139,8 @@ body { background: #fafafa; overflow-x: hidden; }
 .tk-new[data-name="Definitions"] [data-name="Clip slot"]::after { content: ''; position: absolute; inset: 0; z-index: 5; border-radius: inherit; box-shadow: inset 0 0 0 1px #e2e2e2; pointer-events: none; }
 .tk-new[data-name="Definitions"] [data-name="Clip slot"] > [data-node-id="14325:3689"] { position: absolute; inset: 0; width: 100%; height: 100%; }   /* just the clip, whole frame: no mockup, no background */
 .tk-new[data-name="Definitions"] [data-node-id="14325:3689"] video { left: 0 !important; top: 0 !important; width: 100% !important; height: 100% !important; object-fit: cover; }
+.tk-new[data-name="Definitions"] [data-name="Clip slot"] > [data-node-id="14403:1"] { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tk-new[data-name="Definitions"] [data-node-id="14403:1"] video { left: 0 !important; top: 0 !important; width: 100% !important; height: 100% !important; object-fit: cover; }
 .tk-new[data-name="Definitions"] [data-name="Clip slot"] > [data-node-id="14186:706"] { position: absolute; inset: 0; width: 100%; height: 100%; }
 .tk-new[data-name="Definitions"] [data-name="Facts"] { margin-top: 26px; gap: 8px; }
 .tk-new[data-name="Definitions"] [data-name="Facts"] > div { flex-direction: row; align-items: flex-start; gap: 0; }
