@@ -24,7 +24,7 @@
       video: A + 'logo/logo-animation.mp4' },            // the page's reel is still a placeholder; same visual as its Overview tile
     { key: 'iconography', href: '/v2/iconography.html', title: 'Iconography',
       intro: 'Icons are small, but they do a lot of work. They help people find their way, scan details at a glance and act with confidence, without adding more words to the screen.',
-      video: A + 'iconography/icon-hero.mp4' },
+      video: A + 'iconography/icon-hero.mp4?v=3' },
     { key: 'photography', href: '/v2/photography.html', title: 'Photography',
       intro: 'Everything we show should make someone want to head out. How a photo does that depends on what kind it is, and where it lives.',
       img: A + 'photography/hero/hero-1.jpg?v=2' },
