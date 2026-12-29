@@ -15,7 +15,7 @@
       video: A + 'color/color-hero.mp4' },
     { key: 'typography', href: '/v2/typography.html', title: 'Typography',
       intro: 'Typography helps us communicate with clarity and consistency across every product, campaign and customer touchpoint — a shared foundation, so every experience feels recognisably Headout.',
-      video: A + 'typography/Halyard_type_header.mp4' },
+      video: A + 'typography/typography-hero.mp4' },
     { key: 'layout', href: '/v2/layout.html', title: 'Layouts',
       intro: 'Layout is where the logo, colour, type and imagery come together. Ours rests on two ideas: a column grid that keeps every format in order, and portals, a small family of shapes that frame the experience.',
       video: A + 'layout/layout-hero.mp4' },
