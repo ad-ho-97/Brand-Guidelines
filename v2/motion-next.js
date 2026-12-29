@@ -5,29 +5,63 @@
   fit(); if (window.ResizeObserver) new ResizeObserver(fit).observe(col); else addEventListener('resize', fit);
 })();
 
-/* The two tab lists (In product, In brand) move on by themselves: when the clip on show has played through once, the next tab
-   takes over, and after the last one it starts again. A stage without a clip (a live scene) holds for a fixed time instead.
-   It only runs while its section is on screen, and never with reduced motion. Clicking a tab yourself just restarts from there. */
+/* The two drawer lists (In product, In brand) move on by themselves: when the clip on show has played through once, the next
+   drawer opens, and after the last one it starts again. A stage without a clip (a live scene) holds for a fixed time instead.
+   The line over the open drawer is drawn from the same clock, so it is full exactly when the drawer changes.
+   It only runs while its section is on screen, and never with reduced motion. Opening a drawer yourself restarts from there. */
 (function () {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   ['#how-the-product-answers-you', '#brand-shows-up'].forEach(function (sel) {
-    var root = document.querySelector(sel), list = root && root.querySelector('[role="tablist"]'); if (!list) return;
-    var tabs = [].slice.call(list.querySelectorAll('[role="tab"]')), seen = false, t0 = 0, last = -1, vid = null, HOLD = 9000, MIN = 2500;
-    function active() { return tabs.filter(function (t) { return t.getAttribute('aria-selected') === 'true'; })[0] || tabs[0]; }
+    var root = document.querySelector(sel), list = root && root.querySelector('.pa-tabs'); if (!list) return;
+    var tabs = [].slice.call(list.querySelectorAll('.pa-tab')), seen = false, clock = 0, run = 0, last = -1, vid = null, prev = 0, t0 = 0, HOLD = 9, CAP = 30000;
+    function active() { return tabs.filter(function (t) { return t.getAttribute('aria-expanded') === 'true'; })[0] || tabs[0]; }
     function shown(v) { if (!v.offsetParent || v.closest('[hidden]')) return false; var r = v.getBoundingClientRect(); return r.width > 40 && +getComputedStyle(v).opacity > 0.5; }
-    function playing() { var st = document.getElementById(active().getAttribute('aria-controls')) || root;
+    function playing() { var st = document.getElementById(active().getAttribute('data-stage')) || root;
       return [].slice.call(st.querySelectorAll('video')).filter(function (v) { return shown(v) && !v.paused; })[0] || null; }
-    function restart() { t0 = performance.now(); last = -1; vid = null; }
+    function line(p) { active().parentNode.style.setProperty('--p', Math.min(1, p).toFixed(4)); }
+    function restart() { clock = 0; run = 0; last = -1; vid = null; t0 = performance.now(); tabs.forEach(function (t) { t.parentNode.style.setProperty('--p', 0); }); }
     function next() { var i = tabs.indexOf(active()); tabs[(i + 1) % tabs.length].click(); restart(); }
-    list.addEventListener('click', restart);
-    new IntersectionObserver(function (es) { seen = es[0].isIntersecting; restart(); }, { threshold: 0.35 }).observe(root);
-    setInterval(function () {
+    /* One clock per drawer, in seconds. It follows the clip while the clip plays, and counts on by itself through a rest
+       or a held last frame. data-run on a drawer gives the length of one play-through where that is not the file's length;
+       data-lead is the rest before the clip starts. */
+    function tick(now) {
+      requestAnimationFrame(tick);
+      var dt = Math.min((now - prev) / 1000, 0.1); prev = now;
       if (!seen || document.hidden) return;
-      var now = performance.now(), v = playing();
-      if (v !== vid) { vid = v; last = v ? v.currentTime : -1; return; }
-      if (v) { var t = v.currentTime; if (now - t0 > MIN && t < last - 0.4) return next(); last = Math.max(last, t); if (now - t0 > 30000) next(); }   // it wrapped: played through once
-      else if (now - t0 > HOLD) next();
-    }, 200);
+      if (hovering || list.querySelector(':focus-visible')) { t0 += dt * 1000; last = -1; return; }   // being read: hold
+      var tab = active(), v = playing(), set = +tab.getAttribute('data-run') || 0, lead = +tab.getAttribute('data-lead') || 0;
+      if (v && v !== vid) { vid = v; last = -1; }
+      run = set || (vid && vid.duration) || HOLD;
+      if (v) {
+        var t = v.currentTime;
+        if (t < last - 0.4 && clock > run * 0.6) return next();   // the clip wrapped: played through once
+        last = t; clock = Math.max(clock, lead + t);
+      } else clock += dt;
+      if (clock >= run - 0.05 || now - t0 > CAP) return next();
+      line(clock / run);
+    }
+    /* It holds while someone is reading the open drawer (pointer moving on its text) or moving through the list by keyboard. */
+    var hovering = false;
+    /* pointermove, not pointerenter: a drawer opening can slide its text under a still cursor, and that is not reading */
+    [].slice.call(list.querySelectorAll('.pa-desc')).forEach(function (text) {
+      text.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') hovering = true; });
+      text.addEventListener('pointerleave', function () { hovering = false; });
+    });
+    list.addEventListener('click', function () { hovering = false; restart(); });
+    root.classList.add('is-timed');
+    new IntersectionObserver(function (es) { seen = es[0].isIntersecting; restart(); }, { threshold: 0.35 }).observe(root);
+    requestAnimationFrame(tick);
+  });
+})();
+
+/* Arrow keys move between the drawers and open them. In product wires its own. */
+(function () {
+  var list = document.querySelector('#brand-shows-up .pa-tabs'); if (!list) return;
+  var tabs = [].slice.call(list.querySelectorAll('.pa-tab'));
+  list.addEventListener('keydown', function (e) {
+    var i = tabs.indexOf(e.target), n = e.key === 'ArrowDown' ? i + 1 : e.key === 'ArrowUp' ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : null;
+    if (i < 0 || n === null) return;
+    e.preventDefault(); n = (n + tabs.length) % tabs.length; tabs[n].focus({ preventScroll: true }); tabs[n].click();
   });
 })();
 

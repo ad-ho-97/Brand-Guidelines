@@ -261,10 +261,10 @@
 		easing.style.height = e.data.easingHeight ? e.data.easingHeight + 'px' : '';
 	});
 
-	// 05 · How the brand shows up: section 04's pill layout, one pill per brand topic. A pill shows its stage and its text.
+	// 05 · How the brand shows up: section 04's drawer layout, one drawer per brand topic. An open drawer shows its stage and its text.
 	const bs = document.getElementById('brand-shows-up');
 	if (bs) {
-		const tabs = [...bs.querySelectorAll('[role="tab"]')];
+		const tabs = [...bs.querySelectorAll('.pa-tab')];
 		// Logo stage: scale its phone scene to the stage, as section 04 does
 		const lg = document.getElementById('bs-stage-logo'), lgScene = lg?.querySelector('.lg-scene');
 		if (lgScene) new ResizeObserver(() => { if (lg.clientWidth) lgScene.style.setProperty('--pa-s', lg.clientWidth / 600); }).observe(lg);
@@ -273,11 +273,10 @@
 		if (pv && !reduce) new IntersectionObserver(([e]) => { if (e.isIntersecting && pv.offsetParent !== null) pv.play().catch(() => {}); else pv.pause(); }, { threshold: 0.3 }).observe(pclip);
 		// Portal and Type share one stage (the bridge scene): the Type pill tells it to zoom into the headline
 		tabs.forEach((tab) => tab.addEventListener('click', () => {
-			const stageId = tab.getAttribute('aria-controls');
+			const stageId = tab.dataset.stage;
 			tabs.forEach((t) => {
 				const on = t === tab;
-				t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1;
-				bs.querySelector(`.pa-info[data-for="${t.id}"]`).hidden = !on;
+				t.setAttribute('aria-expanded', String(on));
 			});
 			if (pclip) pclip.hidden = tab.id !== 'bs-tab-portal';   // Text shares the Portal stage but shows the live scene
 			bs.querySelectorAll('.pa-stage').forEach((s) => {

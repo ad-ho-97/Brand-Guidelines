@@ -6,17 +6,6 @@
   .pa-head{display:flex;flex-direction:column;gap:8px;width:100%}
   .pa-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:40px;width:100%;align-items:stretch}
   .pa-side{display:flex;flex-direction:column;justify-content:space-between;gap:32px;min-width:0}
-  .pa-tabs{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
-  .pa .pa-tab{appearance:none;cursor:pointer;height:38px;padding:0 16px;border-radius:10px;border:1px solid #e2e2e2;background:#fff;color:#666;white-space:nowrap;text-align:left}
-  .pa .pa-tab:hover{background-image: linear-gradient(var(--hover-on-light), var(--hover-on-light));color:var(--grey-900)}
-  .pa .pa-tab[aria-selected="true"]{background:#222;border-color:#222;color:#fff}
-  .pa .pa-tab:focus-visible{outline:2px solid #8000ff;outline-offset:2px}
-  .pa-info:has(.pa-tag){position:relative;padding-left:16px;gap:4px}
-  #brand-shows-up .pa-info{position:relative;padding-left:16px}
-  .pa-info:has(.pa-tag)::before,#brand-shows-up .pa-info::before{content:"";position:absolute;left:0;top:2px;bottom:2px;width:1.8px;border-radius:999px;background:rgba(0,0,0,.2)}
-  .pa .pa-tag{margin:0;font-size:13px;line-height:18px;color:#222}
-  .pa-info{display:flex;flex-direction:column;gap:10px}
-  .pa-info[hidden]{display:none}
   .pa-desc,.pa-meta{margin:0}
   .pa .pa-chip{display:inline-flex;align-self:flex-start;background:#222;border-radius:9px;padding:5px 10px;margin-top:2px}
   .pa .pa-chip p{margin:0}
@@ -84,10 +73,9 @@
   @media (max-width:900px){
     .pa-body{grid-template-columns:minmax(0,1fr);gap:24px}
     .pa-side{gap:20px}
-    .pa-tabs{flex-direction:row;flex-wrap:wrap}
   }
   @media (prefers-reduced-motion:reduce){
-    .pa .pa-tab,.pa .pa-tog,.pa-phone,.pa-phone__video,.pa-phone__load,.pa-scene__fade,.pa-pii{transition:none}
+    .pa .pa-tab::after,.pa-panel,.pa-item>[aria-expanded="true"]+.pa-panel,.pa-info,.pa .pa-tog,.pa-phone,.pa-phone__video,.pa-phone__load,.pa-scene__fade,.pa-pii{transition:none}
   }
 
 .mf { width: 100%; margin-top: var(--space-32); }
@@ -128,7 +116,7 @@ html.x-buckets .bucket:has(+ .section.has-side-head) { display: none; }
 .section.has-side-head > .mf { margin-top: 0; }
 .pa-side.has-head { justify-content: flex-start; gap: 16px; }
 .pa-head-in .st-head-b { margin-top: 12px; }   /* tightened so a two-line heading still leaves the column exactly as tall as the card */
-.pa-side.has-head .pa-infos { margin-top: auto; }
+.pa-side.has-head .pa-tabs { margin-top: auto; }
 .pa-head-in .st-head-t { font-size: 46px; }
 @media (max-width: 860px) { #product.has-side-head, #brand.has-side-head { padding-top: 56px; } }
 
@@ -140,13 +128,10 @@ html.x-buckets .bucket:has(+ .section.has-side-head) { display: none; }
   /* heading, intro, tabs, then the card, then the description as its caption */
   #product .pa-side, #brand .pa-side { display: contents; }
   #product .pa-head-in, #brand .pa-head-in { order: 0; }
-  #product .pa-tabs, #brand .pa-tabs { order: 1; }
-  #product .pa-media, #brand .pa-media { order: 2; }
-  #product .pa-infos, #brand .pa-infos { order: 3; margin-top: 0; }
+  #product .pa-media, #brand .pa-media { order: 1; }
+  #product .pa-tabs, #brand .pa-tabs { order: 2; }
   .pa-head-in .st-head-t { margin: 0; font-size: 28px; line-height: 34px; letter-spacing: -0.01em; }
   .pa-head-in .st-head-b { margin-top: 10px; font-size: 15px; line-height: 24px; }
-  #product .pa-tabs, #brand .pa-tabs { flex-direction: row; flex-wrap: wrap; gap: 8px; width: 100%; }
-  #product .pa-tab, #brand .pa-tab { height: auto; min-height: 44px; padding: 0 16px; font-size: 15px !important; line-height: 20px !important; border-radius: 10px; flex: 1 1 auto; text-align: center; }
 }
 
 /* Principles: title and intro pinned at the top left of the layout (motion-next.js); sizes are scaled for .st's extra zoom to match In product */
@@ -159,3 +144,81 @@ html.x-buckets .bucket:has(+ .section.has-side-head) { display: none; }
 .st-head-pin .st-head-b { margin-top: 14px; font-size: 18.8px; line-height: 30px; max-width: 760px; }
 #principles .st-step { min-height: 546.78px; }   /* each principle is as tall as the clip beside it */
 @media (max-width: 860px) { #principles.has-pin-head { padding-top: 56px; } }
+
+/* ── In product, In brand: the drawers ──────────────────────────────────────────────────────
+   One is always open and the line along its foot fills as the clip plays. Read top to bottom: the principle as a small
+   eyebrow (open drawer only), the name, then what it does in a softer ink. Both blocks are zoomed to fit the column, so
+   every size divides the zoom back out and lands on the site's type scale (body 15 to 18px, as .body in logo-fluid.css). */
+.pa-side { --z: var(--mfz, 1); --pa-body: clamp(15px, calc(15 * var(--t)), 18px); --pa-ease: cubic-bezier(.23,1,.32,1); }
+@media (max-width: 860px) { .pa-side { --z: 1; } }
+.pa-tabs { display: flex; flex-direction: column; width: 100%; }
+.pa-item { position: relative; border-bottom: 1px solid rgba(0,0,0,.1); }
+.pa-item::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; z-index: 1; height: 2px; background: #222; transform: scaleX(var(--p,0)); transform-origin: left; opacity: 0; pointer-events: none; }
+.is-timed .pa-item:has(> [aria-expanded="true"])::after { opacity: 1; }
+
+.pa .pa-tab { appearance: none; cursor: pointer; display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; column-gap: 12px; width: 100%; min-height: 44px; margin: 0; padding: .85em 0; border: 0; background: none; color: #6b6b6b; text-align: left; font-family: 'Halyard Text', 'Halyard Text:Medium', sans-serif !important; font-weight: 500; font-size: calc((var(--pa-body) + 2px) / var(--z)) !important; line-height: 1.3 !important; transition: color .15s ease, padding .24s var(--pa-ease); }
+.pa .pa-tab[aria-expanded="true"] { color: #222; padding: 1.1em 0 .4em; }
+@media (hover: hover) and (pointer: fine) { .pa .pa-tab:hover { color: #222; } }
+.pa .pa-tab:focus-visible { outline: 2px solid #8000ff; outline-offset: 2px; }
+.pa-name { grid-column: 1; }
+.pa .pa-tab::after { content: ""; grid-column: 2; width: 7px; height: 7px; margin-right: 3px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); transition: transform .24s var(--pa-ease); }
+.pa .pa-tab[aria-expanded="true"]::after { transform: translateY(2px) rotate(225deg); }
+
+/* the eyebrow grows in with its drawer */
+.pa-eye { grid-column: 1 / -1; display: grid; grid-template-rows: 0fr; opacity: 0; font-family: 'Halyard Text', 'Halyard Text:Book', sans-serif; font-weight: 400; font-size: calc(max(12.5px, var(--pa-body) - 3px) / var(--z)); line-height: 1.35; color: #767676; transition: grid-template-rows .24s var(--pa-ease), opacity .15s ease; }
+.pa-eye > span { min-height: 0; overflow: hidden; }
+.pa-eye > span > i { display: block; padding-bottom: .4em; font-style: normal; }
+.pa-tab[aria-expanded="true"] .pa-eye { grid-template-rows: 1fr; opacity: 1; }
+.pa-tag-k { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }   /* read out, not shown */
+
+.pa-panel { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .24s var(--pa-ease), visibility 0s .24s; }
+.pa-clip { overflow: hidden; min-height: 0; }
+.pa-info { padding: 0 calc(28px / var(--z)) calc(var(--pa-body) * 1.35 / var(--z)) 0; opacity: 0; transition: opacity .15s ease; }
+.pa .pa-side .pa-desc, .pa-side .pa-desc { font-size: calc(var(--pa-body) / var(--z)) !important; line-height: 1.6 !important; color: #555 !important; min-height: 3.2em; }   /* two lines, so every drawer opens to the same height */
+.pa-item > [aria-expanded="true"] + .pa-panel { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows .24s var(--pa-ease); }
+.pa-item > [aria-expanded="true"] + .pa-panel .pa-info { opacity: 1; transition: opacity .2s ease .05s; }
+
+#product .pa-head-in .st-head-b, #brand .pa-head-in .st-head-b { font-size: calc(var(--pa-body) / var(--z)) !important; line-height: 1.6 !important; }
+@media (max-width: 860px) { .pa-side .pa-desc { min-height: 0; } }
+@media (prefers-reduced-motion: reduce) { .pa .pa-tab, .pa .pa-tab::after, .pa-eye, .pa-panel, .pa-item > [aria-expanded="true"] + .pa-panel, .pa-info { transition: none !important; } }
+@media (min-width: 861px) and (max-width: 1500px) { #brand .pa-side .pa-desc { min-height: 4.8em; } }   /* here Portal runs to three lines: hold the others to the same height */
+
+/* the principle carries weight through medium weight in grey, with nothing drawn beside it */
+.pa .pa-eye { color: #6b6b6b; font-family: 'Halyard Text', 'Halyard Text:Medium', sans-serif; font-weight: 500; }
+.pa .pa-tab:not([aria-expanded="true"]) .pa-eye { visibility: hidden; }   /* not read out on a closed drawer */
+.pa .pa-tab[aria-expanded="true"] { cursor: default; }
+.pa .pa-tab[aria-expanded="true"]::after { visibility: hidden; }   /* one is always open, so there is nothing to close */
+#product .pa-side .pa-desc { max-width: 36ch; text-wrap: balance; }   /* two lines each, so no drawer opens onto a blank one */
+.pa .pa-eye { text-transform: uppercase; letter-spacing: calc(1px / var(--z)); }   /* 1px on screen, whatever the block zoom */
+.pa .pa-eye { font-family: 'Halyard Text', 'Halyard Text:Book', sans-serif; font-weight: 400; font-size: 11px; line-height: normal; letter-spacing: .08em; color: #888; }   /* the spec of the "Curve" label in the easing card (.lbl) */
+/* section titles match the site's (.bucket-t in structure.css: 32 to 44px). They sit inside zoomed blocks, so divide the zoom
+   back out; Principles has .st's extra zoom on top (46 / 52.8). Phones already set 28px above. */
+@media (min-width: 861px) {
+  .pa-head-in .st-head-t, .st-head-pin .st-head-t { line-height: 1.1; }
+  .pa-head-in .st-head-t { font-size: calc(clamp(32px, calc(38 * var(--u)), 44px) / var(--mfz, 1)); }
+  .st-head-pin .st-head-t { font-size: calc(clamp(32px, calc(38 * var(--u)), 44px) / var(--mfz, 1) / .8712); }
+}
+
+/* "In practice": one bucket over Product interaction and Brand motion, which become its sub-headings (22px, as on the other pages) */
+#bucket-4.bucket { display: block !important; }
+#product.has-side-head { padding-top: var(--space-48); }
+.pa-head-in .st-head-t { margin: 0; font-size: calc(22px / var(--mfz, 1)); line-height: 1.27; letter-spacing: 0; }
+@media (max-width: 860px) {
+  #product.has-side-head { padding-top: 24px; }
+  .pa-head-in .st-head-t { font-size: 20px; line-height: 26px; }
+}
+
+/* ── Spacing and type on the site's tokens ─────────────────────────────────
+   Inside the zoomed blocks a token is divided by the zoom so it lands at its real size. */
+#bucket-4 .body { margin-top: var(--space-16); }                      /* title and description read as one group; 64 separates the groups below */
+#product.has-side-head { padding-top: var(--space-64); }              /* bucket intro to first sub-section, the same as between sub-sections */
+#brand.has-side-head { padding-top: var(--section-gap); }              /* between sub-sections: less than between buckets (1.25x) */
+.pa-side.has-head { gap: calc(var(--space-32) / var(--z)); }
+.pa-side.has-head .pa-tabs { margin-top: auto; }                      /* the drawers sit on the card's bottom edge */
+.pa-head-in .st-head-b { margin-top: calc(var(--space-12) / var(--z)); }
+.pa .pa-side .pa-tab, .pa-side .pa-tab { font-size: calc(var(--pa-body) / var(--z)) !important; }   /* body size, a clear step under the 22px sub-heading */
+.pa .pa-tab { padding: calc(var(--space-12) / var(--z)) 0; }
+.pa .pa-tab[aria-expanded="true"] { padding: calc(var(--space-12) / var(--z)) 0 calc(var(--space-4) / var(--z)); }
+.pa-eye > span > i { padding-bottom: calc(var(--space-4) / var(--z)); }
+.pa-info { padding-bottom: calc(var(--space-16) / var(--z)); }
+@media (max-width: 860px) { #product.has-side-head { padding-top: 24px; } #brand.has-side-head { padding-top: 48px; } .pa-side.has-head .pa-head-in + .pa-tabs { margin-top: 0; } }
