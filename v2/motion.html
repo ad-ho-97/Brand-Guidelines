@@ -21,7 +21,7 @@
 <link href="motion-page/css/figma-tw.css?v=1" rel="stylesheet"/>
 <link href="motion-page/css/tw-spacing.css?v=1" rel="stylesheet"/>
 <link href="motion-page/css/motion-figma.css?v=4" rel="stylesheet"/>
-<link href="motion-next.css?v=15" rel="stylesheet"/>
+<link href="motion-next.css?v=44" rel="stylesheet"/>
 <link href="structure.css?v=1" rel="stylesheet"/>
 <link href="forward.css?v=20261208b" rel="stylesheet"/>
 <link href="next-up.css?v=20261210a" rel="stylesheet"/>
@@ -42,7 +42,7 @@
 <li><a class="snav-page" href="/v2/typography.html">Typography</a></li>
 <li><a class="snav-page" href="/v2/layout.html">Layout</a></li>
 <li><a aria-current="page" class="snav-page" href="/v2/motion.html">Motion</a>
-<ul class="snav-sub"><li><a class="snav-item" href="#bucket-1">Two kinds of movement</a></li><li><a class="snav-item" href="#principles">Principles</a></li><li><a class="snav-item" href="#bucket-3">Foundations</a></li><li><a class="snav-item" href="#product">Product interaction</a></li><li><a class="snav-item" href="#brand">Brand motion</a></li><li><a class="snav-item" href="#bucket-6">Misuse</a></li></ul></li>
+<ul class="snav-sub"><li><a class="snav-item" href="#bucket-1">Two kinds of movement</a></li><li><a class="snav-item" href="#principles">Principles</a></li><li><a class="snav-item" href="#bucket-3">Foundations</a></li><li><a class="snav-item" href="#bucket-4">In practice</a></li><li><a class="snav-item" href="#bucket-6">Misuse</a></li></ul></li>
 <li><a class="snav-page" href="/v2/iconography.html">Iconography</a></li>
 <li><a class="snav-page" href="/v2/photography.html">Photography</a></li>
 <li><a class="snav-page" href="/v2/brand-story.html">Brand story</a></li>
@@ -75,7 +75,7 @@
 <section aria-label="Sections on this page" aria-modal="true" class="m-sheet" id="m-sheet" inert="" role="dialog">
 <div aria-hidden="true" class="m-sheet-grab"><span></span></div>
 <div class="m-sheet-title"><span>Motion</span><button aria-label="Close sections" class="m-close" type="button"><svg aria-hidden="true" fill="none" height="16" viewbox="0 0 16 16" width="16"><path d="m3 3 10 10M13 3 3 13" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"></path></svg></button></div>
-<ul class="m-list m-sheet-list"><li><a aria-current="true" class="m-row" href="#main">Overview</a></li><li><a class="m-row" href="#overview">Two kinds of movement</a></li><li><a class="m-row" href="#principles">Principles</a></li><li><a class="m-row" href="#foundations">Foundations</a></li><li><a class="m-row" href="#product">Product interaction</a></li><li><a class="m-row" href="#brand">Brand motion</a></li><li><a class="m-row" href="#donts">Misuse</a></li></ul>
+<ul class="m-list m-sheet-list"><li><a aria-current="true" class="m-row" href="#main">Overview</a></li><li><a class="m-row" href="#overview">Two kinds of movement</a></li><li><a class="m-row" href="#principles">Principles</a></li><li><a class="m-row" href="#foundations">Foundations</a></li><li><a class="m-row" href="#bucket-4">In practice</a></li><li><a class="m-row" href="#donts">Misuse</a></li></ul>
 </section>
 <main class="main" id="main">
 <div class="content bk">
@@ -113,6 +113,8 @@
 </div></div>
 <div class="mf"><div class="mf-in"><div class="content-stretch flex flex-col gap-[40px] items-start relative size-full" data-name="03 · Shared by both" data-node-id="13877:1991"><div aria-hidden="true" class="[word-break:break-word] content-stretch flex flex-col gap-[8px] items-start overflow-clip relative shrink-0 w-full mf-head-off" data-name="Section header" data-node-id="13877:1992"><p class="font-['Halyard_Display:Medium'] leading-[30px] min-w-full not-italic relative shrink-0 text-[#222] text-[24px] w-[min-content]" data-node-id="13877:1994">Shared by both</p><p class="font-['Halyard_Text:Light'] leading-[24px] relative shrink-0 text-[#222] text-[15px] w-[640px]" data-node-id="13877:1995">Curves and durations. The values come from the design system tokens; this page shows them, it does not redefine them.</p></div><iframe class="fp-easing" data-name="Easing card · refined" data-node-id="14036:503" loading="lazy" src="motion-page/easing-card.html?embed&amp;v=tabs-ease-1" title="Easing card: pick a curve and duration, drag the handles"></iframe></div></div></div>
 </section>
+<header class="bucket" id="bucket-4"><h2 class="bucket-t">In practice</h2>
+<p class="body">The four principles on real screens: interaction in the product, by strict rules, and motion in the brand, by recommendation.</p></header>
 <section class="section" data-index="Product interaction" data-layout="stacked" id="product">
 <div class="section-head"><div class="copy">
 <h2 class="h2">How the product answers you</h2>
@@ -125,33 +127,43 @@
 </div>
 <div class="pa-body">
 <div class="pa-side">
-<div aria-label="Interaction patterns" aria-orientation="vertical" class="pa-tabs" role="tablist">
-<button aria-controls="pa-stage-phone" aria-selected="true" class="pa-tab font-['Halyard_Text:Medium'] leading-[normal] not-italic text-[14px]" id="pa-tab-press" role="tab" tabindex="0">Press and selection</button>
-<button aria-controls="pa-stage-phone" aria-selected="false" class="pa-tab font-['Halyard_Text:Medium'] leading-[normal] not-italic text-[14px]" id="pa-tab-nav" role="tab" tabindex="-1">Navigation</button>
-<button aria-controls="pa-stage-phone" aria-selected="false" class="pa-tab font-['Halyard_Text:Medium'] leading-[normal] not-italic text-[14px]" id="pa-tab-loading" role="tab" tabindex="-1">Loading and system states</button>
-<button aria-controls="pa-stage-phone" aria-selected="false" class="pa-tab font-['Halyard_Text:Medium'] leading-[normal] not-italic text-[14px]" id="pa-tab-reveal" role="tab" tabindex="-1">In-page reveals</button>
-</div>
-<div aria-live="polite" class="pa-infos">
+<div aria-label="Interaction patterns" class="pa-tabs" role="group">
+<div class="pa-item">
+<button type="button" aria-controls="pa-tab-press-panel" data-stage="pa-stage-phone" aria-expanded="true" class="pa-tab font-['Halyard_Text:Medium'] leading-[normal] not-italic text-[14px]" id="pa-tab-press" data-run="4.33"><span class="pa-eye"><span><i><span class="pa-tag-k">Principle: </span>Feel instant<span class="pa-tag-k">. </span></i></span></span><span class="pa-name">Press and selection</span></button>
+<div class="pa-panel" id="pa-tab-press-panel"><div class="pa-clip">
 <div class="pa-info" data-for="pa-tab-press">
-<p class="pa-tag font-['Halyard_Text:Medium']">Feel instant</p>
 <p class="pa-desc font-['Halyard_Text:Light'] leading-[24px] text-[#222] text-[15px]">Every tap answers right away. Loading never looks stuck.</p>
 </div>
-<div class="pa-info" data-for="pa-tab-nav" hidden="">
-<p class="pa-tag font-['Halyard_Text:Medium']">Guide the way</p>
+</div></div>
+</div>
+<div class="pa-item">
+<button type="button" aria-controls="pa-tab-nav-panel" data-stage="pa-stage-phone" aria-expanded="false" class="pa-tab font-['Halyard_Text:Medium'] leading-[normal] not-italic text-[14px]" id="pa-tab-nav" data-run="4.7" data-lead="0.3"><span class="pa-eye"><span><i><span class="pa-tag-k">Principle: </span>Guide the way<span class="pa-tag-k">. </span></i></span></span><span class="pa-name">Navigation</span></button>
+<div class="pa-panel" id="pa-tab-nav-panel"><div class="pa-clip">
+<div class="pa-info" data-for="pa-tab-nav">
 <p class="pa-desc font-['Halyard_Text:Light'] leading-[24px] text-[#222] text-[15px]">Motion shows where to look and where things went.</p>
 </div>
-<div class="pa-info" data-for="pa-tab-loading" hidden="">
-<p class="pa-tag font-['Halyard_Text:Medium']">Keep it simple</p>
+</div></div>
+</div>
+<div class="pa-item">
+<button type="button" aria-controls="pa-tab-loading-panel" data-stage="pa-stage-phone" aria-expanded="false" class="pa-tab font-['Halyard_Text:Medium'] leading-[normal] not-italic text-[14px]" id="pa-tab-loading"><span class="pa-eye"><span><i><span class="pa-tag-k">Principle: </span>Keep it simple<span class="pa-tag-k">. </span></i></span></span><span class="pa-name">Loading and system states</span></button>
+<div class="pa-panel" id="pa-tab-loading-panel"><div class="pa-clip">
+<div class="pa-info" data-for="pa-tab-loading">
 <p class="pa-desc font-['Halyard_Text:Light'] leading-[24px] text-[#222] text-[15px]">One thing moves at a time. If it does not help someone book, it stays still.</p>
 </div>
-<div class="pa-info" data-for="pa-tab-reveal" hidden="">
-<p class="pa-tag font-['Halyard_Text:Medium']">Add the magic</p>
+</div></div>
+</div>
+<div class="pa-item">
+<button type="button" aria-controls="pa-tab-reveal-panel" data-stage="pa-stage-phone" aria-expanded="false" class="pa-tab font-['Halyard_Text:Medium'] leading-[normal] not-italic text-[14px]" id="pa-tab-reveal" data-run="5.2"><span class="pa-eye"><span><i><span class="pa-tag-k">Principle: </span>Add the magic<span class="pa-tag-k">. </span></i></span></span><span class="pa-name">In-page reveals</span></button>
+<div class="pa-panel" id="pa-tab-reveal-panel"><div class="pa-clip">
+<div class="pa-info" data-for="pa-tab-reveal">
 <p class="pa-desc font-['Halyard_Text:Light'] leading-[24px] text-[#222] text-[15px]">A small surprise now and then, only where nothing is in the way.</p>
+</div>
+</div></div>
 </div>
 </div>
 </div>
 <div class="pa-media">
-<div aria-labelledby="pa-tab-press" class="pa-stage" data-state="press" data-variant="pay" id="pa-stage-phone" role="tabpanel">
+<div aria-labelledby="pa-tab-press" class="pa-stage" data-state="press" data-variant="pay" id="pa-stage-phone" role="region">
 <div class="pa-scene">
 <div class="pa-phone">
 <div class="pa-phone__screen">
@@ -266,12 +278,12 @@
           })();
         </script>
 </div>
-<div aria-labelledby="pa-tab-loading" class="pa-stage pa-stage--white" hidden="" id="pa-stage-loading" role="tabpanel">
+<div aria-labelledby="pa-tab-loading" class="pa-stage pa-stage--white" hidden="" id="pa-stage-loading" role="region">
 <div class="pa-center">
 <div class="pa-loader-frame"><div aria-label="Page loader: the blimp in a portal" class="fp-loader" role="img"><svg class="fp-loader__portal" fill="none" overflow="visible" viewbox="0 0 101 118"><defs><filter height="300%" id="fp-ldr-blur" width="300%" x="-100%" y="-100%"><fegaussianblur stddeviation="10"></fegaussianblur></filter><lineargradient id="fp-ldr-stroke" x1="0%" x2="0%" y1="0%" y2="100%"><stop offset="0%" stop-color="#8000FF"></stop><stop offset="45%" stop-color="rgba(128,0,255,0)"></stop><stop offset="55%" stop-color="rgba(128,0,255,0)"></stop><stop offset="100%" stop-color="#8000FF"></stop></lineargradient></defs><path d="M 101.676 61.3289 L 101.676 92.4052 C 101.676 96.1209 98.6635 99.1331 94.9478 99.1331 C 92.641 99.1331 90.5254 100.338 89.0395 102.102 C 83.1756 109.065 70.1552 119 50.9329 119 C 34.3273 119 20.7765 107.961 14.3772 100.565 C 12.9936 98.9664 11.0305 97.9391 8.91587 97.9391 C 5.27514 97.9391 2.32374 94.9877 2.32374 91.3469 L 2.32373 61.2651 L 2.32373 30.2525 C 2.32373 26.2811 5.27514 23.0616 8.91587 23.0616 C 11.0305 23.0616 12.9936 22.0342 14.3772 20.4351 C 20.7765 13.0391 34.3273 2 50.9329 2 C 70.8883 2 83.727 14.6036 89.1157 20.6255 C 90.4903 22.1617 92.3959 23.0615 94.4574 23.0616 C 98.4288 23.0616 101.676 26.2811 101.676 30.2525 L 101.676 61.3289 Z" stroke="#EAD6FF" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path><g filter="url(#fp-ldr-blur)" transform="translate(52,60)"><g class="fp-loader__blob"><circle cx="-15" cy="0" fill="#E6CCFF" r="20"></circle><circle cx="15" cy="0" fill="#FFA5D3" fill-opacity="0.45" r="20"></circle></g></g><path class="fp-loader__dash" d="M 101.676 61.3289 L 101.676 92.4052 C 101.676 96.1209 98.6635 99.1331 94.9478 99.1331 C 92.641 99.1331 90.5254 100.338 89.0395 102.102 C 83.1756 109.065 70.1552 119 50.9329 119 C 34.3273 119 20.7765 107.961 14.3772 100.565 C 12.9936 98.9664 11.0305 97.9391 8.91587 97.9391 C 5.27514 97.9391 2.32374 94.9877 2.32374 91.3469 L 2.32373 61.2651 L 2.32373 30.2525 C 2.32373 26.2811 5.27514 23.0616 8.91587 23.0616 C 11.0305 23.0616 12.9936 22.0342 14.3772 20.4351 C 20.7765 13.0391 34.3273 2 50.9329 2 C 70.8883 2 83.727 14.6036 89.1157 20.6255 C 90.4903 22.1617 92.3959 23.0615 94.4574 23.0616 C 98.4288 23.0616 101.676 26.2811 101.676 30.2525 L 101.676 61.3289 Z" pathlength="483" stroke="url(#fp-ldr-stroke)" stroke-dasharray="40 443" stroke-dashoffset="270" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path></svg><svg class="fp-loader__blimp" viewbox="0 0 58 35"><path d="M57.1701 12.2349C55.6882 2.87537 43.6088 -1.38854 32.3228 0.399244C26.4719 1.3266 18.7902 5.22721 12.8675 9.55804C12.6763 9.29035 12.3608 8.9653 11.8685 8.76453C10.9411 8.3869 1.3282 7.71289 0.606399 9.27601C-0.110626 10.8296 2.98214 16.8573 4.32537 18.2771C3.89515 19.1662 3.71351 19.9836 3.82345 20.6863C3.93817 21.4033 4.36361 22.1251 5.03761 22.8373C4.20108 24.6251 3.13033 31.2791 4.29191 32.5315C5.46305 33.7935 14.3972 30.1844 15.162 29.5391C15.6305 29.1424 15.8264 28.6596 15.9077 28.3393C18.8236 29.2284 22.0072 29.9311 25.1382 30.3565L27.5904 32.7753C28.4031 33.5784 29.4929 34.0468 30.6354 34.0659C31.8496 34.0898 33.6182 34.0277 35.798 33.6835C38.2741 33.2916 40.5256 32.6558 42.0074 32.1778C43.1355 31.8145 44.0724 31.021 44.6222 29.9693L45.908 27.4884C52.9875 24.1997 58.2026 18.7646 57.1701 12.2349ZM34.0006 4.32854C43.4367 2.83235 51.2188 6.32665 53.6901 10.6049C50.3249 9.4959 45.0619 8.22915 34.9136 9.83529C25.0856 11.3936 16.2519 14.5485 10.7165 16.9912C14.77 12.8659 24.0961 5.89643 34.0006 4.32854ZM36.3859 26.2408C26.2807 27.8422 13.4172 24.0133 8.76136 21.5132C14.7222 21.9769 26.5436 22.2255 36.6202 20.6289C45.1671 19.2761 51.2762 16.7665 54.3355 14.7111C53.1595 19.4386 45.9032 24.7351 36.3859 26.2408Z" fill="#8000FF"></path></svg></div></div>
 </div>
 </div>
-<div aria-labelledby="pa-tab-reveal" class="pa-stage" hidden="" id="pa-stage-reveal" role="tabpanel">
+<div aria-labelledby="pa-tab-reveal" class="pa-stage" hidden="" id="pa-stage-reveal" role="region">
 <div class="pa-center">
 <div class="pa-square"></div>
 </div>
@@ -282,9 +294,8 @@
   (function () {
     var root = document.getElementById('how-the-product-answers-you');
     if (!root) return;
-    var tabs = Array.prototype.slice.call(root.querySelectorAll('[role="tab"]'));
-    var stages = tabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
-    var infos = tabs.map(function (t) { return root.querySelector('.pa-info[data-for="' + t.id + '"]'); });
+    var tabs = Array.prototype.slice.call(root.querySelectorAll('.pa-tab'));
+    var stages = tabs.map(function (t) { return document.getElementById(t.getAttribute('data-stage')); });
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     // All four patterns share one phone (a single stage); the phone slides between them
     var current = null, inView = false, userClick = false, vtimer = null, variant = 'pay', prevKey = null;
@@ -321,9 +332,7 @@
       var wasHidden = stage.hidden;
       tabs.forEach(function (t, j) {
         var on = i === j;
-        t.setAttribute('aria-selected', on ? 'true' : 'false');
-        t.tabIndex = on ? 0 : -1;
-        if (infos[j]) infos[j].hidden = !on;
+        t.setAttribute('aria-expanded', on ? 'true' : 'false');
       });
       stages.forEach(function (s) {
         s.hidden = s !== stage;
@@ -384,7 +393,33 @@
 <h2 class="h2">How the brand shows up</h2>
 <p class="body">Recommendations, not rules. Four elements carry the brand in motion: portal, text, gradient and logo.</p>
 </div></div>
-<div class="mf"><div class="mf-in"><div class="[word-break:break-word] content-stretch flex flex-col gap-[40px] items-start relative size-full" data-name="05 · How the brand shows up" data-node-id="13878:1940"><div aria-hidden="true" class="content-stretch flex flex-col gap-[8px] items-start overflow-clip relative shrink-0 w-full mf-head-off" data-name="Section header" data-node-id="13878:1941"><p class="font-['Halyard_Display:Medium'] leading-[30px] min-w-full not-italic relative shrink-0 text-[#222] text-[24px] w-[min-content]" data-node-id="13878:1943">How the brand shows up</p><p class="font-['Halyard_Text:Light'] leading-[24px] relative shrink-0 text-[#222] text-[15px] w-[640px]" data-node-id="13878:1944">Recommendations, not rules. Four elements carry the brand in motion: portal, text, gradient and logo.</p></div><div class="pa" data-name="How the brand shows up · tabs" id="brand-shows-up"><div class="pa-body"><div class="pa-side"><div aria-label="How the brand shows up" aria-orientation="vertical" class="pa-tabs" role="tablist"><button aria-controls="bs-stage-portal" aria-selected="true" class="pa-tab font-['Halyard_Text:Medium'] leading-[normal] not-italic text-[14px]" data-scene="portal" id="bs-tab-portal" role="tab" tabindex="0">Portal</button><button aria-controls="bs-stage-portal" aria-selected="false" class="pa-tab font-['Halyard_Text:Medium'] leading-[normal] not-italic text-[14px]" data-scene="type" id="bs-tab-type" role="tab" tabindex="-1">Text</button><button aria-controls="bs-stage-gradient" aria-selected="false" class="pa-tab font-['Halyard_Text:Medium'] leading-[normal] not-italic text-[14px]" id="bs-tab-gradient" role="tab" tabindex="-1">Gradient</button><button aria-controls="bs-stage-logo" aria-selected="false" class="pa-tab font-['Halyard_Text:Medium'] leading-[normal] not-italic text-[14px]" id="bs-tab-logo" role="tab" tabindex="-1">Logo</button></div><div aria-live="polite" class="pa-infos"><div class="pa-info" data-for="bs-tab-portal"><p class="pa-desc font-['Halyard_Text:Light'] leading-[24px] text-[#222] text-[15px]">Built around experiences. The portal sits inside the scene and adds to it, never cutting it off.</p></div><div class="pa-info" data-for="bs-tab-gradient" hidden=""><p class="pa-desc font-['Halyard_Text:Light'] leading-[24px] text-[#222] text-[15px]">Soft and magical. A calm, dreamy glow that makes everything it sits behind feel special.</p></div><div class="pa-info" data-for="bs-tab-logo" hidden=""><p class="pa-desc font-['Halyard_Text:Light'] leading-[24px] text-[#222] text-[15px]">Our brand identity, made to be functional and magical at the same time.</p></div><div class="pa-info" data-for="bs-tab-type" hidden=""><p class="pa-desc font-['Halyard_Text:Light'] leading-[24px] text-[#222] text-[15px]">A fluid motion. Words flow in from left to right, one after another.</p></div></div></div><div class="pa-media"><div aria-labelledby="bs-tab-portal" class="pa-stage" id="bs-stage-portal" role="tabpanel"><iframe class="fp-portal" loading="lazy" src="motion-page/portal-ripple.html?embed&amp;v=12" title="Portal as a motif: the portal opens behind the Golden Gate Bridge and sends out rings of light"></iframe><div class="pm-clip"><video aria-label="Portal: places close into the portal, then Experience the world, not the web" loop="" muted="" playsinline="" preload="metadata" src="motion-page/assets/figma/video/portal-motif.mp4?v=loop4k"></video></div></div><div aria-labelledby="bs-tab-gradient" class="pa-stage" hidden="" id="bs-stage-gradient" role="tabpanel"><video aria-label="The gradient in use: soft blobs of colour drifting over a purple base on an office video wall, behind the line Home to the world's best experiences." class="fp-fill fp-fill--cover gr-room" loop="" muted="" playsinline="" preload="metadata" src="motion-page/assets/figma/video/gradient-wall-display.mp4"></video></div><div aria-labelledby="bs-tab-logo" class="pa-stage" data-swap-host="" hidden="" id="bs-stage-logo" role="tabpanel"><div class="pa-scene lg-scene"><div class="pa-phone"><div class="pa-phone__screen"><video aria-label="The Headout logo animation playing in a LinkedIn post on a phone" class="lg-clip" loop="" muted="" playsinline="" preload="metadata" src="motion-page/assets/figma/video/logo-in-feed-placeholder.mp4"></video><div aria-hidden="true" class="lg-prev"><i class="lg-prev__media"></i><i class="lg-prev__act"></i></div><i class="lg-fade"></i><div aria-hidden="true" class="lg-next"><i></i><i></i><i></i></div></div><div class="pa-phone__island"></div></div></div></div></div></div></div></div></div></div>
+<div class="mf"><div class="mf-in"><div class="[word-break:break-word] content-stretch flex flex-col gap-[40px] items-start relative size-full" data-name="05 · How the brand shows up" data-node-id="13878:1940"><div aria-hidden="true" class="content-stretch flex flex-col gap-[8px] items-start overflow-clip relative shrink-0 w-full mf-head-off" data-name="Section header" data-node-id="13878:1941"><p class="font-['Halyard_Display:Medium'] leading-[30px] min-w-full not-italic relative shrink-0 text-[#222] text-[24px] w-[min-content]" data-node-id="13878:1943">How the brand shows up</p><p class="font-['Halyard_Text:Light'] leading-[24px] relative shrink-0 text-[#222] text-[15px] w-[640px]" data-node-id="13878:1944">Recommendations, not rules. Four elements carry the brand in motion: portal, text, gradient and logo.</p></div><div class="pa" data-name="How the brand shows up · tabs" id="brand-shows-up"><div class="pa-body"><div class="pa-side"><div aria-label="How the brand shows up" class="pa-tabs" role="group">
+<div class="pa-item">
+<button type="button" aria-controls="bs-tab-portal-panel" data-stage="bs-stage-portal" aria-expanded="true" class="pa-tab font-['Halyard_Text:Medium'] leading-[normal] not-italic text-[14px]" data-scene="portal" id="bs-tab-portal"><span class="pa-name">Portal</span></button>
+<div class="pa-panel" id="bs-tab-portal-panel"><div class="pa-clip">
+<div class="pa-info" data-for="bs-tab-portal"><p class="pa-desc font-['Halyard_Text:Light'] leading-[24px] text-[#222] text-[15px]">Built around experiences. The portal sits inside the scene and adds to it, never cutting it off.</p></div>
+</div></div>
+</div>
+<div class="pa-item">
+<button type="button" aria-controls="bs-tab-type-panel" data-stage="bs-stage-portal" aria-expanded="false" class="pa-tab font-['Halyard_Text:Medium'] leading-[normal] not-italic text-[14px]" data-scene="type" id="bs-tab-type"><span class="pa-name">Text</span></button>
+<div class="pa-panel" id="bs-tab-type-panel"><div class="pa-clip">
+<div class="pa-info" data-for="bs-tab-type"><p class="pa-desc font-['Halyard_Text:Light'] leading-[24px] text-[#222] text-[15px]">A fluid motion. Words flow in from left to right, one after another.</p></div>
+</div></div>
+</div>
+<div class="pa-item">
+<button type="button" aria-controls="bs-tab-gradient-panel" data-stage="bs-stage-gradient" aria-expanded="false" class="pa-tab font-['Halyard_Text:Medium'] leading-[normal] not-italic text-[14px]" id="bs-tab-gradient"><span class="pa-name">Gradient</span></button>
+<div class="pa-panel" id="bs-tab-gradient-panel"><div class="pa-clip">
+<div class="pa-info" data-for="bs-tab-gradient"><p class="pa-desc font-['Halyard_Text:Light'] leading-[24px] text-[#222] text-[15px]">Soft and magical. A calm, dreamy glow that makes everything it sits behind feel special.</p></div>
+</div></div>
+</div>
+<div class="pa-item">
+<button type="button" aria-controls="bs-tab-logo-panel" data-stage="bs-stage-logo" aria-expanded="false" class="pa-tab font-['Halyard_Text:Medium'] leading-[normal] not-italic text-[14px]" id="bs-tab-logo"><span class="pa-name">Logo</span></button>
+<div class="pa-panel" id="bs-tab-logo-panel"><div class="pa-clip">
+<div class="pa-info" data-for="bs-tab-logo"><p class="pa-desc font-['Halyard_Text:Light'] leading-[24px] text-[#222] text-[15px]">Our brand identity, made to be functional and magical at the same time.</p></div>
+</div></div>
+</div>
+</div>
+</div><div class="pa-media"><div aria-labelledby="bs-tab-portal" class="pa-stage" id="bs-stage-portal" role="region"><iframe class="fp-portal" loading="lazy" src="motion-page/portal-ripple.html?embed&amp;v=12" title="Portal as a motif: the portal opens behind the Golden Gate Bridge and sends out rings of light"></iframe><div class="pm-clip"><video aria-label="Portal: places close into the portal, then Experience the world, not the web" loop="" muted="" playsinline="" preload="metadata" src="motion-page/assets/figma/video/portal-motif.mp4?v=loop4k"></video></div></div><div aria-labelledby="bs-tab-gradient" class="pa-stage" hidden="" id="bs-stage-gradient" role="region"><video aria-label="The gradient in use: soft blobs of colour drifting over a purple base on an office video wall, behind the line Home to the world's best experiences." class="fp-fill fp-fill--cover gr-room" loop="" muted="" playsinline="" preload="metadata" src="motion-page/assets/figma/video/gradient-wall-display.mp4"></video></div><div aria-labelledby="bs-tab-logo" class="pa-stage" data-swap-host="" hidden="" id="bs-stage-logo" role="region"><div class="pa-scene lg-scene"><div class="pa-phone"><div class="pa-phone__screen"><video aria-label="The Headout logo animation playing in a LinkedIn post on a phone" class="lg-clip" loop="" muted="" playsinline="" preload="metadata" src="motion-page/assets/figma/video/logo-in-feed-placeholder.mp4"></video><div aria-hidden="true" class="lg-prev"><i class="lg-prev__media"></i><i class="lg-prev__act"></i></div><i class="lg-fade"></i><div aria-hidden="true" class="lg-next"><i></i><i></i><i></i></div></div><div class="pa-phone__island"></div></div></div></div></div></div></div></div></div></div>
 </section>
 <header class="bucket" id="bucket-6"><h2 class="bucket-t">Misuse</h2></header>
 <section class="section bucket-first" data-index="Misuse" data-layout="stacked" id="donts">
@@ -410,8 +445,8 @@
 </main>
 <!-- ─── Section index (desktop) ─── -->
 <nav aria-label="On this page" class="index">
-<div aria-hidden="true" class="index-rail"><span></span><span></span><span></span><span></span><span></span><span></span></div>
-<div class="index-pop"><a href="#overview">Two kinds of movement</a><a href="#principles">Principles</a><a href="#foundations">Foundations</a><a href="#product">Product interaction</a><a href="#brand">Brand motion</a><a href="#donts">Misuse</a></div>
+<div aria-hidden="true" class="index-rail"><span></span><span></span><span></span><span></span><span></span></div>
+<div class="index-pop"><a href="#overview">Two kinds of movement</a><a href="#principles">Principles</a><a href="#foundations">Foundations</a><a href="#bucket-4">In practice</a><a href="#donts">Misuse</a></div>
 </nav>
 <script>
 /* The motion page from headout-motion-page.vercel.app, inside our shell. Its "Edit assets" tool reads shared state from that
@@ -425,11 +460,11 @@ window.claude = { use: function (name) {
   return Promise.resolve(name === 'db' ? db : name === 'assets' ? { upload: function () { return Promise.reject(new Error('read-only')); }, delete: function () { return Promise.resolve(); } } : null); } };
 window.FP_SWITCH = [["14127:19219", "13944:1874", "13963:1873", "13963:1875", "motion-page/assets/figma/video/brand-instant.mp4?v=sharp", "14127-19219.png"], ["14106:18635", "14299:5430", "13963:1878", "13902:25297", "motion-page/assets/figma/video/brand-guide.mp4", "14106-18635.png"], ["14127:19221", "13902:25300", "13963:1883", "13902:25301", "motion-page/assets/figma/video/brand-simple.mp4", "14127-19221.png"], ["13944:1908", "13902:25304", "13963:1888", "13902:25305", "motion-page/assets/figma/video/brand-spark-phone.mp4?v=sharp", "13944-1908.png"]];
 </script>
-<script src="motion-page/js/motion-figma.js?v=1"></script>
+<script src="motion-page/js/motion-figma.js?v=2"></script>
 <script src="motion-page/vendor/rive.js?v=1"></script>
 <script src="motion-page/js/motion-figma-donts.js?v=1"></script>
 <script src="motion-page/js/motion-figma-swap.js?v=2"></script>
-<script src="motion-next.js?v=11"></script>
+<script src="motion-next.js?v=16"></script>
 <script defer="" src="logo.js?v=20261209a"></script>
 <script defer="" src="pages.js?v=20261210a"></script>
 
