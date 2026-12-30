@@ -74,7 +74,7 @@ window.glass=(()=>{
   const src=tex(0,0,'MIRRORED_REPEAT',true),spots=target(480,270,true),trails=target(960,540,false),near=target(160,90,false),maps=tex(0,0,'CLAMP_TO_EDGE',false);
   let lost=false,last=null,mapOf=-1;el.addEventListener('webglcontextlost',()=>lost=true);
   // motion maps arrive in packs beside the frames and are decoded a little ahead of the camera
-  const V='fd5edb31',flow=(()=>{let ix,at=0,busy=0;const got=[],asked=[],bits=new Map;
+  const V='68141f5b',flow=(()=>{let ix,at=0,busy=0;const got=[],asked=[],bits=new Map;
     const load=k=>{if(!ix||k<0||k>=ix.packs.length||asked[k])return;asked[k]=1;fetch('../assets/overview/tour/motion/'+String(k).padStart(3,'0')+'.bin?v='+V).then(r=>{if(!r.ok)throw r.status;return r.arrayBuffer()}).then(b=>{let o=0;ix.packs[k].forEach((l,n)=>{got[k*ix.size+n]=new Blob([b.slice(o,o+l)],{type:'image/webp'});o+=l});work()}).catch(()=>setTimeout(()=>{asked[k]=0},2000))};
     const work=()=>{for(const[i,m]of bits)if(Math.abs(i-at)>40){m.close?.();bits.delete(i)}
       for(let k=0;k<=24&&busy<3;k++)for(const i of[at+k,at-k])if(got[i]&&!bits.has(i)&&busy<3){busy++;bits.set(i,{});createImageBitmap(got[i],{colorSpaceConversion:'none',premultiplyAlpha:'none'}).then(m=>bits.set(i,m),()=>bits.delete(i)).finally(()=>{busy--;work()})}};
