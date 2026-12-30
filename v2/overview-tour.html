@@ -57,21 +57,28 @@ const F=(()=>{const FILM={"hd":{"v":"7b016978","codec":"avc1.640032","w":1920,"h
       for(let k=f*s.per;k<Math.min(LAST+1,(f+1)*s.per);k++){const l=s.packs[k].reduce((a,b)=>a+b,0);s.raw[k]=new Uint8Array(b,o,l);o+=l}})
       .catch(e=>e?.name==='AbortError'?void(s.asked[f]=0):new Promise(r=>setTimeout(()=>{s.asked[f]=0;r()},2000))).finally(()=>{going.delete(id);decode();pump()})}
   // nearest file not asked for yet, looking the way the camera is going first
-  function pick(s,ahead,back){const m=Math.floor(at()/s.per),z=Math.floor(LAST/s.per),ok=p=>p>=0&&p<=z&&!s.asked[p];for(let k=0;k<=Math.max(ahead,back);k++){if(k<=ahead&&ok(m+dir*k))return m+dir*k;if(k<=back&&ok(m-dir*k))return m-dir*k}return-1}
+  function pick(s,ahead,back,from=0){const m=Math.floor(at()/s.per),z=Math.floor(LAST/s.per),ok=p=>p>=0&&p<=z&&!s.asked[p];for(let k=from;k<=Math.max(ahead,back);k++){if(k<=ahead&&ok(m+dir*k))return m+dir*k;if(k<=back&&ok(m-dir*k))return m-dir*k}return-1}
   const covered=p=>{for(let k=p*low.per;k<Math.min(LAST+1,(p+1)*low.per);k++)if(!full.raw[k])return false;return true};
+  // what is loaded ahead of the camera without a gap, sharp or light, in frames
+  const buffer=()=>{let k=at(),n=0;while(k>=0&&k<=LAST&&(full.raw[k]||low.raw[k])&&n<400){k+=dir;n+=Z}return k<0||k>LAST?400:n};
+  let moved=0,rest;
   function pump(){if(!on)return;let p,n=0,l=0;const m=Math.floor(at()/full.per),here=!!full.raw[at()],all=here&&full.n==='hd'; // until the frames right here are in, nothing far away is fetched
-    for(const g of going.values()){if(g.s===low){l++;continue}const d=(g.f-m)*dir;if(!here&&(d<-BACK||d>AHEAD))g.stop.abort();else n++} // the camera has jumped away: stop fetching it. Same limits as the picking below, or the two would undo each other for ever
-    // the stand-in, only where the sharp frames are not in yet: here first, then the next stretch
-    const q=Math.floor(at()/low.per);for(let k=0;k<3&&l<(full.raw[at()]?1:2);k++){const f=q+dir*k;if(f>=0&&f*low.per<=LAST&&!low.asked[f]&&!covered(f)){get(low,f);l++}}
+    const buf=buffer(),moving=performance.now()-moved<250,short=buf<(moving?160:320);          // short: the network is falling behind the visitor
+    for(const g of going.values()){if(g.s===low){l++;continue}const d=(g.f-m)*dir;
+      if(!here&&(d<-BACK||d>AHEAD)||short&&moving&&d<0)g.stop.abort();else n++}                // the camera has left these behind: stop fetching them. Same limits as the picking below, or the two would undo each other for ever
+    // the light copy, only where the sharp frames are not in yet: here first, then the next stretch. When the network falls behind it goes first
+    const q=Math.floor(at()/low.per);for(let k=0;k<10&&l<(short?4:here?1:2);k++){const f=q+dir*k;if(f>=0&&f*low.per<=LAST&&!low.asked[f]&&!covered(f)){get(low,f);l++}}
     // the opening stretch is in: fetch a little of the film round every stop, and its still, so a jump from the menu lands at once
-    if(full.raw.reduce((a,r)=>a+(r?1:0),0)>=16){window.stopsAhead?.();for(const h of HERO){const f=Math.floor(h/Z/low.per);if(l<2&&!low.asked[f]&&!covered(f)){get(low,f);l++}}}
-    // sharp frames never stop loading on a big screen: the next stretch first, then the rest of the film. Phones stay near the camera
-    while(n<MOST&&(p=pick(full,all?999:AHEAD,BACK))>=0){get(full,p);n++}
-    if(all)while(n<4&&(p=pick(full,999,999))>=0){get(full,p);n++}}
+    if(!short&&full.raw.reduce((a,r)=>a+(r?1:0),0)>=16){window.stopsAhead?.();for(const h of HERO){const f=Math.floor(h/Z/low.per);if(l<2&&!low.asked[f]&&!covered(f)){get(low,f);l++}}}
+    // sharp frames never stop loading on a big screen: the next stretch first, then the rest of the film. Phones stay near the camera.
+    // Falling behind on the move: only two at a time, and far enough ahead that they are in before the visitor gets there
+    const most=short&&low.raw.some(Boolean)?(moving||buf>=80?2:4):MOST,skip=short&&moving?3:0;
+    while(n<most&&(p=pick(full,all?999:AHEAD,skip?-1:BACK,skip))>=0){get(full,p);n++}
+    if(all&&!skip)while(n<4&&(p=pick(full,999,999))>=0){get(full,p);n++}}
   const can=h=>VideoDecoder.isConfigSupported({codec:FILM.hd.codec,codedWidth:1920,codedHeight:1080,hardwareAcceleration:h}).then(r=>r.supported,()=>false);
   (async()=>{if(!window.VideoDecoder)return;const chip=await can('prefer-hardware');if(!chip&&!await can('no-preference'))return location.replace('overview.html');
     full=set(ASK==='hd'||ASK==='sd'?ASK:chip&&Math.min(screen.width,screen.height)>=700&&!navigator.connection?.saveData?'hd':'sd');on=true;pump()})();
-  return{get:i=>bits[i],at(i){if(i===c)return;dir=i>c?1:-1;c=i;decode();pump()},ready:i=>!!bits[i],sharp:i=>!!sharp[i],
+  return{get:i=>bits[i],at(i){if(i===c)return;dir=i>c?1:-1;c=i;moved=performance.now();clearTimeout(rest);rest=setTimeout(pump,300);decode();pump()},ready:i=>!!bits[i],sharp:i=>!!sharp[i],
     near(i){if(bits[i]||st===1)return bits[i]?i:-1;for(let k=1;k<=st;k++){if(bits[i-k])return i-k;if(bits[i+k])return i+k}return-1},
     aim(t){const L=Math.abs(t-c),n=L>130?8:L>60?4:L>24?2:1;if(n!==st){st=n;decode()}},
     stats:()=>({set:full?.n,fetched:full?.raw.filter(Boolean).length,soft:low.raw.filter(Boolean).length,of:LAST+1,MB:[full,low].flatMap(s=>s?.raw||[]).filter(Boolean).reduce((a,b)=>a+b.length,0)/1e6,unpacked:Object.keys(bits).length,sharp:Object.values(sharp).filter(Boolean).length,fails,st,c})}})();
