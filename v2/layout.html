@@ -15,12 +15,13 @@
 <link href="logo-fluid-base.css?v=20261203g" rel="stylesheet"/>
 <link href="logo-fluid.css?v=20261221a" rel="stylesheet"/>
 <link href="pages.css?v=20261210z" rel="stylesheet"/>
+<link href="drawers.css?v=2" rel="stylesheet"/>
 <link href="portal-shapes.css?v=20261221i" rel="stylesheet"/>
 <link href="forward.css?v=20261208b" rel="stylesheet"/>
 <link href="next-up.css?v=20261210a" rel="stylesheet"/>
 <link href="structure.css?v=1" rel="stylesheet"/>
 <link href="menu-forward.css?v=6" rel="stylesheet"/>
-<link href="tray.css?v=2" rel="stylesheet"/>
+<link href="tray.css?v=3" rel="stylesheet"/>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -131,25 +132,26 @@
 </section>
 <!-- Portal application · Stacked (two usages) -->
 <section class="section" data-index="Portals" data-index-of="portals" data-layout="stacked" id="portal-adaptation">
-<div class="styles adapt-styles">
+<div class="styles adapt-styles has-dw">
 <div class="styles-controls">
 <div class="section-head"><div class="copy">
 <h2 class="h2">Adaptation</h2>
 <p class="body">A portal can change shape to suit the format. Rotate it, stretch it or crop it, as long as it still reads as a portal.</p>
 </div></div>
-<div aria-label="Portal adaptation" aria-orientation="vertical" class="adapt-options" role="tablist">
-<button aria-controls="adapt-panel" aria-selected="true" data-rule="The shape as it is drawn. Start here: it suits most formats and needs no adjusting." data-shape="Default" data-used="Used in: social posts, app tiles, cards" role="tab" type="button">Default</button>
-<button aria-controls="adapt-panel" aria-selected="false" data-rule="Turn the shape when the subject needs the opening on another side. Rotate in quarter turns so it still sits square on the grid." data-shape="Rotated" data-used="Used in: posters, covers, social posts" role="tab" tabindex="-1" type="button">Rotated</button>
-<button aria-controls="adapt-panel" aria-selected="false" data-rule="For wide formats. Cut the shape in half and pull the halves apart: the corners and curves stay as drawn, only the straight edges grow." data-shape="Stretched horizontally" data-used="Used in: web banners, billboards, headers" role="tab" tabindex="-1" type="button">Stretched wide</button>
-<button aria-controls="adapt-panel" aria-selected="false" data-rule="For tall formats. The same rule, top to bottom: keep the corners and curves, lengthen the straight edges." data-shape="Stretched vertically" data-used="Used in: stories, posters, phone screens" role="tab" tabindex="-1" type="button">Stretched tall</button>
-<button aria-controls="adapt-panel" aria-selected="false" data-rule="Let the shape run off an edge when space is tight. Keep enough of it in frame that it still reads as a portal." data-shape="Cropped" data-used="Used in: tight banners, thumbnails" role="tab" tabindex="-1" type="button">Cropped</button>
+<div aria-label="Portal adaptation" class="dw" data-hold="5000" role="group">
+<div class="dw-item is-open"><button aria-controls="adapt-default-copy" aria-expanded="true" class="dw-tab" id="adapt-default" type="button">Default</button>
+<div class="dw-panel" id="adapt-default-copy"><div class="dw-clip"><div class="dw-copy"><p class="body">The shape as it is drawn. Start here: it suits most formats and needs no adjusting.</p><p class="st-used">Used in: social posts, app tiles, cards</p></div></div></div></div>
+<div class="dw-item"><button aria-controls="adapt-rotated-copy" aria-expanded="false" class="dw-tab" id="adapt-rotated" type="button">Rotated</button>
+<div class="dw-panel" id="adapt-rotated-copy"><div class="dw-clip"><div class="dw-copy"><p class="body">Turn the shape when the subject needs the opening on another side. Rotate in quarter turns so it still sits square on the grid.</p><p class="st-used">Used in: posters, covers, social posts</p></div></div></div></div>
+<div class="dw-item"><button aria-controls="adapt-stretched-wide-copy" aria-expanded="false" class="dw-tab" id="adapt-stretched-wide" type="button">Stretched wide</button>
+<div class="dw-panel" id="adapt-stretched-wide-copy"><div class="dw-clip"><div class="dw-copy"><p class="body">For wide formats. Cut the shape in half and pull the halves apart: the corners and curves stay as drawn, only the straight edges grow.</p><p class="st-used">Used in: web banners, billboards, headers</p></div></div></div></div>
+<div class="dw-item"><button aria-controls="adapt-stretched-tall-copy" aria-expanded="false" class="dw-tab" id="adapt-stretched-tall" type="button">Stretched tall</button>
+<div class="dw-panel" id="adapt-stretched-tall-copy"><div class="dw-clip"><div class="dw-copy"><p class="body">For tall formats. The same rule, top to bottom: keep the corners and curves, lengthen the straight edges.</p><p class="st-used">Used in: stories, posters, phone screens</p></div></div></div></div>
+<div class="dw-item"><button aria-controls="adapt-cropped-copy" aria-expanded="false" class="dw-tab" id="adapt-cropped" type="button">Cropped</button>
+<div class="dw-panel" id="adapt-cropped-copy"><div class="dw-clip"><div class="dw-copy"><p class="body">Let the shape run off an edge when space is tight. Keep enough of it in frame that it still reads as a portal.</p><p class="st-used">Used in: tight banners, thumbnails</p></div></div></div></div>
 </div>
-<div aria-live="polite" class="styles-rule" id="adapt-panel" role="tabpanel">
-<p class="body adapt-rule">The shape as it is drawn. Start here: it suits most formats and needs no adjusting.</p>
-<p class="st-used adapt-used">Used in: social posts, app tiles, cards</p>
 </div>
-</div>
-<div class="media styles-preview"><img alt="Default portal in use" id="adapt-img" src="../assets/layout/adapt-square.jpg"/></div>
+<div class="media styles-preview dw-stage"><img alt="Default portal in use" class="is-on" data-pane="0" src="../assets/layout/adapt-square.jpg"/><img alt="Rotated portal in use" data-pane="1" loading="lazy" src="../assets/layout/adapt-rotated.jpg"/><img alt="Stretched horizontally portal in use" data-pane="2" loading="lazy" src="../assets/layout/adapt-stretched-horizontal.jpg"/><img alt="Stretched vertically portal in use" data-pane="3" loading="lazy" src="../assets/layout/adapt-stretched-vertical.jpg"/><img alt="Cropped portal in use" data-pane="4" loading="lazy" src="../assets/layout/adapt-cropped.jpg"/></div>
 </div>
 </section>
 <header class="bucket" id="bucket-3"><h2 class="bucket-t">Building with portals</h2></header>
@@ -208,6 +210,7 @@
 </main>
 <script defer="" src="logo.js?v=20261209a"></script>
 <script defer="" src="pages.js?v=20261209b"></script>
+<script defer="" src="drawers.js?v=1"></script>
 <script defer="" src="portal-shapes.js?v=20261221i"></script>
 <script defer="" src="forward.js?v=20261208e"></script>
 <script defer="" src="next-up.js?v=20261229a"></script>

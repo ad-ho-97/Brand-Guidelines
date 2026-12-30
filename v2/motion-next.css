@@ -222,3 +222,17 @@ html.x-buckets .bucket:has(+ .section.has-side-head) { display: none; }
 .pa-eye > span > i { padding-bottom: calc(var(--space-4) / var(--z)); }
 .pa-info { padding-bottom: calc(var(--space-16) / var(--z)); }
 @media (max-width: 860px) { #product.has-side-head { padding-top: 24px; } #brand.has-side-head { padding-top: 48px; } .pa-side.has-head .pa-head-in + .pa-tabs { margin-top: 0; } }
+
+/* The principle each pattern serves, small, on the screen itself: bottom left, clear of the phone, with its number, and a link up to it.
+   The drawers keep it for screen readers only. */
+#product .pa-eye { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.pa-principle { --e: calc(16px / var(--mfz, 1)); --px: calc(1px / var(--mfz, 1)); position: absolute; z-index: 5; left: var(--e); bottom: var(--e); }
+.pa-principle a { position: absolute; left: 0; bottom: 0; width: max-content; max-width: calc(24cqw - var(--e) * 1.6); opacity: 0; visibility: hidden; text-decoration: none; color: #222;
+  font-family: 'Halyard Text', 'Halyard Text:Medium', sans-serif; font-weight: 500; font-size: calc(13 * var(--px)); line-height: 1.35; transition: opacity .2s ease, visibility 0s .2s; }
+.pa-principle small { display: block; margin-bottom: calc(2 * var(--px)); font-weight: 400; font-size: calc(11 * var(--px)); letter-spacing: .08em; text-transform: uppercase; color: #6b6b6b; }
+.pa-principle a:hover, .pa-principle a:focus-visible { text-decoration: underline; text-underline-offset: .2em; } .pa-principle a:focus-visible { outline: 2px solid #8000ff; outline-offset: 3px; border-radius: 2px; }
+[data-state="press"] .pa-principle [data-for="press"], [data-state="nav"] .pa-principle [data-for="nav"], [data-state="load"] .pa-principle [data-for="load"], [data-state="reveal"] .pa-principle [data-for="reveal"] { opacity: 1; visibility: visible; transition: opacity .3s ease .2s; }
+@media (max-width: 860px) { .pa-principle { --e: 10px; --px: .9px; } .pa-principle small { letter-spacing: .04em; } }      /* phones do not zoom this block */
+#principles .st-copy { scroll-margin-top: 30vh; }      /* the link lands where that principle is the one on stage */
+@media (max-width: 860px) { #principles .st-copy { scroll-margin-top: 130px; } }
+@media (prefers-reduced-motion: reduce) { .pa-principle a { transition: none !important; } }

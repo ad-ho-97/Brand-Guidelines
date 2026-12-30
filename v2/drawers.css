@@ -1,0 +1,38 @@
+/* Drawer lists: Layout › Adaptation, Iconography › Styles, Photography › The five kinds. The same look as Motion › In practice
+   (.pa-tabs in motion-next.css): names in a column, the open one shows its copy, and a line under it fills until the next one opens.
+   Script: drawers.js. Each .dw-item goes with the [data-pane] of the same place in the picture beside it. */
+.styles.has-dw { align-items: stretch; }
+.has-dw > .styles-controls { display: flex; flex-direction: column; gap: var(--space-32); }
+.has-dw > .styles-preview { position: relative; align-self: flex-start; }
+.has-dw .section-head + .dw { margin-top: auto; }                    /* under a heading, the list stands on the picture's bottom edge */
+.dw { --ease: cubic-bezier(.23, 1, .32, 1); --size: clamp(15px, calc(15 * var(--t)), 18px); width: 100%; }
+.dw-item { position: relative; border-bottom: 1px solid rgb(0 0 0 / .1); }
+.dw-item::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; z-index: 1; height: 2px; background: #222; transform: scaleX(var(--p, 0)); transform-origin: left; opacity: 0; pointer-events: none; }
+.dw.is-timed .dw-item.is-open::after { opacity: 1; }
+.dw-tab { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 44px; margin: 0; padding: var(--space-12) 0; border: 0; background: none; cursor: pointer; text-align: left;
+  font-family: var(--ht, 'Halyard Text', sans-serif); font-weight: 500; font-size: var(--size); line-height: 1.35; color: #6b6b6b; }
+.dw-tab::after { content: ""; flex: none; width: 7px; height: 7px; margin-right: 3px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); }
+.dw-item.is-open .dw-tab { min-height: 0; padding-bottom: var(--space-4); color: #222; cursor: default; }
+.dw-item.is-open .dw-tab::after { visibility: hidden; }               /* one is always open, so there is nothing to close */
+@media (hover: hover) and (pointer: fine) { .dw-tab:hover { color: #222; } }
+.dw-tab:focus-visible { outline: 2px solid #8000ff; outline-offset: 2px; }
+.dw-panel { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .24s var(--ease), visibility 0s .24s; }
+.dw-item.is-open .dw-panel { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows .24s var(--ease); }
+.dw-clip { min-height: 0; overflow: hidden; }
+.dw-copy { box-sizing: border-box; min-height: var(--tall, 0); padding: 0 calc(16 * var(--u)) var(--space-16) 0; opacity: 0; transition: opacity .15s ease; }      /* --tall: the longest of them, so the list keeps its height */
+.dw-item.is-open .dw-copy { opacity: 1; transition: opacity .2s ease .05s; }
+.dw-copy .body { margin: 0; font-size: var(--size); line-height: 1.6; color: #555; }
+.dw-copy .st-used { margin-top: var(--space-8); }
+
+/* the pictures lie on one another and change with a short fade; the photo carousels keep their own way of switching */
+.dw-stage > [data-pane]:not(.mcar) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; opacity: 0; transition: opacity .3s ease; }
+.dw-stage > [data-pane]:not(.mcar).is-on { z-index: 1; opacity: 1; }
+
+/* phones: heading, picture, then the list, as on Motion */
+@media (max-width: 860px) {
+  .styles.has-dw > .styles-controls { display: contents; }
+  .has-dw > .styles-controls > .dw { order: 3; margin-top: 0; }
+  .has-dw > .styles-preview { align-self: stretch; }
+  .dw-copy { min-height: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .dw-panel, .dw-item.is-open .dw-panel, .dw-copy, .dw-item.is-open .dw-copy, .dw-stage > [data-pane]:not(.mcar) { transition: none; } }

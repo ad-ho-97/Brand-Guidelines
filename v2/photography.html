@@ -15,11 +15,12 @@
 <link href="logo-fluid-base.css?v=20261203g" rel="stylesheet"/>
 <link href="logo-fluid.css?v=20261221a" rel="stylesheet"/>
 <link href="pages.css?v=20261210z" rel="stylesheet"/>
+<link href="drawers.css?v=2" rel="stylesheet"/>
 <link href="structure.css?v=1" rel="stylesheet"/>
 <link href="forward.css?v=20261208b" rel="stylesheet"/>
 <link href="next-up.css?v=20261210a" rel="stylesheet"/>
 <link href="menu-forward.css?v=6" rel="stylesheet"/>
-<link href="tray.css?v=2" rel="stylesheet"/>
+<link href="tray.css?v=3" rel="stylesheet"/>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -92,21 +93,22 @@
 
 <p class="body">Each kind has its own job. Know which one you’re choosing before you judge it. Pick a kind to see where it lives and the photos that fit.</p>
 </div></div>
-<div class="styles kinds">
+<div class="styles kinds has-dw">
 <div class="styles-controls">
-<div aria-label="Kind of photo" aria-orientation="vertical" class="styles-tabs" role="tablist">
-<button aria-controls="st-panel" aria-selected="true" data-ph="Brand hero · homepage hero banner" data-rule="Moments we shoot or select ourselves. People in the middle of an experience, at its best." data-used="Used in: Homepage, campaigns, PR, co-branding" id="st-hero" role="tab" type="button">Brand hero</button>
-<button aria-controls="st-panel" aria-selected="false" data-ph="Experience · example placement" data-rule="Placeholder copy · what an experience photo is for." data-used="Used in: placeholder" id="st-experience" role="tab" tabindex="-1" type="button">Experience</button>
-<button aria-controls="st-panel" aria-selected="false" data-ph="Place · example placement" data-rule="Placeholder copy · what a place photo is for." data-used="Used in: placeholder" id="st-place" role="tab" tabindex="-1" type="button">Place</button>
-<button aria-controls="st-panel" aria-selected="false" data-ph="Guest · example placement" data-rule="Placeholder copy · what a guest photo is for." data-used="Used in: placeholder" id="st-guest" role="tab" tabindex="-1" type="button">Guest</button>
-<button aria-controls="st-panel" aria-selected="false" data-ph="People of Headout · example placement" data-rule="Placeholder copy · what a People of Headout photo is for." data-used="Used in: placeholder" id="st-people" role="tab" tabindex="-1" type="button">People of Headout</button>
+<div aria-label="Kind of photo" class="dw" role="group">
+<div class="dw-item is-open"><button aria-controls="st-hero-copy" aria-expanded="true" class="dw-tab" id="st-hero" type="button">Brand hero</button>
+<div class="dw-panel" id="st-hero-copy"><div class="dw-clip"><div class="dw-copy"><p class="body">The photo that stops someone mid-scroll. People in the thick of an experience, at its very best. We shoot these ourselves or hand-pick every one.</p><p class="st-used">Used in: homepage, campaigns, PR, co-branding</p></div></div></div></div>
+<div class="dw-item"><button aria-controls="st-experience-copy" aria-expanded="false" class="dw-tab" id="st-experience" type="button">Experience</button>
+<div class="dw-panel" id="st-experience-copy"><div class="dw-clip"><div class="dw-copy"><p class="body">The part people came for: face to face with a masterpiece, flat out across the water. Put the viewer right in the middle of it, so they can picture themselves there.</p><p class="st-used">Used in: campaigns, experience pages, ads</p></div></div></div></div>
+<div class="dw-item"><button aria-controls="st-place-copy" aria-expanded="false" class="dw-tab" id="st-place" type="button">Place</button>
+<div class="dw-panel" id="st-place-copy"><div class="dw-clip"><div class="dw-copy"><p class="body">The landmark on its best day. No people, just the place, in light that makes you want to book the flight. One glance should tell you where in the world you are.</p><p class="st-used">Used in: app, city pages, attraction lists</p></div></div></div></div>
+<div class="dw-item"><button aria-controls="st-guest-copy" aria-expanded="false" class="dw-tab" id="st-guest" type="button">Guest</button>
+<div class="dw-panel" id="st-guest-copy"><div class="dw-clip"><div class="dw-copy"><p class="body">Taken by the people who were there. Selfies, squints and windswept hair are all welcome. Nothing we shoot is better proof that the day was as good as it looked.</p><p class="st-used">Used in: reviews, social posts, guest stories</p></div></div></div></div>
+<div class="dw-item"><button aria-controls="st-people-copy" aria-expanded="false" class="dw-tab" id="st-people" type="button">People of Headout</button>
+<div class="dw-panel" id="st-people-copy"><div class="dw-clip"><div class="dw-copy"><p class="body">Our own team, being themselves. Mid-laugh, mid-game, halfway through a hug. If it could pass for a corporate headshot, keep looking.</p><p class="st-used">Used in: careers page, LinkedIn, culture stories</p></div></div></div></div>
 </div>
-<div aria-labelledby="st-hero" class="styles-rule" id="st-panel" role="tabpanel">
-<p class="body st-rule">Moments we shoot or select ourselves. People in the middle of an experience, at its best.</p>
-<p class="st-used">Used in: Homepage, campaigns, PR, co-branding</p>
 </div>
-</div>
-<div class="media styles-preview" id="st-media">
+<div class="media styles-preview dw-stage" id="st-media">
 <div aria-label="Brand hero: where it lives and photos that fit" class="mcar" data-auto="3500" data-pane="0">
 <video aria-label="Brand hero photography on the Headout homepage" loop="" muted="" playsinline="" preload="metadata"><source src="../assets/photography/kinds/brand-hero-mock.mp4" type="video/mp4"/></video>
 <img alt="Brand hero photo 1" loading="lazy" src="../assets/photography/kinds/brand-hero-1.jpg"/>
@@ -208,6 +210,7 @@
 </main>
 <script defer="" src="logo.js?v=20261209a"></script>
 <script defer="" src="pages.js?v=20261210a"></script>
+<script defer="" src="drawers.js?v=1"></script>
 
 <script defer="" src="structure.js?v=1"></script>
 <script defer="" src="forward.js?v=20261208e"></script>

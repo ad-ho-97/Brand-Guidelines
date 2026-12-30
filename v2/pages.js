@@ -8,12 +8,12 @@
   /* ─── Media carousels ─── */
   var CAROUSELS = {
     alignment: [
-      { type: 'image', src: T + 'alignment-5.jpg', alt: 'Left-aligned headline and body copy' },
+      { type: 'image', src: T + 'alignment-1.jpg', alt: 'Two Headout YouTube channel banners with left-aligned headlines' },
       { type: 'image', src: T + 'alignment-3.jpg', alt: 'Alignment example' },
-      { type: 'image', src: T + 'alignment-1.jpg', alt: 'Alignment example' },
       { type: 'image', src: T + 'alignment-4.jpg', alt: 'Alignment example' },
       { type: 'image', src: T + 'alignment-2.jpg', alt: 'Alignment example' },
-      { type: 'image', src: T + 'alignment-6.jpg?v=2', alt: 'A presentation slide on stage with a left-aligned headline and body copy' }
+      { type: 'image', src: T + 'alignment-6.jpg?v=2', alt: 'A presentation slide on stage with a left-aligned headline and body copy' },
+      { type: 'image', src: T + 'alignment-5.jpg', alt: 'A Headout notification with a left-aligned title and message' }
     ]
   };
 

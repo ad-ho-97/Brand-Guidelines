@@ -15,11 +15,12 @@
 <link href="logo-fluid-base.css?v=20261203g" rel="stylesheet"/>
 <link href="logo-fluid.css?v=20261221a" rel="stylesheet"/>
 <link href="pages.css?v=20261210z" rel="stylesheet"/>
+<link href="drawers.css?v=2" rel="stylesheet"/>
 <link href="structure.css?v=1" rel="stylesheet"/>
 <link href="forward.css?v=20261208b" rel="stylesheet"/>
 <link href="next-up.css?v=20261210a" rel="stylesheet"/>
 <link href="menu-forward.css?v=6" rel="stylesheet"/>
-<link href="tray.css?v=2" rel="stylesheet"/>
+<link href="tray.css?v=3" rel="stylesheet"/>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -96,23 +97,22 @@
 </section>
 <!-- Icon styles · Stacked (tabs) -->
 <section class="section" data-index="Foundation" data-index-of="specs" data-layout="stacked" id="icon-styles">
-<div class="styles has-head">
+<div class="styles has-head has-dw">
 <div class="styles-controls">
 <div class="section-head"><div class="copy">
 <h2 class="h2">Styles</h2>
 <p class="body">We use three styles. Each has one job, so choose by what the icon needs to do. Select a style to see its rule and an example.</p>
 </div></div>
-<div aria-label="Icon style" aria-orientation="vertical" class="styles-tabs" role="tablist">
-<button aria-controls="st-panel" aria-selected="true" id="st-stroke" role="tab" type="button">Stroke</button>
-<button aria-controls="st-panel" aria-selected="false" id="st-filled" role="tab" tabindex="-1" type="button">Filled</button>
-<button aria-controls="st-panel" aria-selected="false" id="st-mixed" role="tab" tabindex="-1" type="button">Mixed</button>
+<div aria-label="Icon style" class="dw" role="group">
+<div class="dw-item is-open"><button aria-controls="st-stroke-copy" aria-expanded="true" class="dw-tab" id="st-stroke" type="button">Stroke</button>
+<div class="dw-panel" id="st-stroke-copy"><div class="dw-clip"><div class="dw-copy"><p class="body">Our default, and the one you'll use most. Line icons work anywhere an icon simply needs to say what something is: navigation, actions, lists, inputs and labels. They stay light and let the content lead.</p><p class="st-used">Used in: navbar, lists, inputs, buttons</p></div></div></div></div>
+<div class="dw-item"><button aria-controls="st-filled-copy" aria-expanded="false" class="dw-tab" id="st-filled" type="button">Filled</button>
+<div class="dw-panel" id="st-filled-copy"><div class="dw-clip"><div class="dw-copy"><p class="body">The same icon with more weight. Use it to show that something is active or selected, like the current tab in the navbar. Every filled icon has a stroke twin, so switching between the two reads as a change of state.</p><p class="st-used">Used in: active tabs, selected states, small badges</p></div></div></div></div>
+<div class="dw-item"><button aria-controls="st-mixed-copy" aria-expanded="false" class="dw-tab" id="st-mixed" type="button">Mixed</button>
+<div class="dw-panel" id="st-mixed-copy"><div class="dw-clip"><div class="dw-copy"><p class="body">Stroke icons with a colour accent, and fully coloured icons. Use them as expression where there is no photo or illustration to carry the message, such as value props and trust strips. Keep the accent to one small detail and stay within the brand palette.</p><p class="st-used">Used in: value props, trust strips, descriptor rows, banners</p></div></div></div></div>
 </div>
-<div aria-labelledby="st-stroke" class="styles-rule" id="st-panel" role="tabpanel">
-<p class="body st-rule">Our default, and the one you'll use most. Line icons work anywhere an icon simply needs to say what something is: navigation, actions, lists, inputs and labels. They stay light and let the content lead.</p>
-<p class="st-used">Used in: navbar, lists, inputs, buttons</p>
 </div>
-</div>
-<div class="media styles-preview" id="st-media"><video aria-label="Stroke icons in use" autoplay="" loop="" muted="" playsinline="" preload="metadata"><source src="../assets/iconography/style-stroke.mp4" type="video/mp4"/></video></div>
+<div class="media styles-preview dw-stage" id="st-media"><video aria-label="Stroke icons in use" data-pane="0" muted="" playsinline="" preload="auto" src="../assets/iconography/style-stroke.mp4"></video><video aria-label="Filled icons in use: the active tab in the navbar" data-pane="1" muted="" playsinline="" preload="metadata" src="../assets/iconography/style-filled.mp4?v=2"></video><video aria-label="Mixed icons in use: value props" data-pane="2" muted="" playsinline="" preload="metadata" src="../assets/iconography/style-mixed.mp4"></video></div>
 </div>
 </section>
 <!-- Icons in context · Stacked (two sub-sections) -->
@@ -188,6 +188,7 @@
 </main>
 <script defer="" src="logo.js?v=20261209a"></script>
 <script defer="" src="pages.js?v=20261210a"></script>
+<script defer="" src="drawers.js?v=1"></script>
 
 <script defer="" src="structure.js?v=1"></script>
 <script defer="" src="forward.js?v=20261208e"></script>

@@ -636,6 +636,9 @@ html.story-fly .story-land > span { opacity: var(--land, 0); }
 /* Narrow: the pairing name moves above its specimens, which get the full width */
 @container (max-width: 560px) {
   .hz-group, .hz-group + .hz-group { --p: .17cqw; grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 28px 4px; margin: 0 16px; }
+  /* the longest line runs 10.4 times its own size: it takes the card's width less its margins (40) and its label (54), so the label always fits beside it */
+  .hz-size li:nth-child(n) p { font-size: calc(min(8.84cqw, (100cqw - 94px) / 10.4) * var(--s, 1)); }
+  .hz-size li:nth-child(2) p { --s: .77; } .hz-size li:nth-child(3) p { --s: .615; } .hz-size li:nth-child(4) p { --s: .49; }
 }
 /* Mid-size screens: beside the copy the card would be too small to read, so it stacks below it */
 @media (min-width: 861px) and (max-width: 1180px) { .section#hierarchy[data-layout="split"] { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-32); } }
@@ -841,4 +844,11 @@ html.story-fly .story-land > span { opacity: var(--land, 0); }
 @media (max-width: 860px) {
   #what-all-five-follow .grid { row-gap: var(--space-48); }
   #not-headout .grid { row-gap: var(--space-40); }
+}
+
+/* Typography › Alignment: the note stands at the foot of the left column, level with the bottom of the picture; on phones it stays under the picture */
+@media (min-width: 861px) {
+  #alignment { grid-template-rows: auto 1fr; row-gap: var(--space-24); }
+  #alignment > .section-head { grid-area: 1 / 1; } #alignment > .media { grid-area: 1 / 2 / 3 / 3; }
+  #alignment > .media-caption { grid-area: 2 / 1; align-self: end; margin: 0; max-width: var(--copy-split); }
 }
