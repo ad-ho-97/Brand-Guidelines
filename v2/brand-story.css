@@ -1,0 +1,119 @@
+/* Brand story (29 Dec). Five parts:
+   1 the opening: a guest among living jellyfish (brand-story-jelly.js), with the deep blue of the water carried on behind the words.
+   2 "What we believe": scrolling, our gradients flood up over the jellyfish and carry the section, words left and photograph right.
+   3 "How we bring it all to life": the guide's own section with three cards, straight after the gradient, which fades to white at its foot.
+   4 "Head out (verb)": on a soft sand yellow, an upright picture, the name to its left and the meaning to its right (after dwell.au); the caravan walks through the frame.
+   5 the close: walkers, mountains and sky are three separate layers, moving with the scroll and with the cursor.
+   Earlier versions are in the _backup-v6-* folders. The sidebar is untouched, except that it names section 2. */
+html.s6-page, html.s6-page body, html.s6-page .main { background: #fff; }
+html.s6-page .index { display: none; }
+html.s6-page body > p[role="status"] { top: 0; }   /* the hidden announcer sat under the page and left a 1px line below the closing picture */
+.s6 { --ink: #1c1c1c; --soft: rgb(20 16 28 / .74); position: relative; color: var(--ink); font-family: var(--hd, 'Halyard Display', sans-serif); }
+.s6 h1, .s6 h2, .s6 p { margin: 0; }
+.s6-h { font-weight: 500; letter-spacing: -0.03em; line-height: 1.02; }
+.s6-p { font: 400 clamp(16px, min(1.5cqw, 2.6svh), 22px)/1.5 var(--ht, 'Halyard Text', sans-serif); color: var(--soft); text-wrap: pretty; }
+.s6-mark { position: absolute; left: 0; width: 1px; pointer-events: none; }
+.s6-pin { position: sticky; top: 0; height: 100svh; overflow: hidden; container-type: inline-size; }
+.s6-pin > * { position: absolute; }
+
+/* words come into focus one after another */
+.s6-js .s6-w { display: inline-block; opacity: 0; filter: blur(14px); transform: translateY(.16em); transition: opacity 350ms ease, filter 350ms ease, transform 350ms ease; }
+.s6-js .is-on .s6-w { opacity: 1; filter: none; transform: none; transition: opacity 1000ms ease, filter 1100ms ease, transform 1300ms cubic-bezier(.16, 1, .3, 1); transition-delay: calc(var(--i) * 65ms); }
+.s6-js .s6-late { opacity: 0; transform: translateY(16px); transition: opacity 300ms ease, transform 300ms ease; }
+.s6-js .is-on .s6-late { opacity: 1; transform: none; transition: opacity 900ms ease var(--w, 350ms), transform 1100ms cubic-bezier(.16, 1, .3, 1) var(--w, 350ms); }
+
+/* 1 and 2 share one pinned scene */
+.s6-a { height: 270svh; }   /* 1.7 screens pinned; then the whole scene, colour, words and picture together, scrolls away */
+.s6-photo { inset: 0; will-change: transform; background: #040d33; }
+.s6-photo img, .s6-live { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 0% 40%; }
+.s6-live { opacity: 0; transition: opacity 500ms ease; } .s6-live.is-live { opacity: 1; }   /* the living photograph (brand-story-jelly.js), exactly over the still one */
+.s6-shade { position: absolute; inset: 0; background:                                                    /* the deep blue of the water, behind the words only; it clears before it reaches her */
+  linear-gradient(93deg, rgb(3 12 50 / .84) 0%, rgb(3 12 50 / .8) 22%, rgb(3 12 50 / .68) 33%, rgb(3 12 50 / .42) 42%, rgb(3 12 50 / .16) 50%, rgb(3 12 50 / 0) 57%); }
+.s6-one { inset: 0; padding: 0 7cqw; display: grid; align-content: center; row-gap: clamp(24px, 4.8svh, 48px); color: #fff; }
+.s6-one .s6-h { font-size: clamp(40px, min(6.6cqw, 11.4svh), 112px); }
+.s6-one .s6-h > span { display: block; width: max-content; }
+.s6-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 17cqw)); column-gap: 2.4cqw; }
+.s6-cols .s6-p { font-size: clamp(15px, min(1.3cqw, 2.35svh), 19px); color: rgb(255 255 255 / .92); }
+/* 2 · on the gradient, a screen of its own, with room above and below; --gl and --gr are the page's own margins (brand-story.js) */
+.s6-sky { inset: 0; width: 100%; height: 100%; }
+.s6-two { inset: 0; padding: 0 var(--gr, 6cqw) 0 var(--gl, 6cqw); display: grid; align-content: center; font-family: var(--ht, 'Halyard Text', sans-serif); }
+.s6-two .section.s6-believe { padding: 0; margin: 0; display: grid; grid-template-columns: 31% min(63%, 96svh); justify-content: space-between; align-items: start; }
+.s6-two .mcar { --slide-ms: 700ms; --slide-ease: cubic-bezier(.4, .1, .2, 1); }   /* a touch longer than the other carousels, so picture and colour change together */
+.s6-two .copy { max-width: none; } .s6-two .section-head + .media { margin-top: 0; }
+
+/* 3 · ordinary page section */
+.s6-page-part { position: relative; z-index: 2; padding-top: var(--even, 40px); }   /* --even makes the space above this section equal to the space below it (brand-story.js) */
+.s6-page-part > .bucket { margin-top: 0; }
+/* one rhythm on this page, after headout.com's About page: 24 from a heading to its text, 40 from the text to what it introduces (phone: 12 and 24) */
+.s6-page-part > .bucket + .section.bucket-first { padding-top: 24px; }
+.s6-page-part .section-head .body { margin-top: 0; }
+.s6-page-part .section-head + .grid { margin-top: 40px; }
+.s6-believe .copy .s6-first { margin-top: 24px; font-weight: 500; font-size: 20px; line-height: 1.35; }
+.s6-believe .copy .body + .body { margin-top: 10px; }
+.s6-page-part .media > video { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* the payment screen: the phone stands in a glow of its own screen, so the card turns from lilac to green with it */
+.s6-pay { position: relative; overflow: hidden; background: #e9f9d2; }
+.s6-pay > canvas { position: absolute; inset: -18%; width: 136%; height: 136%; filter: blur(34px) saturate(1.15); }
+.s6-pay .s6-phone { position: absolute; left: 50%; top: 6%; width: 43%; aspect-ratio: 480 / 1048; transform: translateX(-50%); border: 5px solid #16161a; border-radius: 26px; overflow: hidden; background: #fff; box-shadow: 0 18px 50px rgb(20 40 20 / .22); }
+.s6-phone > video { display: block; width: 100%; height: 100%; object-fit: cover; transform: translateY(-9.5%); }   /* the tick sits in the middle of the part of the screen that shows */
+
+/* 4 · the name */
+.s6-name { height: 210svh; background: linear-gradient(to bottom, #fff 0%, #fdf3e2 24%, #fdf3e2 76%, #fff 100%); }
+.s6-frame { left: 50%; top: 50%; height: min(72svh, 46cqw); aspect-ratio: .7; border-radius: 20px; overflow: hidden; background: #c98a2e; transform: translate(-50%, -50%) scale(calc(.86 + var(--g, 1) * .14)); }
+.s6-frame img { position: absolute; left: 0; top: 0; height: 100%; width: auto; aspect-ratio: 2091 / 1395; max-width: none; transform: translate3d(calc(var(--pan, .5) * -53.3%), 0, 0); will-change: transform; }   /* the picture is 2.14 frames wide; 53.3% of it is the rest of the way */
+.s6-verb { left: 6cqw; top: calc(50% - min(36svh, 23cqw) + 3svh); }
+.s6-verb .s6-h { font-size: min(8cqw, 15svh); line-height: .94; letter-spacing: -0.045em; }
+.s6-verb .s6-h > span { display: flex; align-items: baseline; gap: .16em; width: max-content; }
+.s6-kind { font: 400 clamp(16px, min(1.5cqw, 2.7svh), 24px)/1 var(--ht); letter-spacing: 0; color: var(--soft); }
+.s6-mean { left: calc(50% + min(25.2svh, 16.1cqw) + 5cqw); right: 5cqw; bottom: calc(50% - min(36svh, 23cqw) + 3svh); }
+.s6-def { font-weight: 500; font-size: clamp(22px, min(2.5cqw, 4.6svh), 40px); line-height: 1.12; letter-spacing: -0.022em; text-wrap: balance; }
+.s6 .s6-mean .s6-p { margin-top: clamp(14px, 2.6svh, 26px); font-size: clamp(15px, min(1.3cqw, 2.35svh), 19px); }
+
+/* 5 · the close */
+.s6-end { height: 200svh; }
+.s6-tier { inset: 0; filter: brightness(1.12) saturate(.95); will-change: transform; }
+.s6-art { position: absolute; left: 50%; top: 50%; width: 1509px; height: 864px; margin: -432px 0 0 -754.5px; transform: scale(var(--k, 1)); }
+.s6-art img { position: absolute; max-width: none; }
+.s6-light { inset: 0; background: linear-gradient(to bottom, #fff 0%, rgb(255 255 255 / .86) 10%, rgb(255 255 255 / .74) 34%, rgb(255 255 255 / .3) 58%, rgb(255 255 255 / 0) 78%); }
+.s6-out { left: 0; right: 0; top: 0; padding: max(56px, 11svh) 7cqw 0; display: grid; justify-items: center; text-align: center; row-gap: 24px; }
+.s6-out .s6-h { font-size: clamp(32px, min(5.4cqw, 9.4svh), 90px); }
+.s6-out .s6-p { isolation: isolate; }   /* so the glow lies behind the whole sentence */
+.s6-go { position: relative; display: inline-block; white-space: nowrap; font-weight: 500; color: var(--ink); }
+/* a warm glint passes through the letters, left to right; nothing behind them */
+.s6-go { background: linear-gradient(100deg, var(--ink) 40%, #b0501f 50%, var(--ink) 60%) 100% 0 / 320% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: s6-glint 4.6s ease-in-out infinite; }
+@keyframes s6-glint { 0%, 18% { background-position: 100% 0; } 82%, 100% { background-position: 0 0; } }
+/* the guide's own button, at its own height and with its outline, standing just behind the ridge: the tips of the peaks cross its lower edge. --y and --m place it on the mountains (brand-story.js) */
+.s6 .s6-peek { left: 50%; top: 0; height: 46px; padding: 0 22px; color: var(--grey-900, #222); transform: translate3d(-50%, calc(var(--y, 40svh) + var(--m, 0px)), 0); }
+.s6-js .s6-peek { translate: 0 44px; opacity: 0; transition: translate 400ms ease, opacity 200ms ease; }
+.s6-js .s6-peek.is-on { translate: 0 0; opacity: 1; transition: translate 1300ms cubic-bezier(.16, 1, .3, 1) 750ms, opacity 200ms ease 750ms; }      /* it comes up from behind */
+.s6 .s6-peek.is-front { z-index: 5; }                                                                  /* no room behind the ridge: an ordinary button */
+.s6-tier, .s6-light { pointer-events: none; }
+/* the same whitening of the sky, laid on the mountains only, so the button behind them keeps its colour */
+.s6-haze { position: absolute; left: 0; top: -60px; width: 1509px; height: 1012px; background: linear-gradient(to bottom, rgb(255 255 255 / .86) 17%, rgb(255 255 255 / .74) 36%, rgb(255 255 255 / .3) 55%, rgb(255 255 255 / 0) 70.5%);
+  -webkit-mask: url(../assets/overview/parallax/photo-mountains.webp) 0 0 / 100% 100% no-repeat; mask: url(../assets/overview/parallax/photo-mountains.webp) 0 0 / 100% 100% no-repeat; }
+
+@media (max-width: 860px) {
+  .s6-photo img, .s6-live { top: auto; bottom: 0; height: 70%; object-position: 62% 40%; -webkit-mask-image: linear-gradient(to bottom, transparent, rgb(0 0 0 / .55) 20%, #000 44%); mask-image: linear-gradient(to bottom, transparent, rgb(0 0 0 / .55) 20%, #000 44%); }
+  .s6-shade { background: linear-gradient(to bottom, rgb(3 12 50 / .5) 0%, rgb(3 12 50 / .62) 38%, rgb(3 12 50 / 0) 60%); }
+  .s6-one { padding: clamp(36px, 6.4svh, 60px) 20px 0; align-content: start; row-gap: 18px; }
+  .s6-one .s6-h { font-size: clamp(38px, min(12.4cqw, 7.2svh), 58px); }
+  .s6-cols { grid-template-columns: 1fr; row-gap: 10px; }
+  .s6-cols .s6-p { font-size: clamp(14.5px, 2svh, 16.5px); line-height: 1.42; }
+  .s6-two { padding: 120px 20px var(--low, 110px); align-content: stretch; }   /* starts under the page bar; the space under it matches the next one */
+  .s6-two .section.s6-believe { display: flex; flex-direction: column; gap: 0; justify-content: center; min-height: 0; }
+  .s6-two .section-head + .media { margin-top: 24px; flex: 1 1 0; width: 100%; min-height: 180px; max-height: 118cqw; aspect-ratio: auto; }      /* the picture grows into the room that is left */
+  .s6-two .mcar img[src*="ride"] { object-position: 62% 50%; } .s6-believe .copy .s6-first { margin-top: 12px; }
+  .s6-name .s6-pin { display: flex; flex-direction: column; padding: 66px 20px 20px; box-sizing: border-box; }
+  .s6-name .s6-pin > * { position: relative; left: auto; right: auto; top: auto; bottom: auto; }
+  .s6-verb { order: 0; } .s6-verb .s6-h { font-size: min(17cqw, 9svh); display: flex; gap: .2em; align-items: baseline; }
+  .s6-frame { order: 1; flex: 1 1 0; min-height: 0; width: 100%; height: auto; aspect-ratio: auto; margin: 16px 0 18px; transform: scale(calc(.92 + var(--g, 1) * .08)); }
+  .s6-mean { order: 2; } .s6-def { font-size: 24px; } .s6-mean .s6-p { font-size: 15.5px; line-height: 1.42; margin-top: 8px; }
+  .s6-art { margin-left: -604px; }
+  .s6-out { padding: 84px 20px 0; row-gap: 12px; }
+  .s6-page-part > .bucket + .section.bucket-first { padding-top: 12px; } .s6-page-part .section-head + .grid { margin-top: 24px; }
+  .s6-out .s6-h { font-size: clamp(34px, min(11cqw, 6svh), 50px); text-wrap: balance; max-width: 9em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .s6-go { animation: none; } .s6-js .s6-peek { translate: 0 0; transition: opacity 300ms ease; }
+  .s6-js .s6-w, .s6-js .s6-late { filter: none; transform: none; transition: opacity 300ms ease !important; transition-delay: 0ms !important; }
+}

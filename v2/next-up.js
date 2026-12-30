@@ -29,8 +29,8 @@
       intro: 'Everything we show should make someone want to head out. How a photo does that depends on what kind it is, and where it lives.',
       img: A + 'photography/hero/hero-1.jpg?v=2' },
     { key: 'brand-story', href: '/v2/brand-story.html', title: 'Brand story',
-      intro: 'Headout is for people who want meaningful work: hard problems, high standards, and work that compounds into craft.',
-      img: 'https://cdn-imgix-open.headout.com/brand-page/assets/manifesto-banner.webp?w=1600&auto=format,compress&q=85' }
+      intro: 'Why Headout exists, what we believe, how we bring it all to life and what our name means.',
+      img: A + 'brand-story/opening-jellyfish.webp' }
   ];
   // After the last page, back to the start.
   var OVERVIEW = { href: '/v2/overview.html', title: 'Overview', label: 'Back to the start',

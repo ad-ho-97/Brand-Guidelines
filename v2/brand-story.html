@@ -1,28 +1,27 @@
 <!DOCTYPE html>
 
-<html lang="en-GB">
+<html class="s6-page" lang="en-GB">
 <head>
 <meta charset="utf-8"/>
+<script>document.documentElement.classList.add('s6-js');</script>
 <script src="page-transition.js?v=20261207g"></script>
 <script src="scroll-reveal.js?v=20261130b"></script>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
 <title>Brand story · Headout brand guidelines</title>
-<meta content="The Headout brand story: why we exist, in our own words." name="description"/>
+<meta content="The Headout brand story: why we exist, what we believe, how we bring it to life and what our name means." name="description"/>
 <link as="font" crossorigin="" href="../assets/shared/fonts/HalyardDisplay-Medium.woff2" rel="preload" type="font/woff2"/>
 <link as="font" crossorigin="" href="../assets/shared/fonts/HalyardText-Light.woff2" rel="preload" type="font/woff2"/>
 <link as="font" crossorigin="" href="../assets/shared/fonts/HalyardText-Book.woff2" rel="preload" type="font/woff2"/>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Homemade+Apple&amp;family=IBM+Plex+Mono:ital,wght@0,400;1,500&amp;display=swap" rel="stylesheet"/>
 <link href="foundation.css?v=20261123q" rel="stylesheet"/>
 <link href="logo-fluid-base.css?v=20261203g" rel="stylesheet"/>
 <link href="logo-fluid.css?v=20261221a" rel="stylesheet"/>
-<link href="pages.css?v=20261210z" rel="stylesheet"/>
+<link href="pages.css?v=20261230a" rel="stylesheet"/>
 <link href="structure.css?v=1" rel="stylesheet"/>
 <link href="forward.css?v=20261208b" rel="stylesheet"/>
 <link href="next-up.css?v=20261210a" rel="stylesheet"/>
 <link href="menu-forward.css?v=6" rel="stylesheet"/>
 <link href="tray.css?v=2" rel="stylesheet"/>
+<link href="brand-story.css?v=20261230a" rel="stylesheet"/>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -40,7 +39,8 @@
 <li><a class="snav-page" href="/v2/motion.html">Motion</a></li>
 <li><a class="snav-page" href="/v2/iconography.html">Iconography</a></li>
 <li><a class="snav-page" href="/v2/photography.html">Photography</a></li>
-<li><a aria-current="page" class="snav-page" href="/v2/brand-story.html">Brand story</a></li>
+<li><a aria-current="page" class="snav-page" href="/v2/brand-story.html">Brand story</a>
+<ul class="snav-sub"><li><a class="snav-item" href="#what-we-believe">What we believe</a></li><li><a class="snav-item" href="#how-we-exist">How we exist</a></li><li><a class="snav-item" href="#our-name">Our name</a></li><li><a class="snav-item" href="#invitation">Head out</a></li></ul></li>
 </ul>
 </nav>
 <!-- ─── Mobile header + pinned section bar ─── -->
@@ -70,67 +70,73 @@
 <section aria-label="Sections on this page" aria-modal="true" class="m-sheet" id="m-sheet" inert="" role="dialog">
 <div aria-hidden="true" class="m-sheet-grab"><span></span></div>
 <div class="m-sheet-title"><span>Brand story</span><button aria-label="Close sections" class="m-close" type="button"><svg aria-hidden="true" fill="none" height="16" viewbox="0 0 16 16" width="16"><path d="m3 3 10 10M13 3 3 13" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"></path></svg></button></div>
-<ul class="m-list m-sheet-list"><li><a aria-current="true" class="m-row" href="#main">Overview</a></li><li><a class="m-row" href="#know-more">Know more about us</a></li></ul>
+<ul class="m-list m-sheet-list"><li><a aria-current="true" class="m-row" href="#main">Overview</a></li><li><a class="m-row" href="#what-we-believe">What we believe</a></li><li><a class="m-row" href="#how-we-exist">How we exist</a></li><li><a class="m-row" href="#our-name">Our name</a></li><li><a class="m-row" href="#invitation">Head out</a></li></ul>
 </section>
 <main class="main" id="main">
-<div class="content">
-<!-- Page head -->
-<header class="pagehead">
-<h1 class="page-title">Brand story</h1>
-<div class="pagehead-copy">
-<p class="intro">Headout is for people who want meaningful work: hard problems, high standards, and work that compounds into craft.</p>
-</div>
-</header>
-<div class="banner banner--top">
-<span aria-hidden="true" class="banner-art"><img alt="" class="tile-dark" src="../assets/logo/banner-tile-dark.svg"/><img alt="" class="tile-purple" src="../assets/logo/banner-tile-purple.svg"/></span>
-<p class="banner-copy"><strong>The Headout brand kit</strong><span>Logo, fonts, colours and icons in one place.</span></p>
-<a aria-label="Download brand kit" class="btn btn-elevated" download="" href="#">Download <span aria-hidden="true" class="dl-icon"><svg class="dl-arrow" fill="none" viewbox="0 0 16 16"><path d="M8 2.5v7.5m0 0L5 7m3 3 3-3" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"></path><path d="M3 12.5h10" stroke="currentColor" stroke-linecap="round" stroke-width="1.4"></path></svg></span></a>
-</div>
-<!-- The manifesto, framed: the same artwork as headout.com/about-us (the text is part of the image) -->
-<figure class="story-frame" id="manifesto">
-<img alt="The Headout manifesto, typed on aged paper inside a gilded frame" class="story-d" height="699" src="https://cdn-imgix-open.headout.com/brand-page/assets/manifesto-banner.webp?w=2400&amp;auto=format,compress&amp;q=85" width="1200"/>
-<!-- Phones: the portrait frame from headout.com/about-us with the manifesto as live text inside it -->
-<div class="story-m">
-<img alt="" height="1720" src="https://www.headout.com/brand-pages/images/operating-principles/manifesto-mweb-frame.png" width="1344"/>
-<div class="story-m-in">
-<div aria-label="The Headout manifesto" class="story-m-scroll" role="region" tabindex="0">
-<p>For all of Headout's existence, we have been driven by one simple truth: experiencing the world is fundamental to our collective happiness. Our mission is to unlock this happier world by connecting high-quality live experiences with people everywhere, giving them the opportunity to be entertained, educated, and inspired.</p>
-<p>Delivering on that mission demands urgency, focus, ownership, and a level of craftsmanship that sets us apart. It requires that we leverage AI not as an experiment, but as a foundational operating system. And it demands optimism because nothing big is ever built by cynics. These are the behaviors our operating principles are built on.</p>
-<p>We choose not to call these values because values without behaviors are empty. These are operating principles — a set of actions we reward, encourage, and amplify. They shape how we work, how we collaborate, and how we grow. Just as importantly, they clarify what doesn't work at Headout and what cannot be part of who we are.</p>
-<p>These principles stem from our workplace mission: enable people to do their life's best work. This is what has set Headout apart in our first decade, and what will continue to define us in the decades to come. Our goal isn't to create the happiest workplace, it is to create the most meaningful one. A place where the work is challenging, the bar is high, and the environment is designed to help you rise to it. <em>Happiness, we've learned, is simply a byproduct of doing great work with people you believe in.</em></p>
-</div>
-<p class="story-sig">Do your life's best work</p>
-</div>
-</div>
-<figcaption class="story-sr">
-<p>For all of Headout's existence, we have been driven by one simple truth: experiencing the world is fundamental to our collective happiness. Our mission is to unlock this happier world by connecting high-quality live experiences with people everywhere, giving them the opportunity to be entertained, educated, and inspired.</p>
-<p>Delivering on that mission demands urgency, focus, ownership, and a level of craftsmanship that sets us apart. It requires that we leverage AI not as an experiment, but as a foundational operating system. And it demands optimism because nothing big is ever built by cynics. These are the behaviors our operating principles are built on.</p>
-<p>We choose not to call these values because values without behaviors are empty. These are operating principles — a set of actions we reward, encourage, and amplify. They shape how we work, how we collaborate, and how we grow. Just as importantly, they clarify what doesn't work at Headout and what cannot be part of who we are.</p>
-<p>These principles stem from our workplace mission: enable people to do their life's best work. This is what has set Headout apart in our first decade, and what will continue to define us in the decades to come. Our goal isn't to create the happiest workplace, it is to create the most meaningful one. A place where the work is challenging, the bar is high, and the environment is designed to help you rise to it. Happiness, we've learned, is simply a byproduct of doing great work with people you believe in.</p>
-<p>Do your life's best work.</p>
-</figcaption>
-</figure>
-<!-- Know more · Split -->
-<section class="section" data-index="Know more about us" data-layout="split" id="know-more">
+<!-- 1 and 2 · The jellyfish, then our gradients rising over them, with what we believe -->
+<div class="s6 s6-a">
+<div class="s6-mark" data-index="What we believe" id="what-we-believe" style="top:calc(126svh + 32px);height:128svh"></div>
+<div class="s6-pin">
+<div class="s6-photo"><img crossorigin="anonymous" alt="A smiling guest surrounded by glowing blue jellyfish" src="../assets/brand-story/opening-jellyfish.webp"/><div class="s6-shade"></div></div>
+
+<canvas aria-hidden="true" class="s6-sky"></canvas>
+<div class="s6-one"><h1 class="s6-h" data-split=""><span>Making the</span> <span>world easier</span> <span>to experience</span></h1><div class="s6-cols s6-late"><p class="s6-p">Knowing what’s worth experiencing, finding the right opportunity and making it happen isn’t always easy. That’s why Headout exists.</p><p class="s6-p">We bring together the best real-life experiences and make them easier to discover, trust and enjoy.</p></div></div>
+<div class="s6-two">
+<section class="section s6-believe" data-layout="split">
 <div class="section-head"><div class="copy">
-<h2 class="h2">Know more about us</h2>
+<h2 class="bucket-t" data-split="">What we believe</h2>
+<p class="body s6-first s6-late">Life is richer when we head out.</p>
+<p class="body s6-late" style="--w:450ms">The places we go, the stories we hear and the moments we share stay with us. They change how we see things, and make for a fuller, happier life.</p>
 </div></div>
-<div class="story-more">
-<p class="body">The full story lives on our About page: the journey so far, how we work and the people behind Headout.</p>
-<a class="btn btn-secondary" href="https://www.headout.com/about-us/" rel="noopener" target="_blank">Visit About Headout <svg aria-hidden="true" fill="none" viewbox="0 0 16 16"><path d="M5 11 11 5M6 5h5v5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"></path></svg></a>
+<div aria-label="People out in the world" class="media mcar ar-mcar s6-late" data-auto="3800" style="--w:150ms"><img alt="Visitors walking up to the giant guardians of Wat Arun in Bangkok" src="../assets/brand-story/believe-temple.webp"/><img alt="Friends laughing on a roller coaster under a blue sky" src="../assets/brand-story/believe-ride.webp"/><img alt="A family saluting beside a wartime jeep in a museum" src="../assets/brand-story/believe-museum.webp"/></div>
+</section>
+</div>
+</div>
+</div>
+<!-- 3 · Ordinary page section -->
+<div class="content bk s6-page-part">
+<!-- The clips come from the Photography and Motion pages -->
+<header class="bucket" id="bucket-2"><h2 class="bucket-t">How we bring it all to life</h2></header>
+<section class="section bucket-first" data-index="How we exist" data-layout="grid" id="how-we-exist">
+<div class="section-head"><div class="copy"><p class="body">Everything we create should reflect three qualities that make us distinctly Headout.</p></div></div>
+<div class="grid grid-3 grid-stack-m story-traits">
+<figure class="purpose-card"><div class="media ar-trait"><video aria-label="The app’s ranked list of top attractions, sliding past" loop="" muted="" playsinline="" preload="metadata" src="../assets/photography/kinds/place-mock.mp4"></video></div><h3 class="h3">Curated</h3><p class="body story-lead">Makes us worth choosing.</p><p class="body">We curate with conviction, communicate with clarity and stand behind what we offer.</p></figure>
+<figure class="purpose-card"><div class="media ar-trait"><video aria-label="The search bar suggesting experiences one after another" loop="" muted="" playsinline="" preload="metadata" src="../assets/motion/clips/simple-product-search-placeholder.mp4"></video></div><h3 class="h3">Effortless</h3><p class="body story-lead">Makes us usable.</p><p class="body">We anticipate people’s needs, care about the details and make the unfamiliar feel effortless.</p></figure>
+<figure class="purpose-card"><div class="media ar-trait s6-pay"><canvas aria-hidden="true"></canvas><div class="s6-phone"><video aria-label="Payment in progress, then payment successful" muted="" playsinline="" preload="auto" src="motion-page/assets/in-page-reveal/payments-animation.mp4"></video></div></div><h3 class="h3">Magical</h3><p class="body story-lead">Makes us loved.</p><p class="body">We inspire curiosity, celebrate the extraordinary and find opportunities to delight.</p></figure>
 </div>
 </section>
+</div>
+<!-- 4 · The name -->
+<div class="s6 s6-name">
+<div class="s6-mark" data-index="Our name" id="our-name" style="top:calc(45svh + 32px);height:150svh"></div>
+<div class="s6-pin">
+<div class="s6-verb"><h2 aria-label="Head out (verb)" class="s6-h"><span><span aria-hidden="true" class="s6-w" style="--i:0">Head</span></span><span><span aria-hidden="true" class="s6-w" style="--i:2">out</span><span aria-hidden="true" class="s6-kind s6-late">(verb)</span></span></h2></div>
+<div class="s6-frame"><img alt="A camel caravan crossing the dunes at sunset" src="../assets/brand-story/name-caravan.webp"/></div>
+<div class="s6-mean"><p class="s6-def" data-split="">To leave, with somewhere to go</p><p class="s6-p s6-late">Our name is an invitation to go beyond the familiar. It captures the spirit of everything we do: bringing people closer to the extraordinary experiences that surround them.</p></div>
+</div>
+</div>
+<!-- 5 · The close -->
+<div class="s6 s6-end">
+<div class="s6-mark" data-index="Head out" id="invitation" style="top:calc(50svh + 32px);height:calc(150svh - 32px)"></div>
+<div class="s6-pin">
+<div aria-hidden="true" class="s6-tier" data-tier="sky"><div class="s6-art"><img alt="" src="../assets/overview/parallax/photo-sky.jpg" style="left:-20px;top:-110px;width:1549px;height:1040px"/></div></div><div aria-hidden="true" class="s6-light"></div>
+<a class="btn btn-secondary s6-peek" href="https://www.headout.com/about-us/" rel="noopener" target="_blank">About Headout <svg aria-hidden="true" fill="none" viewbox="0 0 16 16"><path d="M5 11 11 5M6 5h5v5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"></path></svg></a>
+<div aria-hidden="true" class="s6-tier" data-tier="mountains"><div class="s6-art"><img alt="" src="../assets/overview/parallax/photo-mountains.webp" style="left:0;top:-60px;width:1509px;height:1012px"/><i class="s6-haze"></i></div></div><div aria-hidden="true" class="s6-tier" data-tier="walkers"><div class="s6-art"><img alt="" src="../assets/overview/parallax/photo-hikers.webp" style="left:0;top:51.7px;width:1508.8px;height:848.7px"/></div></div>
+<div class="s6-out"><h2 class="s6-h" data-split="">There’s a whole world out there</h2><p class="s6-p s6-late">Everything we create should make people want to go out and experience it. <span class="s6-go">Head out.</span></p></div>
+</div>
 </div>
 </main>
 <script defer="" src="logo.js?v=20261209a"></script>
-<script defer="" src="pages.js?v=20261210a"></script>
+<script defer="" src="pages.js?v=20261230a"></script>
 
 <script defer="" src="structure.js?v=1"></script>
 <script defer="" src="forward.js?v=20261208e"></script>
-<script defer="" src="next-up.js?v=20261229a"></script>
+<script defer="" src="next-up.js?v=20261230a"></script>
 <script src="agentation.js"></script>
 <!-- Visual Edit (dev only): loads on localhost/file only -->
 <!-- visual-edit disabled: <script>if (['localhost','127.0.0.1','0.0.0.0'].includes(location.hostname) || location.protocol === 'file:') { var ve = document.createElement('script'); ve.src = 'visual-edit.js'; document.body.appendChild(ve); }</script> -->
 <script defer="" src="menu-forward.js?v=1"></script>
+<script defer="" src="brand-story.js?v=20261230a"></script>
+<script defer="" src="brand-story-jelly.js?v=20261230a"></script>
 </body>
 </html>

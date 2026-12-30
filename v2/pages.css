@@ -419,6 +419,52 @@
 }
 
 /* ─── Brand story page ─── */
+
+/* The story page (Figma 15606:75): the purpose statement is the page title, so the page head runs as one column instead of title | intro */
+.pagehead.pagehead-stack { grid-template-columns: 1fr; gap: var(--space-24); }
+.pagehead-stack .page-title { max-width: 13em; text-wrap: balance; }
+.pagehead-stack .pagehead-copy { max-width: 44em; }
+/* Hero (Figma 15662:1430): the tall banner that opens the page. Three layers: the photograph under a 20% black wash (.story-hero-pic),
+   the key statement, and the family cut out of the same photograph on top (.story-hero-top), so the line passes behind them.
+   Both pictures are the same size and take the same crop, so the cut-out always sits exactly on its own place in the photograph.
+   The card itself does not clip: the two picture layers carry the rounded corners, so the line is free to leave the card as you scroll
+   (story-hero.js carries it down to the heading of the next section). Type and offsets follow the card's width (cqw). */
+.media.story-hero { position: relative; z-index: 2; overflow: visible; aspect-ratio: 2000 / 1050; container-type: inline-size; background: none; box-shadow: none; }
+.story-hero-pic, .story-hero-top { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; }
+.story-hero-pic { background: #14100c; }
+.story-hero-pic::after { content: ""; position: absolute; inset: 0; background: rgb(0 0 0 / .2); }
+.story-hero-top { z-index: 3; pointer-events: none; }
+.story-hero-pic > img, .story-hero-top > img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 100%; }
+.story-hero-line { position: absolute; z-index: 2; left: 5.8cqw; bottom: 5cqw; margin: 0; font-family: var(--hd); font-weight: 600; font-size: 9.3cqw; line-height: 1.075; letter-spacing: -0.0074em; color: #fff7b0; }
+.story-hero-line > span { display: block; width: max-content; white-space: nowrap; transform-origin: 0 0; will-change: transform; }
+@media (prefers-reduced-motion: no-preference) {
+  .story-hero-line:not(.is-live) > span { animation: story-line 1000ms cubic-bezier(.16, 1, .3, 1) both; animation-delay: calc(450ms + var(--l, 0) * 140ms); }
+  .story-hero-line > span:nth-child(2) { --l: 1; } .story-hero-line > span:nth-child(3) { --l: 2; }
+}
+@keyframes story-line { from { opacity: 0; transform: translateX(-.5em) skewX(-10deg); } to { opacity: 1; transform: none; } }
+/* where the line lands: the next section's heading, cut into the same three pieces so each has its own place to arrive at.
+   The pieces keep the banner's line-height so a piece and its landing place line up exactly; hidden until the line has arrived. */
+.story-land > span { display: inline-block; line-height: 1.075; white-space: nowrap; }
+html.story-fly .story-land > span { opacity: var(--land, 0); }
+.bucket:has(.story-land) { margin-top: calc(var(--section-gap) * 0.75); }
+#purpose .copy .body + .body { margin-top: var(--space-12); }
+#purpose .copy { max-width: 44em; }
+/* phones: a taller card; the line sits at the top, and the top of the photograph is darkened so it reads against the sky */
+@media (max-width: 860px) {
+  .media.story-hero { aspect-ratio: 4 / 5; }
+  .story-hero-pic > img, .story-hero-top > img { object-position: 74% 100%; }
+  .story-hero-line { left: 20px; top: 24px; bottom: auto; font-size: 13.4cqw; line-height: 1.04; }
+  .story-land > span { line-height: 1.04; }
+  .story-hero-pic::after { background: linear-gradient(180deg, rgb(0 0 0 / .62) 0%, rgb(0 0 0 / .38) 34%, rgb(0 0 0 / .2) 60%); }
+}
+.ar-trait { aspect-ratio: 4 / 3; }
+.story-traits { margin-top: var(--space-32); }
+.purpose-card .body.story-lead { color: var(--grey-900); font-weight: 500; }
+.purpose-card .body.story-lead + .body { margin-top: var(--space-4); }
+.section[data-layout="split"] .copy .body + .body { margin-top: var(--space-12); }
+.story-out { margin: 0; font-family: var(--hd); font-weight: 500; font-size: clamp(32px, calc(38 * var(--u)), 44px); line-height: 1.1; letter-spacing: -0.02em; color: var(--grey-900); }
+#invitation .story-more { gap: var(--space-24); }
+@media (max-width: 860px) { .story-traits { row-gap: var(--space-48); } .story-traits .purpose-card .h3 { margin-top: var(--space-12); } }   /* phones: each caption stays with its own picture, as on Colour with a purpose */
 .story-frame { margin-top: var(--space-32); }
 .story-frame > img { display: block; width: 100%; height: auto; }
 /* Phone version: portrait frame image + the manifesto as live typewriter text, as on headout.com/about-us */

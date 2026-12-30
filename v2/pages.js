@@ -129,7 +129,7 @@
       bar.append(prev, dots, next);
       car.append(track, expand, bar);
       var vids = track.querySelectorAll('video');
-      var n = slides.length, SLIDE_MS = 450;
+      var n = slides.length, SLIDE_MS = parseInt(getComputedStyle(car).getPropertyValue('--slide-ms'), 10) || 450;   // a carousel can set its own pace in CSS
       // Seamless loop: a copy of slide 1 sits after the last slide. Last → first slides onto the copy, then
       // snaps (invisibly) back to the real slide 1, so the loop never rewinds across every slide.
       var loop = wrap && n > 1 && !reduceMotion;

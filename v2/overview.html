@@ -6,6 +6,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Overview · Headout brand guidelines</title>
   <meta name="description" content="Headout brand guidelines: logo, colour, typography, layout, motion, iconography and photography." />
+  <!-- Wide screens get the blimp homepage (home-blimp.js); phones keep the layered one (home.js), which stands down when __homeAlt is set. -->
+  <script>
+  (function () { var wide = matchMedia('(min-width: 861px)'); window.__homeAlt = wide.matches; if (wide.matches) document.documentElement.classList.add('is-blimp');
+    wide.addEventListener('change', function () { location.reload(); }); })();
+  </script>
+  <script type="importmap">{ "imports": { "three": "../assets/shared/vendor/three/three.module.min.js", "three/addons/": "../assets/shared/vendor/three/addons/" } }</script>
   <link rel="preload" href="../assets/shared/fonts/HalyardDisplay-Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="../assets/shared/fonts/HalyardText-Light.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="foundation.css?v=20261123q" />
@@ -14,9 +20,41 @@
   <link rel="stylesheet" href="home.css?v=20261210g" />
   <style>body { background: #150029; margin: 0; } .ov-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }</style>
 <link href="menu-forward.css?v=6" rel="stylesheet"/>
+<link href="home-blimp.css?v=20261230b" rel="stylesheet"/>
 </head>
 <body>
 <h1 class="ov-sr">Headout brand guidelines</h1>
+<template id="blimp-home">
+<main id="screen">
+  <div id="room"><div id="wall"></div></div>
+  <div id="cards9" aria-hidden="true"></div>
+  <div id="meltTop" class="melt"></div><div id="meltBot" class="melt"></div>
+  <canvas id="cast" width="640" height="512" aria-hidden="true"></canvas>
+  <div id="ground"></div>
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <svg id="fallback" viewBox="0 0 7600 4559" aria-hidden="true"><path id="blimp-path" fill="#8000FF" d="M7582.5 1637.44C7383.58 385.12 5767.98 -185.394 4257.91 53.1733C3475.05 177.254 2447.23 699.159 1654.78 1278.63C1629.2 1242.81 1586.99 1199.32 1521.11 1172.45C1397.03 1121.93 110.814 1031.74 14.2363 1240.89C-81.7021 1448.76 332.112 2255.28 511.837 2445.24C454.274 2564.2 429.969 2673.57 444.68 2767.59C460.03 2863.53 516.953 2960.11 607.135 3055.41C495.207 3294.61 351.939 4184.92 507.36 4352.49C664.059 4521.34 1859.45 4038.45 1961.79 3952.11C2024.47 3899.02 2050.69 3834.43 2061.56 3791.57C2451.71 3910.54 2877.68 4004.56 3296.61 4061.48L3624.72 4385.11C3733.45 4492.56 3879.27 4555.24 4032.14 4557.8C4194.59 4561 4431.24 4552.68 4722.89 4506.63C5054.2 4454.19 5355.45 4369.12 5553.72 4305.16C5704.66 4256.55 5830.02 4150.38 5903.57 4009.67L6075.62 3677.73C7022.86 3236.41 7720.65 2511.11 7582.5 1637.44ZM4482.41 578.916C5744.96 378.724 6730.71 856.13 7061.38 1428.56C6611.1 1280.18 5962.42 1100.82 4604.57 1315.72C3289.57 1524.23 2107.61 1946.36 1366.97 2273.19C1908.7 1721.86 3157.18 788.701 4482.41 578.916ZM4801.56 3510.79C3449.47 3725.06 1989.29 3212.74 1366.97 2878.24C2164.54 2940.28 3484.65 2973.54 4833.54 2759.92C5977.13 2578.91 6739.02 2252.99 7148.36 1977.97C6991.02 2609.88 6074.98 3308.68 4802.2 3510.15L4801.56 3510.79Z"/></svg>
+  <header id="bar"><a id="brand" href="/v2/overview.html" aria-label="Headout brand"><img alt="" src="../assets/shared/brand/logo-brand.svg"></a></header>
+  <div id="titles" aria-live="polite"></div>
+  <a id="open" href="/v2/logo-fluid.html" draggable="false"></a>
+  <nav id="dots" aria-label="Sections"></nav>
+</main>
+<div class="ov2" id="blimp-menu">
+  <a class="ov2-menu-logo" href="/v2/overview.html" aria-label="Headout brand" tabindex="-1"><img alt="" src="../assets/overview/logo-headout-brand-white.svg"></a>
+  <button class="ov2-menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="ov2-nav"><i></i><i></i></button>
+  <nav class="ov2-nav" id="ov2-nav" aria-label="Pages"><a href="/v2/logo-fluid.html">Logo</a><a href="/v2/color.html">Colour</a><a href="/v2/typography.html">Typography</a><a href="/v2/layout.html">Layout</a><a href="/v2/motion.html">Motion</a><a href="/v2/iconography.html">Iconography</a><a href="/v2/photography.html">Photography</a><a href="/v2/brand-story.html">Brand story</a></nav>
+</div>
+</template>
+<script>
+if (window.__homeAlt) (function () {
+  document.body.insertBefore(document.getElementById('blimp-home').content.cloneNode(true), document.body.firstChild);
+  var root = document.documentElement, box = document.getElementById('blimp-menu'), btn = box.querySelector('.ov2-menu'), screen = document.getElementById('screen');
+  function set(open) { box.classList.toggle('is-open', open); root.classList.toggle('blimp-menu', open); btn.setAttribute('aria-expanded', String(open)); btn.setAttribute('aria-label', open ? 'Close menu' : 'Menu'); screen.inert = open; }
+  btn.addEventListener('click', function () { set(!box.classList.contains('is-open')); });
+  addEventListener('keydown', function (e) { if (e.key === 'Escape' && box.classList.contains('is-open')) { set(false); btn.focus(); } });
+  addEventListener('pageshow', function (e) { if (e.persisted) set(false); });      // back from a page: the menu is closed again
+  import('./home-blimp.js?v=20261230d');
+})();
+</script>
 <script src="home.js?v=20261210a" defer></script>
 <script src="agentation.js"></script>
 <script defer="" src="menu-forward.js?v=1"></script>

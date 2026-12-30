@@ -1,0 +1,64 @@
+/* Homepage on wide screens (home-blimp.js). Everything here is under html.is-blimp, so the phone homepage (home.css) is untouched. */
+html.is-blimp, html.is-blimp body { height: 100%; margin: 0; background: #fff; overflow: hidden; }
+.is-blimp body { font-family: "Halyard Text", "DM Sans", -apple-system, sans-serif; color: #1d1d1f; -webkit-font-smoothing: antialiased; }
+.is-blimp #screen, .is-blimp #screen * { box-sizing: border-box; }
+#screen { position: fixed; inset: 0; overflow: hidden; background: #fff; touch-action: none; animation: blimp-in 500ms ease both; }
+@keyframes blimp-in { from { opacity: 0; } }
+
+/* The curved wall: a ring of narrow upright strips arranged on the inside of a cylinder, seen from near its centre. Each strip shows its slice of the picture. */
+#room { position: absolute; inset: 0; pointer-events: none; }
+#wall { position: absolute; left: 50%; top: var(--wallY, 57%); width: 0; height: 0; transform-style: preserve-3d; }
+#wall canvas { position: absolute; display: block; max-width: none; backface-visibility: hidden; }
+#wall canvas.refl { display: none; }
+/* the band meets the page through two wide, soft white ovals whose curve follows the wall's */
+.melt { --meltH: 93%; position: absolute; left: -14%; width: 128%; border-radius: 50%; background: #fff; filter: blur(clamp(22px, 3vw, 44px)); pointer-events: none; }
+#meltTop { top: calc(var(--ovalTop, 30%) - var(--meltH)); height: var(--meltH); }
+#meltBot { top: var(--ovalBot, 78%); height: var(--meltH); }
+
+/* Iconography's cards, and the chip with the keylines round the blimp */
+#cards9 { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .45s ease; font-family: "Halyard Display", system-ui, sans-serif; }
+#cards9.in { opacity: 1; }
+#cards9 > div { position: absolute; left: 0; top: 0; background: #fff; overflow: hidden; will-change: transform, width, opacity; white-space: nowrap; box-shadow: 0 10px 30px rgba(34, 34, 34, .22); }
+#cards9 > .tag9 { z-index: 5; }
+#cards9 svg { display: block; }
+#cards9 .ic { position: absolute; left: 0; top: 0; width: 76px; height: 76px; display: grid; place-items: center; color: #444; transform-origin: 0 0; --green: #0b914c; --card: #fff; }
+#cards9 p { position: absolute; margin: 0; top: 50%; transform: translateY(-50%); font-family: "Halyard Text", sans-serif; font-weight: 500; color: #444; line-height: 1.36; }
+#cards9 .key9 svg { width: 100%; height: 100%; }
+#cards9 .key9::after { content: ""; position: absolute; inset: 0; border: 1.5px solid #a98ee6; border-radius: inherit; }
+
+/* The blimp, its shadow on the wall and on the ground */
+#gl { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; display: block; pointer-events: none; }
+#cast { position: absolute; left: 50%; top: 0; max-width: none; pointer-events: none; opacity: 0; will-change: transform, opacity; }
+#ground { position: absolute; left: 27%; top: 77%; width: 46vw; height: 7vh; opacity: var(--groundA, .8); pointer-events: none; background: radial-gradient(closest-side, rgba(38, 0, 77, .30), rgba(38, 0, 77, .10) 55%, rgba(38, 0, 77, 0)); filter: blur(8px); }
+#fallback { position: absolute; left: 50%; top: 52%; width: min(30vw, 52vh); height: auto; transform: translate(-50%, -50%); display: none; pointer-events: none; }
+
+/* Header: 80px, a hairline under it, 120px side margins at full width */
+.is-blimp { --edge: clamp(20px, 8.33vw, 120px); }
+#bar { position: absolute; left: 0; right: 0; top: 0; height: 80px; display: flex; align-items: center; padding: 0 var(--edge); border-bottom: 1px solid #f0f0f0; z-index: 20; }
+#brand { display: block; line-height: 0; } #brand img { height: 22px; width: auto; display: block; }
+
+/* The section on screen is one link */
+#open { position: absolute; left: 0; right: 0; top: 81px; bottom: 0; z-index: 15; cursor: pointer; -webkit-user-select: none; user-select: none; -webkit-user-drag: none; -webkit-tap-highlight-color: transparent; }
+#open:focus-visible { outline: 2px solid #8000ff; outline-offset: -8px; border-radius: 12px; }
+#titles { position: absolute; left: 0; right: 0; top: clamp(112px, 17vh, 168px); height: clamp(30px, 4vw, 64px); z-index: 10; pointer-events: none; }
+#titles h2 { position: absolute; left: 0; right: 0; top: 0; margin: 0; text-align: center; font-family: "Halyard Display", "Halyard Text", sans-serif; font-weight: 500; font-size: clamp(24px, 2.81vw, 46px); line-height: 1.05; letter-spacing: 0; color: #0a0a0a; white-space: nowrap;
+  opacity: 0; transform: translateY(.28em); filter: blur(8px); transition: opacity .5s ease, transform .9s cubic-bezier(.16, 1, .3, 1), filter .6s ease; }
+#titles h2.on { opacity: 1; transform: none; filter: none; transition-delay: .38s; }
+#titles h2.off { opacity: 0; transform: translateY(-.2em); filter: blur(8px); transition: opacity .32s ease, transform .5s cubic-bezier(.4, 0, .6, 1), filter .32s ease; }
+
+#dots { position: absolute; left: 50%; bottom: clamp(18px, 4vh, 40px); transform: translateX(-50%); z-index: 20; display: flex; gap: 6px; }
+#dots button { width: 22px; height: 22px; border: 0; padding: 0; background: none; cursor: pointer; display: grid; place-items: center; border-radius: 50%; }
+#dots button::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: #b9b6bf; transition: transform .4s cubic-bezier(.16, 1, .3, 1), background .3s ease; }
+#dots button[aria-current="true"]::before { background: #8000ff; transform: scale(1.9); }
+#dots button:hover::before { background: #8000ff; }
+#brand:focus-visible, #dots button:focus-visible { outline: 2px solid #8000ff; outline-offset: 3px; }
+
+/* The menu is the homepage's own (home.css, menu-forward.css), with its button in this header's place */
+.is-blimp .ov2-menu { top: 16px; right: calc(var(--edge) - 10px); color: #222; }
+.is-blimp .ov2.is-open .ov2-menu { color: #fff; }
+.is-blimp .ov2-nav { padding: 80px var(--edge) 24px; }
+.is-blimp .ov2-nav a { font-size: clamp(28px, min(4.6vw, 8.2vh), 72px); }
+.ov2-menu-logo { position: fixed; z-index: 58; left: var(--edge); top: 29px; line-height: 0; opacity: 0; visibility: hidden; transition: opacity 300ms ease, visibility 0s linear 300ms; }
+.ov2-menu-logo img { display: block; height: 22px; width: auto; }
+.ov2.is-open .ov2-menu-logo { opacity: 1; visibility: visible; transition: opacity 300ms ease; }
+@media (prefers-reduced-motion: reduce) { #screen { animation: none; } #titles h2 { transition: opacity .2s ease !important; transform: none !important; filter: none !important; } }
