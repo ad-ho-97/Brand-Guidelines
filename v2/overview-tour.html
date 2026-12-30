@@ -61,6 +61,7 @@ const F=(()=>{const FILM={"hd":{"v":"3bd54373","codec":"avc1.640032","w":1920,"h
   function pump(){if(!on)return;let p,n=0;const m=Math.floor(at()/full.per);
     for(const g of going.values())if(g.s===full){const d=(g.f-m)*dir;if(d>AHEAD+2||d<-BACK-2)g.stop.abort();else n++}                       // the camera has left: stop fetching it
     let l=[...going.values()].filter(g=>g.s===low).length;while(l<(low.raw[at()]?4:1)&&(p=pick(low,99,99))>=0){get(low,p);l++}
+    if(!l)window.stopsAhead?.();                                                            // the soft film is in: fetch the still for every stop, so a jump lands sharp
     if(low.raw[at()])while(n<MOST&&(p=pick(full,AHEAD,BACK))>=0){get(full,p);n++}}                       // the soft picture for this spot goes first, alone, so something shows at once
   const can=h=>VideoDecoder.isConfigSupported({codec:FILM.hd.codec,codedWidth:1920,codedHeight:1080,hardwareAcceleration:h}).then(r=>r.supported,()=>false);
   (async()=>{if(!window.VideoDecoder)return;const chip=await can('prefer-hardware');if(!chip&&!await can('no-preference'))return location.replace('overview.html');
@@ -72,6 +73,7 @@ const F=(()=>{const FILM={"hd":{"v":"3bd54373","codec":"avc1.640032","w":1920,"h
 const buf=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c.getContext('2d')},A=buf(W,H),A2=buf(W,H),Q=buf(W,H);
 const FW=1920,FH=1080,HI=(()=>{const el=$('hi'),y=el.getContext('2d'),got={};let on=-1,has=-1;
   const load=h=>got[h]??=fetch('../assets/overview/tour/heroes/'+h+'.webp?v=d4eb2450').then(r=>{if(!r.ok)throw r.status;return r.blob()}).catch(()=>{setTimeout(()=>delete got[h],2000);return null});
+  window.stopsAhead=()=>HERO.forEach(load);
   return(i,rest)=>{const h=HERO[near(i)];if(Math.abs(h-i)<90)load(h);const n=rest&&h===i?h:-1;if(n===on)return;on=n;el.classList.remove('is-on');if(n<0)return;
     if(has===n)return void el.classList.add('is-on');
     load(n).then(b=>b&&createImageBitmap(b)).then(m=>{if(!m){if(on===n)on=-1;return}if(on===n){y.drawImage(m,0,0,2720,1530);has=n;el.classList.add('is-on')}m.close()}).catch(()=>{if(on===n)on=-1})}})();
