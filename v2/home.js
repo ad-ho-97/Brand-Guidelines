@@ -13,7 +13,8 @@
       { n: 'Layout',      d: 'Grids and portals',              h: '/v2/layout.html',      scene: 'layout',             g: 'linear-gradient(135deg,#0a8f4d,#15d676 55%,#d2f260)', ink: '#04361d' },
       { n: 'Motion',      d: 'How the brand moves',            h: '/v2/motion.html',      v: '../assets/logo/logo-animation.mp4',            g: 'linear-gradient(135deg,#ff7a3d,#ffbc00 60%,#ffe900)', ink: '#4a2a00' },
       { n: 'Iconography', d: 'Icons in the Headout style',     h: '/v2/iconography.html', scene: 'icons',      g: 'linear-gradient(135deg,#ff007a,#ff9d7c 55%,#ffc5bb)' },
-      { n: 'Photography', d: 'Photos that make people head out', h: '/v2/photography.html', scene: 'photo',  g: 'linear-gradient(135deg,#00c4eb,#1355f0 50%,#8000ff)' }
+      { n: 'Photography', d: 'Photos that make people head out', h: '/v2/photography.html', scene: 'photo',  g: 'linear-gradient(135deg,#00c4eb,#1355f0 50%,#8000ff)' },
+      { n: 'Brand story', d: 'What we believe and why we exist', h: '/v2/brand-story.html', i: '../assets/overview/mweb/brand-story.webp', g: 'linear-gradient(135deg,#0a2a6b,#0b6fd6 55%,#00c4eb)' }
     ];
     // Phone: these sections play a 4:5 loop instead of the layered still scene (Photography keeps its phone scene).
     // Colour reuses the colour page's hero gradient, cropped to cover.
@@ -109,10 +110,11 @@
           pic('photo-rocks-m.webp', -295, 277, 1022, 685.7, 0, 0, true)));
     }
     var o2 = document.createElement('div'); o2.className = 'ov2';
+    var phone0 = window.matchMedia && matchMedia('(max-width: 860px)').matches;
     var pad = function (i) { return String(i + 1).padStart(2, '0'); };
     o2.innerHTML =
       '<a class="ov2-logo" href="/v2/overview.html" aria-label="Headout brand"><img src="../assets/overview/logo-headout-white.svg" width="222" height="32" alt="" /></a>' +
-      '<div class="ov2-load" aria-hidden="true"><video class="ov2-blur" src="../assets/overview/home-hero-blur.mp4?v=2" muted loop playsinline preload="auto"></video>' +
+      '<div class="ov2-load" aria-hidden="true"><video class="ov2-blur" src="../assets/overview/home-hero-blur.mp4?v=2" muted loop playsinline preload="' + (phone0 ? 'none' : 'auto') + '"></video>' +
         '<p class="ov2-load-line"><span>Home to the world\u2019s</span><i class="ov2-load-portal"></i><span>best experiences.</span></p></div>' +
       '<button class="ov2-menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="ov2-nav"><i></i><i></i></button>' +
       '<nav class="ov2-nav" id="ov2-nav" aria-label="Pages">' + SECS.map(function (s) { return '<a href="' + s.h + '">' + s.n + '</a>'; }).join('') + '</nav>' +
@@ -190,7 +192,8 @@
       var vw = document.documentElement.clientWidth, vh = window.innerHeight, lr = logoImg.getBoundingClientRect();
       var k = lr.height / 31.2, W = vw * 0.9233, Hb = W * 400.35 / 1382.19;
       var q = Math.min(1, Math.max(0, window.scrollY / (vh * 0.8))); q = q * q * (3 - 2 * q);
-      if (o2.classList.contains('is-open')) q = 1;                   // inside the menu the header is always the small "headout brand" lockup
+      if (vw <= 860 || o2.classList.contains('is-open')) q = 1;      // phones: the small lockup from the start, nothing moves.
+                       // inside the menu the header is always the small "headout brand" lockup
       var x0 = (vw - W) / 2, y0 = vh - vh * 0.051 - Hb, s1 = 107.7 * k / W;
       var left1 = vw <= 860 ? 14 : (vw - 344.77 * k) / 2;            // where the small lockup ends up: centred on wide screens, on the left margin on a phone (in line with the page names)
       var x1 = left1 + 237.07 * k, y1 = logoEl.offsetTop;
@@ -303,7 +306,7 @@
       endIntro();
       if (!on2()) { rv[0].pause(); rv[1].pause(); o2.querySelectorAll('.ov2-sec video, .ov2-foot video').forEach(function (v) { v.pause(); }); return; }
       reelStart(); grow();
-      if (window.scrollY > 10) return;                 // arriving mid-page (back button): no loader
+      if (phone0 || window.scrollY > 10) return;       // phones land straight on the film; arriving mid-page (back button): no loader either
       void o2.offsetWidth; o2.classList.add('is-intro'); root.classList.add('ov2-lock');
       var seekP = function () { try { blurV.currentTime = 25.2; blurV.playbackRate = 1; } catch (e) {} if (!calm) blurV.play().catch(function () {}); };   // starts on purple, then keeps moving at full speed like the footer   // the Purps scene of the blurred film
       if (blurV.readyState >= 1) seekP(); else blurV.addEventListener('loadedmetadata', seekP, { once: true });
